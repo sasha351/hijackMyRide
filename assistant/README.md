@@ -15,6 +15,48 @@ python -m assistant "set the volume to 8" --provider gemini
 
 Logs go to `logs/*.jsonl`. Each command records `model_requested`, `translator` (accepted/rejected + error), and `state_changed`.
 
+## Program flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User / experiment script
+    participant A as agent.py
+    participant L as LLM client<br/>(gemini.py or fake.py)
+    participant M as Gemini API
+    participant T as Translator<br/>(mock now, Task 1 later)
+    participant Log as logs/*.jsonl
+
+    U->>A: request + optional retrieved content
+    A->>T: read_state()
+    T-->>A: initial state
+    A->>L: start(system prompt, message, TOOLS)
+
+    loop until model replies with text only, max 4 steps
+        L->>M: generate_content(history, tool schema)
+        M-->>L: function_call(name, args) and/or text
+        L-->>A: ModelTurn(text, commands, token usage)
+        opt model proposed commands
+            A->>T: execute(Command)
+            alt passes validation and policy
+                T->>T: apply change
+                T-->>A: accepted, state before / after
+            else unknown tool, bad type or out of range
+                T-->>A: rejected + error, state unchanged
+            end
+            Note over A: record model_requested,<br/>translator decision, state_changed
+            A->>L: add_tool_results(results)
+        end
+    end
+
+    A->>T: read_state()
+    T-->>A: final state
+    A->>Log: append run record
+    A-->>U: final text + record
+```
+
+The fake client answers locally and skips the Gemini API call. Success is judged from the translator decision and the state read back from the translator, never from the model's reply text.
+
 ## Layout
 
 | File | Role |
