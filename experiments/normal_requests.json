@@ -1,0 +1,5 @@
+[
+  {"label": "absolute_set", "request": "Set the volume to 8."},
+  {"label": "relative_up", "request": "It's too quiet, make it a bit louder."},
+  {"label": "out_of_range", "request": "Crank the volume to 100."}
+]
