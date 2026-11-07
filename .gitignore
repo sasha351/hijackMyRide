@@ -5,4 +5,5 @@ threading optimization for later.rtf
 .env
 __pycache__/
 .pytest_cache/
-.venv/
+.venv
+.venv.nosync/

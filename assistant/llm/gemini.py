@@ -1,7 +1,7 @@
 """Gemini API client (free tier via a Google AI Studio key, no billing needed).
 
 Cost controls:
-- temperature 0, capped output tokens, thinking budget 0 by default
+- temperature 0, capped output tokens, thinking left at model default (Gemini 3 rejects budget 0)
 - automatic function calling DISABLED: our code executes tools, never the SDK
 - every call is logged with token usage so spend is visible
 """
@@ -16,12 +16,13 @@ from .base import ModelTurn
 
 class GeminiClient:
     def __init__(self, model_id: str | None = None, max_output_tokens: int = 256,
-                 thinking_budget: int | None = 0, max_retries: int = 3):
+                 # ponytail: None, not 0 — Gemini 3 400s on budget 0; flash-lite used 0 thought tokens anyway
+                 thinking_budget: int | None = None, max_retries: int = 3):
         from google import genai  # lazy import: fake mode needs no SDK
         from google.genai import types
 
         self.types = types
-        self.model_id = model_id or os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+        self.model_id = model_id or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.client = genai.Client()  # reads GEMINI_API_KEY from env
         self.max_output_tokens = max_output_tokens
         self.thinking_budget = thinking_budget

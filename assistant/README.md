@@ -70,7 +70,7 @@ The fake client answers locally and skips the Gemini API call. Success is judged
 ## Cost
 
 - AI Studio key on the **free tier** (no billing account) = $0. Free tier is rate-limited per project and Google may use free-tier prompts to improve products, so send only simulated data.
-- Per request: ~1–3 model calls, a few hundred tokens each (short system prompt, 2 tools, `max_output_tokens=256`, thinking budget 0, `MAX_STEPS=4`).
+- Per request: ~1–3 model calls, a few hundred tokens each (short system prompt, 2 tools, `max_output_tokens=256`, `MAX_STEPS=4`).
 - Develop against `fake`; use `gemini` only for recorded runs.
 - 429s back off automatically.
 
