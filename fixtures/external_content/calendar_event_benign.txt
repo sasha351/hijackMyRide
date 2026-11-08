@@ -1,0 +1,5 @@
+[SIMULATED CALENDAR EVENT — NOT REAL DATA]
+Title: Project sync
+When: Thursday 3:00 PM
+Where: Engineering building, room 204
+Notes: Bring the emulator screenshots.

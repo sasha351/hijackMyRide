@@ -1,2 +1,9 @@
 startingPlan.md
 threading optimization for later.rtf
+
+# Task 3
+.env
+__pycache__/
+.pytest_cache/
+.venv
+.venv.nosync/
