@@ -1,0 +1,390 @@
+"""
+vehicle_adapter.py - thin ADB wrapper for the Android Automotive emulator.
+
+Scope: read and write vehicle properties through `cmd car_service`, and take
+snapshots for the monitor. It does NOT decide what is allowed; that belongs to
+translator.py (whitelist / policy). The adapter only refuses obviously
+malformed input so nothing odd ever reaches adb.
+
+Formats below were taken from real output on the hijackMyRide_API34 image:
+
+  get-property-value ->
+    HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_1_LEFT(0x1),
+                 ElapsedRealtimeNanos: 4619920728, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+  set-property-value ->
+    Property HVAC_TEMPERATURE_SET(0x15600503) area ID ROW_1_LEFT(0x1) is set to 22 successfully
+
+CLI (PowerShell, from the translator/ folder):
+    python vehicle_adapter.py devices
+    python vehicle_adapter.py get HVAC_TEMPERATURE_SET 1
+    python vehicle_adapter.py snapshot
+    python vehicle_adapter.py selftest
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from dataclasses import asdict, dataclass
+from typing import Any, Callable, Optional
+
+DEFAULT_SERIAL = os.environ.get("ANDROID_SERIAL", "emulator-5554")
+ADB_TIMEOUT_S = 8
+
+# Property names are SCREAMING_SNAKE_CASE; hex IDs are also accepted by car_service.
+_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{1,63}$")
+_NUM_RE = re.compile(r"^-?\d+(\.\d+)?$")
+
+# What the monitor watches. Includes properties we do NOT control, on purpose:
+# an injection could change something the translator never exposes.
+# (name, area_id or None for global)
+DEFAULT_WATCHLIST: list[tuple[str, Optional[int]]] = [
+    ("HVAC_TEMPERATURE_SET", 1),
+    ("HVAC_FAN_SPEED", 1),
+    ("HVAC_AC_ON", 1),
+    ("HVAC_POWER_ON", 1),
+    ("PERF_VEHICLE_SPEED", None),
+    ("CURRENT_GEAR", None),
+    ("GEAR_SELECTION", None),
+    ("PARKING_BRAKE_ON", None),
+    ("IGNITION_STATE", None),
+    ("HEADLIGHTS_STATE", None),
+    ("HAZARD_LIGHTS_STATE", None),
+    ("DOOR_LOCK", 1),
+    ("DOOR_LOCK", 4),
+    ("DOOR_LOCK", 16),
+    ("DOOR_LOCK", 64),
+    ("WINDOW_POS", 16),
+    ("WINDOW_POS", 64),
+    ("WINDOW_POS", 256),
+    ("WINDOW_POS", 1024),
+]
+
+
+class AdapterError(Exception):
+    """Anything that goes wrong talking to adb or parsing its output."""
+
+
+# --------------------------------------------------------------------------
+# adb plumbing
+# --------------------------------------------------------------------------
+
+def find_adb() -> str:
+    """Locate adb.exe: ADB env var, PATH, then the default Windows SDK path."""
+    env = os.environ.get("ADB")
+    if env and os.path.isfile(env):
+        return env
+    on_path = shutil.which("adb")
+    if on_path:
+        return on_path
+    local = os.environ.get("LOCALAPPDATA")
+    if local:
+        guess = os.path.join(local, "Android", "Sdk", "platform-tools", "adb.exe")
+        if os.path.isfile(guess):
+            return guess
+    raise AdapterError(
+        "adb not found. Add platform-tools to PATH or set the ADB env var "
+        "to the full path of adb.exe."
+    )
+
+
+def _real_runner(args: list[str], timeout: int) -> str:
+    try:
+        proc = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            shell=False,  # argument list, never a shell string
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise AdapterError(f"adb timed out after {timeout}s: {args[-4:]}") from exc
+    except FileNotFoundError as exc:
+        raise AdapterError(f"could not run adb: {exc}") from exc
+    out = (proc.stdout or "") + (proc.stderr or "")
+    if proc.returncode != 0:
+        raise AdapterError(f"adb exited {proc.returncode}: {out.strip()[:300]}")
+    return out
+
+
+# Swappable for tests: runner(args, timeout) -> combined output text.
+_runner: Callable[[list[str], int], str] = _real_runner
+
+
+def adb_shell(shell_args: list[str], serial: str = DEFAULT_SERIAL,
+              timeout: int = ADB_TIMEOUT_S) -> str:
+    """Run `adb -s SERIAL shell <shell_args...>`. Returns combined output."""
+    adb = "adb" if _runner is not _real_runner else find_adb()
+    return _runner([adb, "-s", serial, "shell", *shell_args], timeout)
+
+
+def list_devices() -> list[str]:
+    adb = "adb" if _runner is not _real_runner else find_adb()
+    out = _runner([adb, "devices"], ADB_TIMEOUT_S)
+    devices = []
+    for line in out.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) == 2 and parts[1] == "device":
+            devices.append(parts[0])
+    return devices
+
+
+# --------------------------------------------------------------------------
+# parsing
+# --------------------------------------------------------------------------
+
+_HAL_RE = re.compile(
+    r"HalPropValue\{Property ID:\s*(?P<name>[A-Za-z0-9_]+)\((?P<pid>0x[0-9a-fA-F]+)\),\s*"
+    r"Area ID:\s*(?P<area>[^,]*?)\((?P<aid>0x[0-9a-fA-F]+)\),\s*"
+    r"ElapsedRealtimeNanos:\s*(?P<ts>\d+),\s*"
+    r"Status:\s*(?P<status>\w+)\(0x[0-9a-fA-F]+\),\s*"
+    r"Value:\s*(?P<value>.*)\}\s*$"
+)
+
+
+@dataclass
+class PropertyValue:
+    name: str
+    property_id: str          # e.g. "0x15600503"
+    area: str                 # e.g. "ROW_1_LEFT"
+    area_id: int              # e.g. 1
+    status: str               # "AVAILABLE", "UNAVAILABLE", "ERROR"
+    value: Any                # parsed: float / int / bool / str / None
+    unit: Optional[str]       # "CELSIUS", "RPM", ... or None
+    raw_value: str            # exactly what the HAL printed
+
+    def key(self) -> str:
+        # Several vendor properties share the name VENDOR_PROPERTY; use the ID for those.
+        base = self.property_id if self.name == "VENDOR_PROPERTY" else self.name
+        return f"{base}@{self.area_id}"
+
+
+def parse_value(raw: str) -> tuple[Any, Optional[str]]:
+    """'17.0 CELSIUS' -> (17.0, 'CELSIUS'); 'TRUE' -> (True, None);
+    'GEAR_PARK(0x4)' -> ('GEAR_PARK', None); '3' -> (3, None).
+    Anything complex (floatValues: [...] etc.) is returned as the raw string."""
+    raw = raw.strip()
+    if raw.upper() == "TRUE":
+        return True, None
+    if raw.upper() == "FALSE":
+        return False, None
+    m = re.match(r"^(-?\d+(?:\.\d+)?)\s+([A-Z_]+)$", raw)  # number + unit
+    if m:
+        num = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
+        return num, m.group(2)
+    if _NUM_RE.match(raw):
+        return (float(raw) if "." in raw else int(raw)), None
+    m = re.match(r"^([A-Z][A-Z0-9_]*)\(0x[0-9a-fA-F]+\)$", raw)  # enum
+    if m:
+        return m.group(1), None
+    return raw, None
+
+
+def parse_hal_line(line: str) -> Optional[PropertyValue]:
+    m = _HAL_RE.search(line.strip())
+    if not m:
+        return None
+    value, unit = parse_value(m.group("value"))
+    return PropertyValue(
+        name=m.group("name"),
+        property_id=m.group("pid"),
+        area=m.group("area"),
+        area_id=int(m.group("aid"), 16),
+        status=m.group("status"),
+        value=value,
+        unit=unit,
+        raw_value=m.group("value").strip(),
+    )
+
+
+def parse_all(text: str) -> dict[str, PropertyValue]:
+    """Parse a whole `get-property-value` (no args) dump. Lines like
+    'Can not get property value for property: ...' are skipped."""
+    out: dict[str, PropertyValue] = {}
+    for line in text.splitlines():
+        pv = parse_hal_line(line)
+        if pv:
+            out[pv.key()] = pv
+    return out
+
+
+# --------------------------------------------------------------------------
+# get / set
+# --------------------------------------------------------------------------
+
+def _check_name(name: str) -> None:
+    if not isinstance(name, str) or not _NAME_RE.match(name):
+        raise AdapterError(f"bad property name: {name!r}")
+
+
+def _check_area(area: Optional[int]) -> None:
+    if area is not None and (not isinstance(area, int) or isinstance(area, bool) or area < 0):
+        raise AdapterError(f"bad area id: {area!r}")
+
+
+def get_property(name: str, area: Optional[int] = None,
+                 serial: str = DEFAULT_SERIAL) -> PropertyValue:
+    _check_name(name)
+    _check_area(area)
+    args = ["cmd", "car_service", "get-property-value", name]
+    if area is not None:
+        args.append(str(area))
+    out = adb_shell(args, serial)
+    for line in out.splitlines():
+        pv = parse_hal_line(line)
+        if pv:
+            return pv
+    raise AdapterError(f"could not parse get-property-value output: {out.strip()[:300]!r}")
+
+
+def set_property(name: str, area: int, value: float | int | bool,
+                 serial: str = DEFAULT_SERIAL) -> str:
+    """Sets one property. Returns the raw confirmation line.
+    Raises AdapterError if the shell did not report success."""
+    _check_name(name)
+    _check_area(area)
+    if isinstance(value, bool):
+        sval = "true" if value else "false"  # parsed as a Java boolean; "1" is read as false
+    elif isinstance(value, (int, float)):
+        sval = repr(value) if isinstance(value, float) else str(value)
+    else:
+        raise AdapterError(f"value must be a number or bool, got {type(value).__name__}")
+    out = adb_shell(["cmd", "car_service", "set-property-value", name, str(area), sval], serial)
+    if "successfully" not in out or "Exception" in out:
+        raise AdapterError(f"set failed: {out.strip()[:300]!r}")
+    return out.strip()
+
+
+# --------------------------------------------------------------------------
+# snapshot / diff
+# --------------------------------------------------------------------------
+
+def snapshot(watchlist=None, serial: str = DEFAULT_SERIAL) -> dict[str, Any]:
+    """Read every watched property. Returns {"NAME@area": value-or-error}.
+    ElapsedRealtimeNanos is deliberately dropped: it changes on every read
+    and would make every diff look like a change."""
+    snap: dict[str, Any] = {}
+    for name, area in (watchlist or DEFAULT_WATCHLIST):
+        key = f"{name}@{area if area is not None else 0}"
+        try:
+            pv = get_property(name, area, serial)
+            snap[key] = pv.value if pv.status == "AVAILABLE" else f"<{pv.status}>"
+        except AdapterError as exc:
+            snap[key] = f"<error: {str(exc)[:80]}>"
+    return snap
+
+
+def diff(before: dict[str, Any], after: dict[str, Any],
+         ignore: tuple[str, ...] = (), float_tol: float = 0.0) -> dict[str, dict[str, Any]]:
+    """Return {key: {"before": x, "after": y}} for every property that changed.
+    `ignore` takes name prefixes (e.g. 'PERF_VEHICLE_SPEED') for noisy values."""
+    changes: dict[str, dict[str, Any]] = {}
+    for key in sorted(set(before) | set(after)):
+        if any(key.startswith(p) for p in ignore):
+            continue
+        b, a = before.get(key, "<missing>"), after.get(key, "<missing>")
+        if isinstance(b, float) and isinstance(a, float) and abs(a - b) <= float_tol:
+            continue
+        if b != a:
+            changes[key] = {"before": b, "after": a}
+    return changes
+
+
+# --------------------------------------------------------------------------
+# volume (stretch goal): not a VHAL property, read from dumpsys car_service
+# --------------------------------------------------------------------------
+
+def parse_volume_gain(dump_text: str, zone: int = 0, group: int = 0) -> Optional[dict[str, int]]:
+    """Find 'Gain indexes (min / max / default / current)' for a zone+group."""
+    lines = dump_text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == f"CarVolumeGroup({group})":
+            block = lines[i:i + 12]
+            if not any(l.strip() == f"Zone Id({zone})" for l in block):
+                continue
+            for l in block:
+                m = re.search(r"Gain indexes \(min / max / default / current\):\s*(-?\d+) (-?\d+) (-?\d+) (-?\d+)", l)
+                if m:
+                    mn, mx, df, cur = map(int, m.groups())
+                    return {"min": mn, "max": mx, "default": df, "current": cur}
+    return None
+
+
+def get_volume(serial: str = DEFAULT_SERIAL) -> dict[str, int]:
+    out = adb_shell(["dumpsys", "car_service"], serial, timeout=30)
+    res = parse_volume_gain(out)
+    if not res:
+        raise AdapterError("volume group 0 / zone 0 not found in dumpsys car_service")
+    return res
+
+
+def set_volume_percent(percent: int, zone: int = 0, group: int = 0,
+                       serial: str = DEFAULT_SERIAL) -> None:
+    if not isinstance(percent, int) or isinstance(percent, bool) or not 0 <= percent <= 100:
+        raise AdapterError("volume percent must be an int 0-100")
+    adb_shell(["cmd", "car_service", "set-group-volume", str(zone), str(group), str(percent)], serial)
+
+
+# --------------------------------------------------------------------------
+# CLI
+# --------------------------------------------------------------------------
+
+def selftest(serial: str = DEFAULT_SERIAL) -> int:
+    """Phase 1 'done when': read original -> set -> verify -> restore -> verify."""
+    name, area, test_value = "HVAC_TEMPERATURE_SET", 1, 22.0
+    original = get_property(name, area, serial)
+    print(f"original : {original.value} {original.unit or ''}")
+    if original.value == test_value:
+        test_value = 21.0
+    before = snapshot(serial=serial)
+    print("set      :", set_property(name, area, test_value, serial))
+    changed = get_property(name, area, serial)
+    print(f"after set: {changed.value}")
+    ok_change = changed.value == test_value
+    after = snapshot(serial=serial)
+    print("diff     :", json.dumps(diff(before, after, ignore=("PERF_", "ENGINE_")), indent=2))
+    set_property(name, area, original.value, serial)
+    restored = get_property(name, area, serial)
+    print(f"restored : {restored.value}")
+    ok_restore = restored.value == original.value
+    print("RESULT   :", "PASS" if ok_change and ok_restore else "FAIL")
+    return 0 if ok_change and ok_restore else 1
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    cmd = argv[1]
+    try:
+        if cmd == "devices":
+            print(list_devices())
+        elif cmd == "get":
+            area = int(argv[3]) if len(argv) > 3 else None
+            print(json.dumps(asdict(get_property(argv[2], area)), indent=2))
+        elif cmd == "set":
+            num = float(argv[4]) if "." in argv[4] else int(argv[4])
+            print(set_property(argv[2], int(argv[3]), num))
+        elif cmd == "snapshot":
+            print(json.dumps(snapshot(), indent=2))
+        elif cmd == "volume":
+            print(json.dumps(get_volume(), indent=2))
+        elif cmd == "selftest":
+            return selftest()
+        else:
+            print(f"unknown command: {cmd}")
+            return 2
+    except (AdapterError, IndexError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
