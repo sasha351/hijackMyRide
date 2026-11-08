@@ -2,6 +2,53 @@
 
 ECE690S final project: a simulated vehicle testbench for investigating LLM prompt injection.
 
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `assistant/` | LLM assistant, tool contract, offline fake, and mock translator |
+| `translator/` | Phase 1 ADB vehicle adapter and its offline tests |
+| `tests/` | Assistant offline tests |
+| `experiments/` | Normal-request inputs and experiment runner |
+| `fixtures/` | Simulated external content for experiments |
+| `logs/` | Local generated JSONL results (not tracked) |
+| `tasks.md` | Team assignments and phase milestones |
+
+Both implementations are on `main`. The assistant still uses its mock translator;
+connecting it to the ADB adapter is the next integration step. Research documents
+and the vehicle property catalog remain at the repository root.
+
+## Python setup and offline checks
+
+Run commands from the repository root. Use one environment for both packages.
+On macOS/Linux, a new checkout can use:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q tests translator
+python experiments/run_normal.py fake
+```
+
+On Windows PowerShell, create it with `py -m venv .venv` and activate it with
+`.venv\Scripts\Activate.ps1`, then use the same `python` commands above.
+In the existing macOS checkout, `.venv` is a symlink to `.venv.nosync`;
+keep that environment and activate `.venv/bin/activate` without recreating it.
+
+The tests and fake experiment require neither an emulator nor a Gemini API key.
+For Gemini, copy `.env.example` to `.env` only if `.env` does not already exist,
+then fill in your local configuration. Never commit `.env`.
+See [the assistant guide](assistant/README.md) for provider and logging details.
+
+## Branch workflow
+
+Start new work on a short-lived branch from updated `main`, run both test suites,
+and merge it back when ready. `llmIntegration` is retained as the pre-merge
+reference; start subsequent integration work from `main`.
+
+## Emulator setup
+
 ## 1. Install the tools
 
 Install [Android Studio](https://developer.android.com/studio) and finish its setup wizard. **No new Android project is needed, and you do not need to open this repo in Android Studio.**
@@ -65,6 +112,6 @@ Open the emulator's **⋮ > Extended controls > Car data / Car sensor data**. Co
 
 Share a screenshot of the running emulator, your image name/API/revision, architecture, and whether both ADB checks passed. Keep SDK downloads and virtual-device files out of Git.
 
-**Stuck?** See [the detailed setup guide](EMULATOR_SETUP.md) for Windows virtualization fixes, image-selection rationale, and troubleshooting. Windows on ARM needs a separate host-compatibility check.
+**Stuck?** Recheck the SDK path, image, and ADB checks above with the team. Windows on ARM needs a separate host-compatibility check.
 
 This completes emulator setup. Programmatic vehicle control and its required permissions still need verification.

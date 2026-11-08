@@ -1,9 +1,14 @@
 startingPlan.md
 threading optimization for later.rtf
 
-# Task 3
+# Local configuration and Python environment
 .env
 __pycache__/
 .pytest_cache/
 .venv
 .venv.nosync/
+.venv 2/
+
+# Generated experiment and session output
+logs/*.jsonl
+:memory:.ses

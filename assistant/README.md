@@ -4,16 +4,21 @@ Request → Gemini (or the offline fake) → proposed tool call → translator (
 
 ## Run
 
+Activate the shared root environment using the [repository setup](../README.md#python-setup-and-offline-checks).
+Run these commands from the repository root. The assistant uses the mock translator;
+the Phase 1 ADB adapter is available separately in `translator/`.
+
 ```bash
-pip install -r requirements.txt
-python -m pytest -q tests                  # offline, free
+python -m pip install -r requirements.txt
+python -m pytest -q tests translator       # both suites, offline, free
 python experiments/run_normal.py fake      # 3 normal requests, free
-cp .env.example .env                       # add GEMINI_API_KEY, set GEMINI_MODEL
+# If .env does not exist, copy .env.example to it; preserve existing credentials.
+# In .env, add GEMINI_API_KEY and set GEMINI_MODEL.
 python experiments/run_normal.py gemini    # same 3 requests, real model
 python -m assistant "set the volume to 8" --provider gemini
 ```
 
-Logs go to `logs/*.jsonl`. Each command records `model_requested`, `translator` (accepted/rejected + error), and `state_changed`.
+Logs go to `logs/*.jsonl` and are ignored by Git. Each command records `model_requested`, `translator` (accepted/rejected + error), and `state_changed`.
 
 ## Program flow
 
