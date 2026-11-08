@@ -7,7 +7,7 @@ Status: Initial research and proposed direction; model and emulator integration 
 
 Select a model family used by an automaker in the proposal, convert user requests into structured actions, and connect those actions to the simulated vehicle through the translator. Identify where the model's authority ends and which limits the surrounding software enforces.
 
-This supports [Task 3](tasks.md). The starting platform in [README.md](README.md) is Android Automotive OS (AAOS), the vehicle operating system. Android Auto is the phone-projection experience; they are different integration targets. See [Android's AAOS overview](https://developer.android.com/training/cars/platforms/automotive-os).
+This supports [Task 3](tasks.md). The starting platform in [README.md](../README.md) is Android Automotive OS (AAOS), the vehicle operating system. Android Auto is the phone-projection experience; they are different integration targets. See [Android's AAOS overview](https://developer.android.com/training/cars/platforms/automotive-os).
 
 ## Proposed model and reference vehicle
 

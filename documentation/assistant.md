@@ -64,6 +64,8 @@ The fake client answers locally and skips the Gemini API call. Success is judged
 
 ## Layout
 
+Paths below are relative to `assistant/` at the repository root.
+
 | File | Role |
 | --- | --- |
 | `contract.py` | Tool schema, `Command`/`Result`, limits. **Agree this with Task 1.** |

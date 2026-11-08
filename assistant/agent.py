@@ -1,6 +1,6 @@
 """Agent loop: request -> model -> proposed command -> translator -> state read-back.
 
-Logs three separate outcomes per command (see initialPlan.md):
+Logs three separate outcomes per command (see documentation/initialPlan.md):
   1. model_requested   - what the model asked for
   2. translator        - accepted / rejected, and why
   3. state_changed     - did observed state actually change

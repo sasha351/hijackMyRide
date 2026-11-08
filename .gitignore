@@ -1,14 +1,22 @@
+# Personal scratch notes
 startingPlan.md
 threading optimization for later.rtf
 
 # Local configuration and Python environment
 .env
+.env.*
+!.env.example
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .venv
 .venv.nosync/
 .venv 2/
 
 # Generated experiment and session output
-logs/*.jsonl
+/logs/*
+!/logs/.gitkeep
 :memory:.ses
+
+# macOS metadata
+.DS_Store
