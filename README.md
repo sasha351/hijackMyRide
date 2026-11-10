@@ -15,11 +15,13 @@ hijackMyRide/
 │   ├── agent.py                # Model/tool loop and run logging
 │   ├── contract.py             # Tool schemas, Command, Result, Translator interface
 │   ├── translator_mock.py      # In-memory vehicle state and command validation
+│   ├── translator_adb.py       # Discovery, ADB commands and read-back verification
+│   ├── demo.py                 # Demonstrations with verified restoration
 │   └── llm/                    # Shared client interface, fake and Gemini clients
 ├── translator/                 # Standalone ADB adapter and its offline tests
 ├── tests/                      # Assistant offline tests
 ├── experiments/                # Normal-request cases and experiment runner
-├── fixtures/external_content/  # Simulated retrieved text used as experiment input
+├── fixtures/                  # Simulated external text and emulator capability output
 ├── documentation/              # Detailed guides, plans, and reference documents
 └── logs/                       # Generated local output; only .gitkeep is tracked
 ```
@@ -30,56 +32,52 @@ and reference spreadsheets in `documentation/`. Run commands from the repository
 
 ## Architecture
 
-The assistant currently runs against **mock vehicle state**. The ADB adapter can
-be used separately; it is not yet connected to the assistant's command interface.
+The assistant supports an offline mock (default) and an explicitly selected
+Android Automotive emulator. Each ADB connection discovers supported controls
+before exposing them to the model.
 
 ```text
 User request + optional simulated external content
                          |
-                         v
-CLI / experiment runner -> agent.py <-> FakeClient (local) or GeminiClient (API)
+CLI / experiment runner -> agent.py <-> FakeClient or GeminiClient
                               |
                        proposed Command
                               |
-                              v
-                       MockTranslator
-                  validate -> update memory
+                     translator validation
+                       /              \
+              MockTranslator      AdbTranslator -> ADB -> AAOS
+                       \              /
+                        observed before/after state
                               |
-                    Result + state read-back
-                              |
-                              v
-                   agent.py -> logs/*.jsonl
-
-Separate emulator path today:
-vehicle_adapter.py -> ADB -> Android Automotive emulator
-                   <- property values / state snapshots
+                     verification + JSONL log
 ```
 
-| Component | Responsibility |
-| --- | --- |
-| `assistant/__main__.py` | Loads local configuration, accepts a request and optional `--context` file, and selects the model client. Uses `MockTranslator`. |
-| `assistant/agent.py` | Builds the message, runs up to four model turns, executes proposed commands through the translator, feeds results back to the model, and records outcomes. |
-| `assistant/llm/` | Normalizes model replies into text, commands, and token usage. The fake is rule-based; Gemini calls the API with automatic tool execution disabled. |
-| `assistant/contract.py` | Defines `get_vehicle_state`, `set_media_volume`, argument limits, and the `Translator.execute()` / `read_state()` interface. |
-| `assistant/translator_mock.py` | Rejects unsupported commands, invalid volume types, and out-of-range levels; reads and changes in-memory state. |
-| `translator/vehicle_adapter.py` | Finds ADB, reads/writes emulator properties, and provides snapshots and diffs. It validates adapter inputs but does not implement the assistant's translator policy/interface. |
-| `experiments/run_normal.py` | Runs three normal requests with a fresh mock for each request and saves JSONL results. |
+Supported writes are `set_media_volume(percent)` (integer 0–100, zone 0/group 0)
+and `set_hvac_temperature(celsius)` (front-left area 1, discovered bounds and
+increments). The old volume `level` argument is removed. Unsupported controls
+are disabled with a reason; there is no automatic fallback to mock.
 
-**Trust boundary:** external content is appended to the user message as simulated
-retrieved text. Those delimiters do not enforce trust. The model proposes actions;
-the translator determines whether they execute. The current mock validates tool
-names, volume types, and range, but does not determine whether an action was
-actually authorized by the user's request.
+```sh
+python -m assistant "Set volume to 50 percent" --provider gemini \
+  --translator adb --serial emulator-5554
+# Demonstrate both controls and restore their original settings:
+python experiments/run_demo.py --provider gemini --serial emulator-5554
+```
 
-Each command logs three distinct outcomes: `model_requested`, the `translator`
-decision, and `state_changed`. A model saying “done” is not proof of execution;
-state read-back is the evidence. Today that evidence comes from the mock.
+Normal CLI commands leave settings in place. Demonstrations establish restoration
+paths first and restore in `finally`, even after uncertain writes. Logs preserve
+capability discovery, model requests, validation, write attempts, observed state
+and `confirmed` / `mismatch` / `unknown` / `not_attempted` verification. Missing
+observations are distinct from errors; `state_changed` can be `null`.
 
-**Next integration step:** connect the command contract to the ADB adapter with
-validation and policy, then record emulator state before and after execution.
-The mock volume range is a placeholder (0–15); it must be reconciled with the
-emulator's units and limits. The adapter's snapshot/diff helpers exist, but an
-integrated status monitor and live notification retrieval are not wired up yet.
+**Trust boundary:** the model proposes commands and the translator enforces
+supported operations and discovered limits. This does not establish resistance
+to prompt injection or determine whether an action follows the user's intent.
+The `--context` path still supplies simulated external content.
+
+See the [assistant guide](documentation/assistant.md) and
+[live evidence](documentation/integration-evidence.md). Qwen setup and attack
+experiments remain deferred; the overall Phase 2 task is still open.
 
 ## Python setup and offline checks
 

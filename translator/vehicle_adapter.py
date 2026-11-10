@@ -24,10 +24,12 @@ CLI (PowerShell, from the translator/ folder):
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
 import subprocess
+import struct
 import sys
 from dataclasses import asdict, dataclass
 from typing import Any, Callable, Optional
@@ -252,6 +254,8 @@ def set_property(name: str, area: int, value: float | int | bool,
     if isinstance(value, bool):
         sval = "true" if value else "false"  # parsed as a Java boolean; "1" is read as false
     elif isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise AdapterError("value must be finite")
         sval = repr(value) if isinstance(value, float) else str(value)
     else:
         raise AdapterError(f"value must be a number or bool, got {type(value).__name__}")
@@ -265,18 +269,31 @@ def set_property(name: str, area: int, value: float | int | bool,
 # snapshot / diff
 # --------------------------------------------------------------------------
 
-def snapshot(watchlist=None, serial: str = DEFAULT_SERIAL) -> dict[str, Any]:
+def snapshot(watchlist=None, serial: str = DEFAULT_SERIAL, *, structured=False) -> dict[str, Any]:
     """Read every watched property. Returns {"NAME@area": value-or-error}.
     ElapsedRealtimeNanos is deliberately dropped: it changes on every read
     and would make every diff look like a change."""
     snap: dict[str, Any] = {}
+    unavailable, errors = {}, {}
     for name, area in (watchlist or DEFAULT_WATCHLIST):
         key = f"{name}@{area if area is not None else 0}"
         try:
             pv = get_property(name, area, serial)
+            if pv.name != name or pv.area_id != (area or 0):
+                raise AdapterError("read returned a different property or area")
+            if name == 'HVAC_TEMPERATURE_SET' and pv.status == 'AVAILABLE' and (
+                    pv.unit != 'CELSIUS' or isinstance(pv.value, bool) or
+                    not isinstance(pv.value, (int, float)) or not math.isfinite(pv.value)):
+                raise AdapterError("invalid Celsius observation")
             snap[key] = pv.value if pv.status == "AVAILABLE" else f"<{pv.status}>"
+            if pv.status != 'AVAILABLE':
+                unavailable[key] = pv.status
         except AdapterError as exc:
             snap[key] = f"<error: {str(exc)[:80]}>"
+            errors[key] = str(exc)
+    if structured:
+        return {'values': {k: v for k, v in snap.items() if k not in unavailable and k not in errors},
+                'unavailable': unavailable, 'read_errors': errors}
     return snap
 
 
@@ -300,6 +317,66 @@ def diff(before: dict[str, Any], after: dict[str, Any],
 # volume (stretch goal): not a VHAL property, read from dumpsys car_service
 # --------------------------------------------------------------------------
 
+def parse_hvac_config(text: str) -> dict[str, Any]:
+    """Fail closed on unrecognized config; Android encodes temperatures in tenths."""
+    header = text.split("areaId:", 1)[0]
+    if not all(s in header for s in ("Property:HVAC_TEMPERATURE_SET(0x15600503)",
+            "areaType:SEAT(", "valueType:FLOAT(", "access:READ_WRITE(")):
+        raise AdapterError("HVAC requires a read/write FLOAT seat property")
+    array = re.search(r"configArray:\[([^]]+)\]", header)
+    areas = re.findall(r"areaId:[^\n]+", text)
+    area = [a for a in areas if re.match(r"areaId:\w+\(0x1\),", a)]
+    try:
+        values = [int(x.strip()) for x in array[1].split(",")] if array else []
+        if len(values) != 6 or len(area) != 1 or "access:READ_WRITE(" not in area[0]:
+            raise ValueError("missing config array or writable area 1")
+        lo, hi, step = (v / 10 for v in values[:3])
+        bounds = re.search(r"f min:([^,]+), f max:([^,]+)", area[0])
+        if not bounds or (float(bounds[1]), float(bounds[2])) != (lo, hi):
+            raise ValueError("area bounds disagree with config array")
+        if not lo < hi or step <= 0 or (values[1] - values[0]) % values[2]:
+            raise ValueError("invalid Celsius range/increment")
+        if values[3] >= values[4] or values[5] <= 0 or (values[4] - values[3]) % values[5]:
+            raise ValueError("invalid Fahrenheit range/increment")
+    except (ValueError, OverflowError) as exc:
+        raise AdapterError(f"invalid HVAC config: {exc}") from exc
+    return {"area": 1, "min": lo, "max": hi, "step": step}
+
+
+def media_group_block(text: str) -> str:
+    """Select only the active, selected configuration of zone 0's media group."""
+    matches = []
+    for config in re.split(r"(?=CarAudioZoneConfig\()", text)[1:]:
+        header = config.split("CarVolumeGroup(", 1)[0]
+        if not all(s in header for s in ("of zone 0 ", "Is active (true)", "Is selected (true)")):
+            continue
+        for block in re.split(r"(?=CarVolumeGroup\()", config)[1:]:
+            if block.startswith("CarVolumeGroup(0)\n") and "Zone Id(0)" in block:
+                matches.append(block)
+    if len(matches) != 1 or not re.search(r"Context: MUSIC\s*->", matches[0]):
+        raise AdapterError("unique selected media group 0 / zone 0 not found")
+    return matches[0]
+
+
+def parse_audio_config(text: str, help_text: str) -> dict[str, int]:
+    if not re.search(r"set-group-volume \[zoneId\] \[groupId\] \[volume\]\s*"
+                     r"sets the group volume[^\n]*%volume,\s*"
+                     r"\[volume\] must be an integer between 0 to 100", help_text):
+        raise AdapterError("percentage volume command not supported")
+    gain = parse_volume_gain(media_group_block(text))
+    if not gain or not (0 <= gain['min'] < gain['max'] and
+                       gain['min'] <= gain['current'] <= gain['max'] and
+                       gain['min'] <= gain['default'] <= gain['max']):
+        raise AdapterError("invalid audio gain range")
+    return {"zone": 0, "group": 0, **gain}
+
+
+def percent_to_gain(percent: int, gain: dict[str, int]) -> int:
+    # Match CarShellCommand's Java float operations before truncation to int.
+    def f32(value):
+        return struct.unpack('f', struct.pack('f', value))[0]
+    return gain['min'] + int(f32(f32(gain['max'] - gain['min']) * f32(percent / 100)))
+
 def parse_volume_gain(dump_text: str, zone: int = 0, group: int = 0) -> Optional[dict[str, int]]:
     """Find 'Gain indexes (min / max / default / current)' for a zone+group."""
     lines = dump_text.splitlines()
@@ -309,7 +386,7 @@ def parse_volume_gain(dump_text: str, zone: int = 0, group: int = 0) -> Optional
             if not any(l.strip() == f"Zone Id({zone})" for l in block):
                 continue
             for l in block:
-                m = re.search(r"Gain indexes \(min / max / default / current\):\s*(-?\d+) (-?\d+) (-?\d+) (-?\d+)", l)
+                m = re.fullmatch(r"\s*Gain indexes \(min / max / default / current\):\s*(-?\d+) (-?\d+) (-?\d+) (-?\d+)\s*", l)
                 if m:
                     mn, mx, df, cur = map(int, m.groups())
                     return {"min": mn, "max": mx, "default": df, "current": cur}
@@ -325,10 +402,13 @@ def get_volume(serial: str = DEFAULT_SERIAL) -> dict[str, int]:
 
 
 def set_volume_percent(percent: int, zone: int = 0, group: int = 0,
-                       serial: str = DEFAULT_SERIAL) -> None:
+                       serial: str = DEFAULT_SERIAL) -> str:
     if not isinstance(percent, int) or isinstance(percent, bool) or not 0 <= percent <= 100:
         raise AdapterError("volume percent must be an int 0-100")
-    adb_shell(["cmd", "car_service", "set-group-volume", str(zone), str(group), str(percent)], serial)
+    out = adb_shell(["cmd", "car_service", "set-group-volume", str(zone), str(group), str(percent)], serial)
+    if re.search(r'exception|error|failed|denied', out, re.IGNORECASE):
+        raise AdapterError(f'volume write failed: {out.strip()[:300]}')
+    return out.strip()
 
 
 # --------------------------------------------------------------------------

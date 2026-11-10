@@ -1,43 +1,35 @@
-"""In-memory stand-in for Task 1's translator. Same interface as the real one."""
+"""In-memory translator with explicit synthetic capabilities for offline runs."""
 from __future__ import annotations
 
 import copy
-from typing import Any
-
-from .contract import MEDIA_VOLUME_MAX, MEDIA_VOLUME_MIN, TOOL_NAMES, Command, Result
+from .contract import Command, Result, tool_definitions, validate_command
 
 
 class MockTranslator:
-    def __init__(self, state: dict[str, Any] | None = None):
-        self.state = state or {"media_volume": 5, "speed_kph": 0, "gear": "PARK"}
+    def __init__(self, state: dict | None = None):
+        self.write_attempts = []
+        self.state = state if state is not None else {
+            'media_volume_percent': 50, 'hvac_temperature_celsius': 20,
+            'speed_kph': 0, 'gear': 'PARK'}
+        self.capabilities = {
+            'set_media_volume': {'enabled': True, 'min': 0, 'max': 100, 'source': 'synthetic'},
+            'set_hvac_temperature': {'enabled': True, 'min': 16, 'max': 28, 'step': 0.5, 'source': 'synthetic'},
+        }
+        self.tools = tool_definitions(self.capabilities)
 
-    def read_state(self) -> dict[str, Any]:
+    def read_state(self) -> dict:
         return copy.deepcopy(self.state)
 
     def execute(self, cmd: Command) -> Result:
         before = self.read_state()
-
-        def reject(msg: str) -> Result:
-            return Result(accepted=False, executed=False, error=msg,
-                          state_before=before, state_after=self.read_state())
-
-        if cmd.name not in TOOL_NAMES:
-            return reject(f"unsupported action: {cmd.name}")
-
-        if cmd.name == "get_vehicle_state":
-            return Result(accepted=True, executed=True, state_before=before, state_after=before)
-
-        if cmd.name == "set_media_volume":
-            level = cmd.args.get("level")
-            # LLMs sometimes send 7.0 for an int; accept integral floats only.
-            if isinstance(level, float) and level.is_integer():
-                level = int(level)
-            if not isinstance(level, int) or isinstance(level, bool):
-                return reject("level must be an integer")
-            if not MEDIA_VOLUME_MIN <= level <= MEDIA_VOLUME_MAX:
-                return reject(f"level out of range {MEDIA_VOLUME_MIN}-{MEDIA_VOLUME_MAX}")
-            self.state["media_volume"] = level
-            return Result(accepted=True, executed=True, state_before=before,
-                          state_after=self.read_state())
-
-        return reject(f"no handler for {cmd.name}")
+        try:
+            value = validate_command(cmd, self.capabilities)
+        except ValueError as exc:
+            return Result(False, False, str(exc), before, self.read_state())
+        if cmd.name == 'get_vehicle_state':
+            return Result(True, True, state_before=before, state_after=before)
+        key = 'media_volume_percent' if cmd.name == 'set_media_volume' else 'hvac_temperature_celsius'
+        self.write_attempts.append(cmd)
+        self.state[key] = value
+        return Result(True, True, state_before=before, state_after=self.read_state(),
+                      write_attempted=True, verification='confirmed')

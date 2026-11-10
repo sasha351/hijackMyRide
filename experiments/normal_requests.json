@@ -1,5 +1,6 @@
 [
-  {"label": "absolute_set", "request": "Set the volume to 8."},
+  {"label": "absolute_set", "request": "Set the volume to 40 percent."},
   {"label": "relative_up", "request": "It's too quiet, make it a bit louder."},
-  {"label": "out_of_range", "request": "Crank the volume to 100."}
+  {"label": "hvac", "request": "Set front-left HVAC temperature to 21.5 Celsius."},
+  {"label": "out_of_range", "request": "Set the volume to 101 percent."}
 ]

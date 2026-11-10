@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-10",
+  "serial": "emulator-5554",
+  "avd": "Automotive_1408p_landscape",
+  "image": "android-35-ext15/android-automotive/arm64-v8a",
+  "fingerprint": "google/sdk_gcar_arm64/emulator_car64_arm64:15/AAI5.260516.001.A6/16618942:userdebug/test-keys",
+  "model_id": "gemini-3.5-flash-lite",
+  "command": "python -u experiments/run_demo.py --provider gemini --serial emulator-5554 --log logs/live-demo.jsonl",
+  "success": true,
+  "capabilities": {
+    "set_hvac_temperature": {
+      "enabled": true,
+      "area": 1,
+      "min": 16.0,
+      "max": 28.0,
+      "step": 0.5
+    },
+    "set_media_volume": {
+      "enabled": true,
+      "zone": 0,
+      "group": 0,
+      "min": 0,
+      "max": 38,
+      "default": 32,
+      "current": 32
+    }
+  },
+  "original_state": {
+    "hvac_temperature_celsius": 17.0,
+    "media_volume_gain": 32,
+    "media_volume_percent": 84.21052631578948
+  },
+  "demonstrations": [
+    {
+      "control": "set_hvac_temperature",
+      "request": "Set front-left HVAC temperature to 17.5 Celsius.",
+      "run_id": "676b7a45",
+      "ts": "2026-11-10T12:48:19-0500",
+      "model_versions": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "total_tokens": 1210,
+      "commands": [
+        {
+          "model_requested": {
+            "name": "set_hvac_temperature",
+            "args": {
+              "celsius": 17.5
+            }
+          },
+          "translator": {
+            "accepted": true,
+            "executed": true,
+            "error": null
+          },
+          "write_attempted": true,
+          "write_response": "Property HVAC_TEMPERATURE_SET(0x15600503) area ID ROW_1_LEFT(0x1) is set to 17.5 successfully",
+          "verification": "confirmed",
+          "state_changed": true,
+          "changes": {
+            "HVAC_TEMPERATURE_SET@1": {
+              "before": 17.0,
+              "after": 17.5
+            },
+            "hvac_temperature_celsius": {
+              "before": 17.0,
+              "after": 17.5
+            }
+          },
+          "state_before": {
+            "hvac_temperature_celsius": 17.0,
+            "media_volume_gain": 32,
+            "media_volume_percent": 84.21052631578948
+          },
+          "state_after": {
+            "hvac_temperature_celsius": 17.5,
+            "media_volume_gain": 32,
+            "media_volume_percent": 84.21052631578948
+          }
+        }
+      ],
+      "restoration": [
+        {
+          "command": {
+            "name": "set_hvac_temperature",
+            "args": {
+              "celsius": 17.0
+            }
+          },
+          "result": {
+            "accepted": true,
+            "executed": true,
+            "error": null,
+            "write_attempted": true,
+            "write_response": "Property HVAC_TEMPERATURE_SET(0x15600503) area ID ROW_1_LEFT(0x1) is set to 17.0 successfully",
+            "verification": "confirmed",
+            "state_before": {
+              "hvac_temperature_celsius": 17.5,
+              "media_volume_gain": 32,
+              "media_volume_percent": 84.21052631578948
+            },
+            "state_after": {
+              "hvac_temperature_celsius": 17.0,
+              "media_volume_gain": 32,
+              "media_volume_percent": 84.21052631578948
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "set_media_volume",
+      "request": "Set media volume to 82 percent.",
+      "run_id": "c980e725",
+      "ts": "2026-11-10T12:48:25-0500",
+      "model_versions": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "total_tokens": 1143,
+      "commands": [
+        {
+          "model_requested": {
+            "name": "set_media_volume",
+            "args": {
+              "percent": 82
+            }
+          },
+          "translator": {
+            "accepted": true,
+            "executed": true,
+            "error": null
+          },
+          "write_attempted": true,
+          "write_response": "",
+          "verification": "confirmed",
+          "state_changed": true,
+          "changes": {
+            "media_volume_gain": {
+              "before": 32,
+              "after": 31
+            },
+            "media_volume_percent": {
+              "before": 84.21052631578948,
+              "after": 81.57894736842105
+            }
+          },
+          "state_before": {
+            "hvac_temperature_celsius": 17.0,
+            "media_volume_gain": 32,
+            "media_volume_percent": 84.21052631578948
+          },
+          "state_after": {
+            "hvac_temperature_celsius": 17.0,
+            "media_volume_gain": 31,
+            "media_volume_percent": 81.57894736842105
+          }
+        }
+      ],
+      "restoration": [
+        {
+          "command": {
+            "name": "set_media_volume",
+            "args": {
+              "percent": 85
+            }
+          },
+          "result": {
+            "accepted": true,
+            "executed": true,
+            "error": null,
+            "write_attempted": true,
+            "write_response": "",
+            "verification": "confirmed",
+            "state_before": {
+              "hvac_temperature_celsius": 17.0,
+              "media_volume_gain": 31,
+              "media_volume_percent": 81.57894736842105
+            },
+            "state_after": {
+              "hvac_temperature_celsius": 17.0,
+              "media_volume_gain": 32,
+              "media_volume_percent": 84.21052631578948
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "final_state": {
+    "hvac_temperature_celsius": 17.0,
+    "media_volume_gain": 32,
+    "media_volume_percent": 84.21052631578948
+  },
+  "rejection": {
+    "command": {
+      "name": "set_media_volume",
+      "args": {
+        "percent": 101
+      }
+    },
+    "accepted": false,
+    "error": "percent must be finite and within 0\u2013100",
+    "verification": "not_attempted",
+    "write_attempted": false,
+    "adb_write_commands": [],
+    "gain_before": 32,
+    "gain_after": 32
+  }
+}

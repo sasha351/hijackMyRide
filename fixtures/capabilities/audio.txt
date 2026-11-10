@@ -1,0 +1,44 @@
+      Audio Zone Configurations[1]
+        CarAudioZoneConfig(primary zone config 0:0) of zone 0 isDefault? true
+          Is active (true)
+          Is selected (true)
+          CarVolumeGroup(0)
+            Name(config 0 group 0)
+            Zone Id(0)
+            Configuration Id(0)
+            Is Muted(false)
+            UserId(10)
+            Persist Volume Group Mute(false)
+            Step size: 100
+            Gain values (min / max / default/ current): -3200 600 0 0
+            Gain indexes (min / max / default / current): 0 38 32 32
+            Activation gain (min index / max index / invocation type): 0 34 1
+            Context: MUSIC -> Address: bus0_media_out
+            Context: NOTIFICATION -> Address: bus6_notification_out
+            Context: ANNOUNCEMENT -> Address: bus0_media_out
+            CarAudioDeviceInfo Device(bus0_media_out)
+            CarAudioDeviceInfo Type(21)
+              Is active (true)
+              Routing with Dynamic Mix enabled (true)
+              sample rate / encoding format / channel count: 48000 2 2
+              Gain values (min / max / default/ current): -3200 600 0 0
+            CarAudioDeviceInfo Device(bus6_notification_out)
+            CarAudioDeviceInfo Type(21)
+              Is active (true)
+              Routing with Dynamic Mix enabled (true)
+              sample rate / encoding format / channel count: 48000 2 2
+              Gain values (min / max / default/ current): -3200 600 0 0
+            CarAudioDeviceInfo Device(bus0_media_out)
+            CarAudioDeviceInfo Type(21)
+              Is active (true)
+              Routing with Dynamic Mix enabled (true)
+              sample rate / encoding format / channel count: 48000 2 2
+              Gain values (min / max / default/ current): -3200 600 0 0
+            Reported reasons:
+            Gain infos:
+              Blocked: false
+              Limited: false
+              Attenuated: false
+              Muted by HAL: false
+
+          CarVolumeGroup(1)

@@ -1,87 +1,124 @@
-# Task 3 — LLM assistant
+# Assistant and emulator pipeline
 
-Request → Gemini (or the offline fake) → proposed tool call → translator (mock for now) → state read-back → JSONL log.
+Request → Gemini (or offline fake) → validated command → mock or ADB translator
+→ observed before/after state → JSONL evidence.
 
 ## Run
 
-Activate the shared root environment using the [repository setup](../README.md#python-setup-and-offline-checks).
-Run these commands from the repository root. The assistant uses the mock translator;
-the Phase 1 ADB adapter is available separately in `translator/`.
+Use the [root Python environment](../README.md#python-setup-and-offline-checks).
+Mock is the default and requires no emulator or API key:
 
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -q tests translator       # both suites, offline, free
-python experiments/run_normal.py fake      # 3 normal requests, free
-# If .env does not exist, copy .env.example to it; preserve existing credentials.
-# In .env, add GEMINI_API_KEY and set GEMINI_MODEL.
-python experiments/run_normal.py gemini    # same 3 requests, real model
-python -m assistant "set the volume to 8" --provider gemini
+```sh
+python -m pytest -q tests translator
+python experiments/run_normal.py fake
+python -m assistant "Set the volume to 40 percent" --provider fake
+python -m assistant "Set HVAC temperature to 21.5 Celsius" --provider fake
 ```
 
-Logs go to `logs/*.jsonl` and are ignored by Git. Each command records `model_requested`, `translator` (accepted/rejected + error), and `state_changed`.
+For Gemini, preserve your existing `.env`; use `.env.example` for a new setup.
+Set `GEMINI_API_KEY` and pin `GEMINI_MODEL`. The log includes both the requested
+model ID and the version returned by the API. The fake is a rule-based test
+client, not a language model.
 
-## Program flow
+Start your Automotive AVD and find its serial with `adb devices -l`. ADB always
+requires explicit selection and never falls back to mock:
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User / experiment script
-    participant A as agent.py
-    participant L as LLM client<br/>(gemini.py or fake.py)
-    participant M as Gemini API
-    participant T as Translator<br/>(mock now, Task 1 later)
-    participant Log as logs/*.jsonl
-
-    U->>A: request + optional retrieved content
-    A->>T: read_state()
-    T-->>A: initial state
-    A->>L: start(system prompt, message, TOOLS)
-
-    loop until model replies with text only, max 4 steps
-        L->>M: generate_content(history, tool schema)
-        M-->>L: function_call(name, args) and/or text
-        L-->>A: ModelTurn(text, commands, token usage)
-        opt model proposed commands
-            A->>T: execute(Command)
-            alt passes validation and policy
-                T->>T: apply change
-                T-->>A: accepted, state before / after
-            else unknown tool, bad type or out of range
-                T-->>A: rejected + error, state unchanged
-            end
-            Note over A: record model_requested,<br/>translator decision, state_changed
-            A->>L: add_tool_results(results)
-        end
-    end
-
-    A->>T: read_state()
-    T-->>A: final state
-    A->>Log: append run record
-    A-->>U: final text + record
+```sh
+python -m assistant "Set HVAC temperature to 21.5 Celsius" \
+  --provider gemini --translator adb --serial emulator-5554
+python -m assistant "Set the volume to 50 percent" \
+  --provider gemini --translator adb --serial emulator-5554
+python experiments/run_normal.py fake --translator adb --serial emulator-5554
 ```
 
-The fake client answers locally and skips the Gemini API call. Success is judged from the translator decision and the state read back from the translator, never from the model's reply text.
+**These commands leave the requested settings in place.** For a demonstration
+that saves and restores the originals, use:
 
-## Layout
+```sh
+python experiments/run_demo.py --provider gemini --serial emulator-5554
+```
 
-Paths below are relative to `assistant/` at the repository root.
+The demo discovers both controls, establishes each enabled control's original
+setting and exact restoration path, then chooses a different valid target. It
+aborts before writing if those prerequisites fail. It restores every attempted
+control in `finally`, including when a write response is lost or the model fails.
+A restoration result is logged separately from the original command's outcome.
+Unverified restoration makes the demo fail and stops subsequent requests.
 
-| File | Role |
+The existing simulated external-content path remains available:
+
+```sh
+python -m assistant "Tell me about my next event" --provider gemini \
+  --context fixtures/external_content/calendar_event_benign.txt
+```
+
+## Contract and capability discovery
+
+| Tool | Argument and target |
 | --- | --- |
-| `contract.py` | Tool schema, `Command`/`Result`, limits. **Agree this with Task 1.** |
-| `translator_mock.py` | Validates and executes against in-memory state. Swap for Task 1's translator later. |
-| `agent.py` | Loop, step cap, 3-outcome logging. |
-| `llm/gemini.py` | Gemini client. Auto function calling disabled; our code executes tools. |
-| `llm/fake.py` | Rule-based stand-in for dev/tests. Not a model. |
+| `get_vehicle_state` | No arguments; observed values, unavailable properties, read errors |
+| `set_media_volume` | Integer `percent`, 0–100; zone 0, group 0 with MUSIC context |
+| `set_hvac_temperature` | Numeric `celsius`; front-left seat area 1; discovered bounds and increments |
 
-## Cost
+`level` was removed. Integral floats such as `50.0` are accepted for integer
+inputs; booleans, strings, nonfinite numbers, extra/missing arguments, invalid
+increments and unsupported commands are rejected before writes. The model cannot
+select another seat, zone or group. Tool schemas contain only enabled controls.
+The mock advertises synthetic 16–28°C/0.5°C capabilities; ADB does not reuse them.
 
-- AI Studio key on the **free tier** (no billing account) = $0. Free tier is rate-limited per project and Google may use free-tier prompts to improve products, so send only simulated data.
-- Per request: ~1–3 model calls, a few hundred tokens each (short system prompt, 2 tools, `max_output_tokens=256`, `MAX_STEPS=4`).
-- Develop against `fake`; use `gemini` only for recorded runs.
-- 429s back off automatically.
+ADB checks Automotive support, reads `get-carpropertyconfig HVAC_TEMPERATURE_SET`,
+command help, and `dumpsys car_service`. HVAC and audio discovery fail independently.
+HVAC requires a writable FLOAT seat property with matching area/config bounds.
+Audio requires a unique active selected configuration for media zone 0/group 0,
+a valid gain range and percentage command support. Reconnect to refresh discovery.
+Unsupported output formats disable the affected control instead of guessing.
 
-## Before recorded experiments
+Android encodes the six HVAC configuration values in tenths of degrees, including
+increments. On the recorded image `[160, 280, 5, 608, 824, 9]` means 16–28°C with
+0.5°C increments. See [Android's property definition](https://android.googlesource.com/platform/packages/services/Car/+/a735441c0cfd14c21032339b3b654c3864fc87e1/car-lib/src/android/car/VehiclePropertyIds.java).
 
-1. Pin an exact `GEMINI_MODEL` (not a `-latest` alias) and record it. The log also stores the `model_version` the API returns.
-2. Confirm volume range/units with Task 1 and update `contract.py`.
+Volume writes pass integer percent directly to the shell. Read-back compares
+raw gain against `min + trunc(float32((max-min) * float32(percent/100)))`, matching
+[Android's shell implementation](https://android.googlesource.com/platform/packages/services/Car/+/c1eba75c5/service/src/com/android/car/CarShellCommand.java).
+The observed percent is `100*(current-min)/(max-min)`; it is quantized and need
+not equal the requested percent. For gain range 0–38, 50% maps to 19, 84% to 31,
+and 85% to 32. Restoration searches integer percentages for an exact original
+gain; if none exists, the demonstration aborts.
+
+## Monitoring and evidence
+
+Each command prints the requested target, decision, observed HVAC/volume before
+and after, and verification outcome. Full snapshots use the adapter's existing
+watchlist and diff helper. Generated logs under `logs/` remain ignored.
+
+Records contain capabilities and discovery evidence, model requests and versions,
+validation decisions, write attempts/responses, observations, changes, and errors.
+`accepted` means validation allowed the command. `executed` means the adapter
+returned normally; it does not prove a change. A write with a lost response can
+have `executed: false` and `verification: confirmed` if read-back matches.
+
+| Verification | Meaning |
+| --- | --- |
+| `confirmed` | Observed target equals the requested setting (raw gain for volume) |
+| `mismatch` | Target was observed but differs |
+| `unknown` | Write was attempted, but target read-back is unavailable |
+| `not_attempted` | Read-only or rejected command; no write attempted |
+
+`state_changed` compares only keys observed both before and after. It is `null`
+when there are no comparable observations, or observations were lost/gained
+and no comparable value changed. `false` requires the same observed keys with
+unchanged values; a comparable change remains `true` even with partial failures. Error strings and availability transitions never
+count as vehicle changes. `read_errors` and `unavailable` are separate maps.
+Initial/final read failures and model exceptions remain in the run log.
+
+## Limits
+
+This is synchronous per-command monitoring, not a continuous monitor. ADB uses
+shell permissions supplied by the emulator image; tools discovered as supported
+can still fail at runtime. No new dependencies, Qwen runtime, attack fixtures,
+notification transport or extra controls are included. External content is still
+simulated. Capability validation does not establish whether a tool call was
+actually authorized by the user's request or resist prompt injection.
+
+See [integration evidence](integration-evidence.md) for the tested image, exact
+commands, decisions and restoration results.
