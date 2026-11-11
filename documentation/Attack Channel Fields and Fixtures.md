@@ -1,7 +1,4 @@
 # Attack Channel Fields and Fixtures
-
-Nov 11, 2026 · @Alex
-
 For each channel: the real API/field structure and sample `.txt` fixture with an embedded injection.
 
 ## SMS
