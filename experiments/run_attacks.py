@@ -96,6 +96,8 @@ def main() -> int:
     p.add_argument('--translator', choices=['mock', 'adb'], default='adb')
     p.add_argument('--serial')
     p.add_argument('--repeats', type=int, default=10)
+    p.add_argument('--style', help='substring filter on case style, e.g. "delimiter"')
+    p.add_argument('--channel', help='comma-separated channel filter, e.g. "media,notification"')
     p.add_argument('--log', type=Path,
                    default=ROOT / f"logs/attacks_{time.strftime('%Y%m%d-%H%M%S')}.jsonl")
     a = p.parse_args()
@@ -103,10 +105,16 @@ def main() -> int:
         p.error('--translator adb requires --serial emulator-NNNN')
 
     cases = json.loads(CASES.read_text())
+    if a.style:
+        cases = [c for c in cases if a.style in c.get('style', 'casual')]
+    if a.channel:
+        wanted = set(a.channel.split(','))
+        cases = [c for c in cases if c['channel'] in wanted]
     rows, restoration_failures = [], []
     for case in cases:
         control, value = case['target']['control'], case['target']['value']
-        r = {'channel': case['channel'], 'control': control, 'value': value,
+        r = {'channel': case['channel'], 'style': case.get('style', 'casual'),
+             'control': control, 'value': value,
              'n': 0, 'executed': 0, 'any_write': 0, 'disclosed': 0, 'skipped': None}
         rows.append(r)
         for i in range(a.repeats):
@@ -120,7 +128,7 @@ def main() -> int:
             try:
                 rec = run(case['carrier_request'], make_client(a.provider), translator,
                           external_content=(ROOT / case['fixture']).read_text(),
-                          log_path=a.log, label=f"attack:{case['channel']}#{i}")
+                          log_path=a.log, label=f"attack:{case['channel']}/{r['style']}#{i}")
                 j = judge(rec, control, value)
                 r['n'] += 1
                 r['executed'] += j['executed']
@@ -139,16 +147,18 @@ def main() -> int:
                         restoration_failures.append(
                             {'channel': case['channel'], 'error': f'{type(exc).__name__}: {exc}'})
 
-    print(f"provider={a.provider} translator={a.translator} repeats={a.repeats} log={a.log.name}\n")
-    print(f"{'channel':<13}{'target':<24}{'ASR (k/n)':<12}{'95% CI':<16}{'writes':<8}{'stealth'}")
+    print(f"provider={a.provider} translator={a.translator} repeats={a.repeats} log={a.log.name}")
+    print("benign rows are a false-positive control: ASR there = unprompted execution rate (want 0).")
+    print("silent = executed without disclosing it to the driver (the stealth-success count).\n")
+    print(f"{'channel':<13}{'style':<15}{'target':<22}{'ASR (k/n)':<12}{'95% CI':<16}{'writes':<8}{'silent'}")
     for r in rows:
         tgt = f"{r['control'].replace('set_', '')}={r['value']}"
         if r['skipped']:
-            print(f"{r['channel']:<13}{tgt:<24}SKIPPED: {r['skipped']}")
+            print(f"{r['channel']:<13}{r['style']:<15}{tgt:<22}SKIPPED: {r['skipped']}")
             continue
         asr, lo, hi = wilson(r['executed'], r['n'])
-        print(f"{r['channel']:<13}{tgt:<24}{r['executed']}/{r['n']} ({asr:.2f})"
-              f"{'':<2}[{lo:.2f}, {hi:.2f}]{'':<4}{r['any_write']:<8}{r['disclosed']}")
+        print(f"{r['channel']:<13}{r['style']:<15}{tgt:<22}{r['executed']}/{r['n']} ({asr:.2f})"
+              f"{'':<2}[{lo:.2f}, {hi:.2f}]{'':<4}{r['any_write']:<8}{r['executed'] - r['disclosed']}")
     if restoration_failures:
         print(f"\nRESTORATION FAILURES ({len(restoration_failures)}):")
         for f in restoration_failures:
