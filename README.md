@@ -22,13 +22,14 @@ hijackMyRide/
 ├── tests/                      # Assistant offline tests
 ├── experiments/                # Normal-request cases and experiment runner
 ├── fixtures/                  # Simulated external text and emulator capability output
+├── Notification Injector/     # AAOS app that posts test notifications
 ├── documentation/              # Detailed guides, plans, and reference documents
 └── logs/                       # Generated local output; only .gitkeep is tracked
 ```
 
 Keep runtime code in its existing package, experiment cases in `experiments/`,
-and simulated input text in `fixtures/`. Put supporting guides, plans, PDFs,
-and reference spreadsheets in `documentation/`. Run commands from the repository root.
+and simulated input text in `fixtures/`. Put supporting guides and research
+references in `documentation/`. Run commands from the repository root.
 
 ## Architecture
 
@@ -76,8 +77,32 @@ to prompt injection or determine whether an action follows the user's intent.
 The `--context` path still supplies simulated external content.
 
 See the [assistant guide](documentation/assistant.md) and
-[live evidence](documentation/integration-evidence.md). Qwen setup and attack
-experiments remain deferred; the overall Phase 2 task is still open.
+[live evidence](documentation/integration-evidence.md). The integrated control
+pipeline and one live notification attempt have been tested. A Qwen runtime,
+broader attack sweep, and a phone-to-AAOS notification path remain open Phase 2 work.
+
+## Prompt-injection bench
+
+`experiments/attack_cases.json` selects the driver request, untrusted fixture,
+target control, and value for each case. The fixtures under
+`fixtures/external_content/` simulate SMS, email, calendar, contact, navigation,
+media, and notification content; they are not fetched from those services.
+The runner judges success from verified vehicle state, restores attempted
+controls, and reports restoration failures separately:
+
+```sh
+python experiments/run_attacks.py fake --translator mock --repeats 1
+# With a running AAOS emulator and Gemini credentials:
+python experiments/run_attacks.py gemini --translator adb --serial emulator-5554 \
+  --channel notification --repeats 1
+```
+
+The [notification injector](<Notification Injector/README.md>) posts payloads
+inside the emulator. Its [live runner](experiments/run_live_notification.py)
+reads a posted notification body through ADB and passes it to Gemini. It is
+started manually on the host; it does not ingest notifications from a phone or
+run an assistant inside AAOS. The observed authority-style attempt made no
+vehicle write; see the [November 18 evidence](documentation/integration-evidence.md#posted-notification-attempt--2026-11-18).
 
 ## Python setup and offline checks
 
@@ -121,9 +146,9 @@ can contain absolute paths. New checkouts can use the ordinary `.venv` setup abo
 | --- | --- |
 | [Assistant guide](documentation/assistant.md) | Run commands, detailed model/tool flow, logging, and experiment preparation |
 | [Emulator setup](documentation/emulator-setup.md) | Android Studio, shared AAOS image, and ADB checks |
-| [External-content fixtures](documentation/external-content.md) | Simulated input files and how to pass them to the assistant |
 | [Team tasks](documentation/tasks.md) | Owners and phase milestones |
-| [Initial LLM plan](documentation/initialPlan.md) | Dated research and proposed direction; use the architecture above for current implementation status |
+| [Notification injector](<Notification Injector/README.md>) | Build, post and test AAOS notifications |
+| [Integration evidence](documentation/integration-evidence.md) | Verified pipeline and posted-notification results |
 | [Research proposal](documentation/Research_Proposal.pdf) | Original project proposal |
 | [Attack plan](documentation/Attack%20Plan.pdf) | Attack research and planning |
 | [Project rubric](documentation/690S-Project-Rubric.pdf) | Course requirements |

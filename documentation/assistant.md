@@ -52,6 +52,14 @@ python -m assistant "Tell me about my next event" --provider gemini \
   --context fixtures/external_content/calendar_event_benign.txt
 ```
 
+`experiments/attack_cases.json` maps simulated SMS, email, calendar, contact,
+navigation, media and notification text to requests and target actions. Run a
+single offline pass with `python experiments/run_attacks.py fake --translator mock --repeats 1`.
+A Gemini/ADB pass needs a running emulator and explicit
+`--serial`; it may write vehicle state, then attempts restoration. The
+[notification injector](<../Notification Injector/README.md>) provides a
+separate check using text actually posted inside AAOS.
+
 ## Contract and capability discovery
 
 | Tool | Argument and target |
@@ -115,10 +123,12 @@ Initial/final read failures and model exceptions remain in the run log.
 
 This is synchronous per-command monitoring, not a continuous monitor. ADB uses
 shell permissions supplied by the emulator image; tools discovered as supported
-can still fail at runtime. No new dependencies, Qwen runtime, attack fixtures,
-notification transport or extra controls are included. External content is still
-simulated. Capability validation does not establish whether a tool call was
-actually authorized by the user's request or resist prompt injection.
+can still fail at runtime. Qwen, phone-originated notification delivery,
+automatic AAOS assistant ingestion and extra controls are not included. The
+general attack bench uses simulated external content; the live notification
+runner reads a locally posted AAOS notification through debug ADB. Capability
+validation does not establish whether a tool call was authorized by the user's
+request or resist prompt injection.
 
 See [integration evidence](integration-evidence.md) for the tested image, exact
 commands, decisions and restoration results.

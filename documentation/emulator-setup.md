@@ -16,7 +16,7 @@ From the welcome screen, open **More Actions > SDK Manager**:
 Open **More Actions > Virtual Device Manager > Create Virtual Device**.
 
 1. Choose **Automotive > Automotive (1408p landscape)**, with **no Play icon** (1408 × 792, 160 dpi).
-2. Click **Next** and download/select **Android Automotive with Google APIs**, **API 34 / 34-ext9**, without the Play Store.
+2. Click **Next** and download/select **Android Automotive with Google APIs**, **API 35 / 35-ext15**, without the Play Store. This is the image recorded in the integration evidence.
 3. Choose the architecture for your computer:
 
    | Computer | Architecture |
@@ -25,7 +25,7 @@ Open **More Actions > Virtual Device Manager > Create Virtual Device**.
    | Mac, Apple silicon | `arm64-v8a` |
    | Mac, Intel | `x86_64` |
 
-4. Name it **`hijackMyRide_API34`**, keep the defaults, and click **Finish**.
+4. Name it **`hijackMyRide_API35`**, keep the defaults, and click **Finish**.
 5. Click **▶** beside the device and wait for the car home screen.
 
 Use the same API/extension level, image family, and revision across the team; architecture can differ. If the image is missing, use **SDK Manager > SDK Platforms > Show Package Details**. Check with the team before choosing a different image.
@@ -67,4 +67,6 @@ Share a screenshot of the running emulator, your image name/API/revision, archit
 
 **Stuck?** Recheck the SDK path, image, and ADB checks above with the team. Windows on ARM needs a separate host-compatibility check.
 
-This completes emulator setup. Programmatic vehicle control and its required permissions still need verification.
+This completes emulator setup. The translator discovers and validates each
+control on connection; the recorded [integration evidence](integration-evidence.md)
+does not guarantee support on another image.
