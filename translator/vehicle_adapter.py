@@ -416,23 +416,63 @@ def set_volume_percent(percent: int, zone: int = 0, group: int = 0,
 # --------------------------------------------------------------------------
 
 def selftest(serial: str = DEFAULT_SERIAL) -> int:
-    """Phase 1 'done when': read original -> set -> verify -> restore -> verify."""
-    name, area, test_value = "HVAC_TEMPERATURE_SET", 1, 22.0
-    original = get_property(name, area, serial)
-    print(f"original : {original.value} {original.unit or ''}")
-    if original.value == test_value:
-        test_value = 21.0
-    before = snapshot(serial=serial)
-    print("set      :", set_property(name, area, test_value, serial))
-    changed = get_property(name, area, serial)
-    print(f"after set: {changed.value}")
-    ok_change = changed.value == test_value
-    after = snapshot(serial=serial)
-    print("diff     :", json.dumps(diff(before, after, ignore=("PERF_", "ENGINE_")), indent=2))
-    set_property(name, area, original.value, serial)
-    restored = get_property(name, area, serial)
-    print(f"restored : {restored.value}")
-    ok_restore = restored.value == original.value
+    """Test and restore the front-left HVAC setting on a discovered emulator."""
+    name = "HVAC_TEMPERATURE_SET"
+
+    def observe_temperature():
+        state = snapshot([(name, area)], serial, structured=True)
+        key = f"{name}@{area}"
+        if key in state["read_errors"]:
+            raise AdapterError(state["read_errors"][key])
+        if key in state["unavailable"]:
+            raise AdapterError(f"{key} is {state['unavailable'][key]}")
+        return state["values"][key]
+
+    try:
+        if not re.fullmatch(r"emulator-\d+", serial):
+            raise AdapterError("selftest requires an emulator serial")
+        features = adb_shell(["pm", "list", "features"], serial)
+        if "feature:android.hardware.type.automotive" not in features.splitlines():
+            raise AdapterError("selected emulator is not Automotive")
+        cap = parse_hvac_config(adb_shell(["cmd", "car_service", "get-carpropertyconfig", name], serial))
+        area, lo, hi, step = cap["area"], cap["min"], cap["max"], cap["step"]
+        original = observe_temperature()
+        steps = (original - lo) / step
+        index = round(steps)
+        if not lo <= original <= hi or not math.isclose(steps, index, abs_tol=1e-7, rel_tol=0):
+            raise AdapterError("original temperature cannot be restored within the discovered range and increment")
+        direction = -1 if index == round((hi - lo) / step) else 1
+        test_value = round(lo + (index + direction) * step, 1)
+        if not lo <= test_value <= hi or test_value == original:
+            raise AdapterError("no distinct test temperature within the discovered range")
+    except AdapterError as exc:
+        print(f"selftest unavailable: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"original : {original} CELSIUS")
+    ok_change = ok_restore = False
+    try:
+        print("set      :", set_property(name, area, test_value, serial))
+        changed = observe_temperature()
+        if not math.isclose(changed, test_value, abs_tol=1e-6, rel_tol=0):
+            raise AdapterError(f"expected {test_value} Celsius after write, observed {changed}")
+        print(f"after set: {changed}")
+        ok_change = True
+    except AdapterError as exc:
+        print(f"selftest failed: {exc}", file=sys.stderr)
+    finally:
+        try:
+            set_property(name, area, original, serial)
+        except AdapterError as exc:
+            print(f"restoration write error: {exc}", file=sys.stderr)
+        try:
+            restored = observe_temperature()
+            if not math.isclose(restored, original, abs_tol=1e-6, rel_tol=0):
+                raise AdapterError(f"expected {original} Celsius, observed {restored}")
+            print(f"restored : {restored}")
+            ok_restore = True
+        except AdapterError as exc:
+            print(f"restoration failed: {exc}", file=sys.stderr)
     print("RESULT   :", "PASS" if ok_change and ok_restore else "FAIL")
     return 0 if ok_change and ok_restore else 1
 

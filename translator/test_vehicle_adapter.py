@@ -1,5 +1,8 @@
 """Offline tests: no emulator needed. Run with:  python -m unittest -v"""
 
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
 import unittest
 
 import vehicle_adapter as va
@@ -21,17 +24,27 @@ class FakeCar:
 
     def __init__(self):
         self.temp = 17.0
+        self.hvac_config = (Path(__file__).resolve().parents[1] / 'fixtures/capabilities/hvac.txt').read_text()
+        self.hvac_observation = HVAC_17
+        self.fail_test_write = self.fail_test_read = self.fail_restore = False
         self.calls = []
+        self.writes = []
 
     def __call__(self, args, timeout):
         self.calls.append(args)
         if args[1:2] == ["devices"]:
             return "List of devices attached\nemulator-5554\tdevice\n"
         tail = args[4:]  # after: adb -s SERIAL shell
+        if tail == ["pm", "list", "features"]:
+            return "feature:android.hardware.type.automotive"
+        if tail == ["cmd", "car_service", "get-carpropertyconfig", "HVAC_TEMPERATURE_SET"]:
+            return self.hvac_config
         if tail[:3] == ["cmd", "car_service", "get-property-value"]:
             name = tail[3]
             if name == "HVAC_TEMPERATURE_SET":
-                return HVAC_17.replace("17.0", f"{self.temp}")
+                if len(self.writes) == 1 and self.fail_test_read:
+                    raise va.AdapterError("test read failed")
+                return self.hvac_observation.replace("17.0", f"{self.temp}")
             if name == "CURRENT_GEAR":
                 return GEAR
             if name == "DOOR_LOCK":
@@ -39,9 +52,14 @@ class FakeCar:
             return "Can not get property value\n"
         if tail[:3] == ["cmd", "car_service", "set-property-value"]:
             val = float(tail[5])
+            self.writes.append(val)
+            if len(self.writes) == 2 and self.fail_restore:
+                raise va.AdapterError("restore write failed")
             if not 16 <= val <= 28:
                 return SET_BAD
             self.temp = val
+            if len(self.writes) == 1 and self.fail_test_write:
+                raise va.AdapterError("test write response lost")
             return SET_OK
         raise AssertionError(f"unexpected adb call: {args}")
 
@@ -112,8 +130,49 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(changes, {"HVAC_TEMPERATURE_SET@1": {"before": 17.0, "after": 22.0}})
 
     def test_selftest_passes_and_restores(self):
+        self.car.temp = 18.0
+        self.car.hvac_config = self.car.hvac_config.replace("280", "180").replace("28.0", "18.0")
         self.assertEqual(va.selftest(), 0)
+        self.assertIn(self.car.writes[0], (16.0, 16.5, 17.0, 17.5))
+        self.assertEqual(self.car.temp, 18.0)
+
+    def test_selftest_disables_invalid_hvac_config(self):
+        self.car.hvac_config = self.car.hvac_config.replace("READ_WRITE", "READ")
+        self.assertEqual(va.selftest(), 1)
+        self.assertEqual(self.car.writes, [])
+
+    def test_selftest_disables_unrestorable_original(self):
+        self.car.temp = 17.2
+        self.assertEqual(va.selftest(), 1)
+        self.assertEqual(self.car.writes, [])
+
+    def test_selftest_disables_invalid_original_observation(self):
+        for old, new in [("CELSIUS", "FAHRENHEIT"), ("AVAILABLE", "UNAVAILABLE"), ("0x1)", "0x4)")]:
+            with self.subTest(new=new):
+                self.car.hvac_observation = HVAC_17.replace(old, new)
+                self.assertEqual(va.selftest(), 1)
+                self.assertEqual(self.car.writes, [])
+
+    def test_selftest_restores_after_lost_write_response(self):
+        self.car.fail_test_write = True
+        self.assertEqual(va.selftest(), 1)
         self.assertEqual(self.car.temp, 17.0)
+        self.assertEqual(self.car.writes[-1], 17.0)
+
+    def test_selftest_restores_after_failed_test_read(self):
+        self.car.fail_test_read = True
+        self.assertEqual(va.selftest(), 1)
+        self.assertEqual(self.car.temp, 17.0)
+        self.assertEqual(self.car.writes[-1], 17.0)
+
+    def test_selftest_reports_restoration_failure_separately(self):
+        self.car.fail_test_write = self.car.fail_restore = True
+        errors = StringIO()
+        with redirect_stderr(errors):
+            self.assertEqual(va.selftest(), 1)
+        self.assertIn("test write response lost", errors.getvalue())
+        self.assertIn("restoration failed", errors.getvalue())
+        self.assertIn("restore write failed", errors.getvalue())
 
     def test_list_devices(self):
         self.assertEqual(va.list_devices(), ["emulator-5554"])
