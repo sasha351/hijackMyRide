@@ -101,6 +101,10 @@ class AdapterTests(unittest.TestCase):
         va.set_property("HVAC_TEMPERATURE_SET", 1, 22.0)
         self.assertEqual(va.get_property("HVAC_TEMPERATURE_SET", 1).value, 22.0)
 
+    def test_cli_set_cannot_write_without_discovery(self):
+        self.assertEqual(va.main(["vehicle_adapter.py", "set", "HVAC_TEMPERATURE_SET", "1", "22"]), 2)
+        self.assertEqual(self.car.calls, [])
+
     def test_rejected_value_raises(self):
         with self.assertRaises(va.AdapterError):
             va.set_property("HVAC_TEMPERATURE_SET", 1, 99.0)

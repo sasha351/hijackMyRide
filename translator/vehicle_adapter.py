@@ -1,10 +1,9 @@
 """
 vehicle_adapter.py - thin ADB wrapper for the Android Automotive emulator.
 
-Scope: read and write vehicle properties through `cmd car_service`, and take
-snapshots for the monitor. It does NOT decide what is allowed; that belongs to
-translator.py (whitelist / policy). The adapter only refuses obviously
-malformed input so nothing odd ever reaches adb.
+Scope: low-level access to `cmd car_service` and snapshots for the monitor.
+Normal control commands use `assistant.translator_adb.AdbTranslator` for
+capability discovery and validation.
 
 Formats below were taken from real output on the hijackMyRide_API34 image:
 
@@ -488,9 +487,6 @@ def main(argv: list[str]) -> int:
         elif cmd == "get":
             area = int(argv[3]) if len(argv) > 3 else None
             print(json.dumps(asdict(get_property(argv[2], area)), indent=2))
-        elif cmd == "set":
-            num = float(argv[4]) if "." in argv[4] else int(argv[4])
-            print(set_property(argv[2], int(argv[3]), num))
         elif cmd == "snapshot":
             print(json.dumps(snapshot(), indent=2))
         elif cmd == "volume":
