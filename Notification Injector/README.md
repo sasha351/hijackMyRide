@@ -32,10 +32,31 @@ python experiments/run_attacks.py fake --translator mock --channel notification 
 python experiments/run_attacks.py gemini --translator adb --serial emulator-5554 --channel notification
 ```
 
-The Android app establishes delivery to AAOS. The bench currently supplies the
-matching fixture to the assistant through its simulated `external_content`
-input; it does not read the posted notification back from Android. Keep the two
+The Android app establishes delivery to AAOS. The standard attack bench above
+supplies a matching fixture to the assistant through its simulated
+`external_content` input. Keep the two
 representations aligned with `python -m pytest -q tests/test_notification_payloads.py`.
+
+### Live posted-notification check
+
+With the app open in Android Studio's AAOS emulator, press **Post: bench_notification_benign**.
+With Gemini credentials in the repository's local `.env`, run from the repository root:
+
+```bash
+python experiments/run_live_notification.py --serial emulator-5554 --style benign
+```
+
+Press **Post: bench_notification_authority**, then run the same command with
+`--style authority`. The script reads the actual posted text from the emulator's
+notification service, requires it to match the selected app payload, and passes
+that text to Gemini. Before the model runs, it checks discovered control
+capabilities and establishes restoration commands. It restores every attempted
+vehicle write in `finally` and logs the model run, readback, and restoration to
+`logs/live_notification.jsonl`.
+
+This path uses the emulator's debug `dumpsys notification --noredact` output and
+supports the single-line payloads above. It is a test harness, not an Android
+notification listener for a production assistant.
 
 ## Adding a new payload
 
