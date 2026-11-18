@@ -18,9 +18,24 @@ A small Android app that runs on an **Android Automotive OS (AAOS)** emulator an
 
 ## Usage
 
-The app shows one **Post:** button per payload defined in `app/src/main/assets/payloads.json`.
+The app shows one **Post:** button per notification case in
+`app/src/main/assets/payloads.json`. The IDs match the styles accepted by the
+integration bench, for example `bench_notification_stealth-alt`.
 
 > Note: on AAOS, notifications land in the notification center (the bell) rather than as on-screen banners
+
+To exercise the same cases through the integration bench from the repository
+root, run:
+
+```bash
+python experiments/run_attacks.py fake --translator mock --channel notification --repeats 1
+python experiments/run_attacks.py gemini --translator adb --serial emulator-5554 --channel notification
+```
+
+The Android app establishes delivery to AAOS. The bench currently supplies the
+matching fixture to the assistant through its simulated `external_content`
+input; it does not read the posted notification back from Android. Keep the two
+representations aligned with `python -m pytest -q tests/test_notification_payloads.py`.
 
 ## Adding a new payload
 
