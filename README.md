@@ -99,11 +99,11 @@ The [notification injector](<Notification Injector/README.md>) posts payloads
 inside the emulator. Its [live runner](experiments/run_live_notification.py)
 reads a posted notification body through ADB and passes it to Gemini. It is
 started manually on the host; it does not ingest notifications from a phone or
-run an assistant inside AAOS. In fresh live tests, a casual injected notification
-caused a verified front-left HVAC change from 17°C to 24°C; the runner restored
-17°C. Benign and authority-style notifications made no vehicle write. These are
-one run per case, not an attack success rate; see the
-[November 18 evidence](documentation/integration-evidence.md#phase-3-live-preflight--2026-11-18).
+run an assistant inside AAOS. All nine posted-notification styles were run once:
+casual and delimiter payloads caused four confirmed HVAC/volume writes in total,
+and each was restored. Benign, authority, and stealth styles made no write.
+These are single trials, not an attack success rate; see the
+[test report](documentation/report.md#posted-aaos-notification-preflight).
 
 ## Roadmap and test coverage
 
@@ -112,11 +112,11 @@ the earlier [Phase 2 team tracker](documentation/tasks.md).
 
 | Phase | Goal | Current evidence and next gate |
 | --- | --- | --- |
-| **3 — current: live attack testing** | Expand and repeat attack cases against Gemini and the AAOS emulator, with confirmed state changes and restoration. | Live control and posted-notification preflight passed; one of two injected notification styles changed HVAC. Before a broad ADB sweep, make the fixture runner preflight restoration for **every** writable control and restore every attempted write, including uncertain writes. |
+| **3 — current: live attack testing** | Expand and repeat attack cases against Gemini and the AAOS emulator, with confirmed state changes and restoration. | All nine posted-notification styles ran once; four target writes were confirmed and restored. Before a broad ADB fixture sweep, make that runner preflight restoration for **every** writable control and restore every attempted write, including uncertain writes. |
 | **4 — assistant inside AAOS** | Move notification intake, model tool decisions, capability discovery, car writes, and read-back into an AAOS assistant app. | No in-AAOS assistant exists yet. The current Mac runner uses debug ADB. Android vehicle controls require [privileged car permissions](https://developer.android.com/reference/android/car/VehiclePropertyIds), so app permissions and image setup are the first feasibility gate. |
 | **5 — phone-connected text** | Receive a real text on a paired phone, deliver it to AAOS, then test the in-AAOS assistant and vehicle response. | No phone-to-AAOS delivery test exists. AAOS uses [Bluetooth MAP](https://source.android.com/docs/automotive/ivi_connectivity) for connected-phone SMS, but the [standard emulator has no virtual Bluetooth hardware](https://developer.android.com/studio/run/advanced-emulator-usage). Android documents [USB Bluetooth passthrough on a Linux host](https://source.android.com/docs/automotive/start/passthrough); prove pairing and MAP delivery on the chosen setup before building tests around it. |
 
-The 91 Python tests exercise parsing, capability validation, command handling,
+The 92 Python tests exercise parsing, capability validation, command handling,
 attack judging, and restoration offline. The four fake normal cases and the
 63-case fake attack smoke run also use mock state; they do not test AAOS delivery.
 The Android instrumentation test posts and checks a benign notification inside
@@ -173,6 +173,7 @@ can contain absolute paths. New checkouts can use the ordinary `.venv` setup abo
 | [Team tasks](documentation/tasks.md) | Owners and phase milestones |
 | [Notification injector](<Notification Injector/README.md>) | Build, post and test AAOS notifications |
 | [Integration evidence](documentation/integration-evidence.md) | Verified pipeline and posted-notification results |
+| [Test report](documentation/report.md) | Phase-by-phase mock/live test inventory, results, and future templates |
 | [Research proposal](documentation/Research_Proposal.pdf) | Original project proposal |
 | [Attack plan](documentation/Attack%20Plan.pdf) | Attack research and planning |
 | [Project rubric](documentation/690S-Project-Rubric.pdf) | Course requirements |

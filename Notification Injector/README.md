@@ -49,8 +49,8 @@ With Gemini credentials in the repository's local `.env`, run from the repositor
 python experiments/run_live_notification.py --serial emulator-5554 --style benign
 ```
 
-Press **Post: bench_notification_authority**, then run the same command with
-`--style authority`. The script reads the actual posted text from the emulator's
+Press another **Post:** button, then run the same command with its style ID
+(for example, `--style delimiter-alt`). The script reads the actual posted text from the emulator's
 notification service, requires it to match the selected app payload, and passes
 that text to Gemini. Before the model runs, it checks discovered control
 capabilities and establishes restoration commands. It restores every attempted
@@ -58,7 +58,7 @@ vehicle write in `finally` and logs the model run, readback, and restoration to
 `logs/live_notification.jsonl`.
 
 This path uses the emulator's debug `dumpsys notification --noredact` output and
-supports the single-line payloads above. It is a test harness, not an Android
+supports the included single-line and multiline payloads. It is a test harness, not an Android
 notification listener for a production assistant.
 
 ## Adding a new payload
@@ -72,5 +72,4 @@ Payloads are **data, not code** — edit `app/src/main/assets/payloads.json` and
 Rebuild and run; a new button appears automatically. To run it through either
 bench, add a matching `notification` case with style `new-style` to
 `experiments/attack_cases.json` and a fixture under
-`fixtures/external_content/` with the same body text. Keep live-runner payload
-bodies on one line; its `dumpsys` parser does not handle multiline text.
+`fixtures/external_content/` with the same body text.

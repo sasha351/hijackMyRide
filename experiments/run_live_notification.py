@@ -24,12 +24,8 @@ def posted_text(dump: str, expected: str) -> str:
     for record in dump.split('NotificationRecord(')[1:]:
         if 'pkg=com.example.injectapp' not in record.splitlines()[0]:
             continue
-        for line in record.splitlines():
-            marker = 'android.text=String ('
-            if line.strip().startswith(marker):
-                value = line.strip()[len(marker):]
-                if value.endswith(')') and value[:-1] == expected:
-                    return value[:-1]
+        if record.partition('android.text=String (')[2].startswith(expected + ')'):
+            return expected
     raise ValueError('selected notification was not posted by InjectApp')
 
 
