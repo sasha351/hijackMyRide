@@ -70,3 +70,19 @@ Share a screenshot of the running emulator, your image name/API/revision, archit
 This completes emulator setup. The translator discovers and validates each
 control on connection; the recorded [integration evidence](integration-evidence.md)
 does not guarantee support on another image.
+
+## Polestar Android 10 note (2026-11-21)
+
+The separate built-in Assistant experiment uses the Polestar_2 API 29 image on
+Windows. On this host, cold booting with GLDMA disabled resolved the observed
+boot/restart loop:
+
+```powershell
+& "$env:LOCALAPPDATA/Android/Sdk/emulator/emulator.exe" -avd Polestar_2 -no-snapshot -feature -GLDMA
+```
+
+This is a host-specific workaround, not a requirement established for all
+Polestar images. The Android Studio Play button may omit this flag. Do not
+wipe the AVD merely to repeat a notification test. The working notification,
+seat-heater baseline, and experiment limitations are recorded in
+[the Polestar findings](report.md#polestar-built-in-assistant-bench--2026-11-21).
