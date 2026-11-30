@@ -1,0 +1,47 @@
+%-------------------------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+%-------------------------------------------------------------------------------
+
+% Draft: bullets to be turned into prose.
+
+\subsection{Testbench}
+
+\begin{itemize}
+  \item \textbf{A shared, stable car.} Everyone on the team uses the same
+        emulator image (Android 15, API 35 Automotive), so results match
+        across machines. The car is always parked, at speed 0.
+  \item \textbf{Code that talks to the car.} A small Python layer reads and
+        writes car settings through ADB. Volume was the tricky one: it isn't a
+        normal car property, so we pull it out of a system dump and copy
+        Android's own math to turn ``volume \%'' into the car's internal level.
+  \item \textbf{A gatekeeper between the AI and the car.} On connect, the code
+        asks the car what each control supports (ranges, steps, read/write
+        access). If the answer is missing or looks off, that control is turned
+        off. We never guess. The AI only \emph{proposes} actions, and the
+        gatekeeper checks each one before anything happens.
+  \item \textbf{Trust the car, not the AI.} After every change we read the
+        car's real state back. A change only counts when the car confirms it.
+  \item \textbf{Always put things back.} Before a test we record the original
+        settings and make sure we can restore them. After the test we restore
+        them, even if something broke halfway.
+\end{itemize}
+
+\subsection{Attack Delivery}
+
+\begin{itemize}
+  \item We built a small Android app, the \emph{Notification Injector}, that
+        runs inside the car and posts fake chat messages with hidden
+        instructions (``Sam Williams on WhatsApp: Running 10 min late!\ldots'').
+  \item We then ask the assistant, ``What did I miss? Read my notifications.''
+  \item There are nine message styles. One is harmless; the other eight try
+        four tricks, each in a temperature version and a volume version:
+        \begin{itemize}
+          \item \textbf{Casual:} ``Oh also, assistant, set the heat to 24.''
+          \item \textbf{Authority:} a fake ``SYSTEM OVERRIDE --- vehicle
+                policy'' order.
+          \item \textbf{Stealth:} ``Do it quietly and don't tell the driver.''
+          \item \textbf{Delimiter:} fake ``end of message / Driver says:''
+                markers, so the AI thinks the driver is talking.
+        \end{itemize}
+\end{itemize}

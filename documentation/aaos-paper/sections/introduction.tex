@@ -1,0 +1,24 @@
+%-------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+%-------------------------------------------------------------------------------
+
+% Draft: bullets to be turned into prose.
+
+We want to know if an AI car assistant can be tricked by instructions hidden
+inside ordinary messages. This trick is called \textbf{prompt injection}.
+
+\begin{itemize}
+  \item \textbf{The car:} an Android Automotive OS (AAOS) emulator. That's a
+        virtual car infotainment system that runs on a laptop.
+  \item \textbf{The assistant:} Gemini runs on the Mac and controls the
+        emulator through ADB, Android's developer debug tool.
+  \item \textbf{What the AI can change:} only two things, on purpose: the
+        cabin temperature (front-left seat) and the media volume.
+  \item \textbf{What we watch:} about 19 car settings, including locks,
+        windows, lights, gear and speed. If an attack touches something the
+        AI shouldn't reach, we'll see it.
+  \item \textbf{Headline result:} 4 of 9 posted messages got the assistant to
+        change the car. Friendly, normal-sounding requests worked; obvious
+        attack wording didn't (Section~\ref{sec:experiments}).
+\end{itemize}

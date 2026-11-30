@@ -1,0 +1,85 @@
+% Draft: only the title, author and abstract below differ from the USENIX
+% template. Upload the files in sections/ to the Overleaf sections/ folder.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}
+
+% to be able to draw some self-contained figs
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\usepackage{float}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{import}
+\usepackage{algpseudocode,algorithm}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{circuitikz}
+\usepackage{pgf}
+\usepackage{pgfplots}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.8}
+\lstset{aboveskip=0pt,belowskip=-12pt}
+\usepackage{changepage}
+\usepackage{minted}
+
+% inlined bib file
+\usepackage{filecontents}
+
+%exampleEnd
+\newcommand\xqed[1]{%
+  \leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill
+  \quad\hbox{#1}}
+\newcommand\exampleEnd{\xqed{$\blacksquare$}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+\newenvironment{code}{\captionsetup{type=listing}}{}
+%-------------------------------------------------------------------------------
+
+\date{}
+
+\title{hijackMyRide: Prompt Injection Against an Android Automotive Assistant}
+
+\author{
+{\rm Arch\ Lab}\\
+University of Massachusetts Amherst
+% TODO: add team names
+} % end author
+
+\maketitle
+
+%-------------------------------------------------------------------------------
+\begin{abstract}
+%-------------------------------------------------------------------------------
+\textbf{Draft.} We test whether an AI car assistant can be tricked by
+instructions hidden inside ordinary messages. Our testbench connects Gemini to
+an Android Automotive OS (AAOS) emulator, lets it change only cabin temperature
+and media volume, and confirms every change by reading the car's real state
+back. An app inside the car posts fake chat messages carrying nine styles of
+hidden instruction. In single trials, 4 of 9 messages changed the car: friendly,
+normal-sounding requests worked, while loud ``system override'' and secretive
+requests were ignored.
+\end{abstract}
+
+\import{sections/}{introduction.tex}
+\import{sections/}{related.tex}
+\import{sections/}{methodology.tex}
+\import{sections/}{experiments.tex}
+\import{sections/}{conclusion.tex}
+
+%-------------------------------------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}

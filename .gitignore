@@ -20,3 +20,12 @@ __pycache__/
 
 # macOS metadata
 .DS_Store
+
+# LaTeX build output
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+documentation/aaos-paper/*.log
+documentation/aaos-paper/*.pdf
