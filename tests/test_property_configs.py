@@ -197,3 +197,11 @@ def test_duplicate_supported_enum_entries_are_failures_not_null():
     mapping, failures = capabilities.parse_supported_enum_values(text)
     assert mapping == {}
     assert len(failures) >= 2
+
+
+def test_damaged_supported_enum_line_drops_every_entry_of_its_property():
+    damaged = enum_line(100, (1, "[1,2]"))
+    text = damaged + enum_line(100, (2, "null")) + enum_line(7, (0, "null"))
+    mapping, failures = capabilities.parse_supported_enum_values(text)
+    assert mapping == {(7, 0): None}
+    assert len(failures) == 1

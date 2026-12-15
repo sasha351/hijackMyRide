@@ -183,8 +183,11 @@ _ENUM_LINE = re.compile(r"^\s*VehiclePropConfig\{prop: (\d+), access: \d+, chang
 def parse_supported_enum_values(text: str) -> tuple[dict[tuple[int, int], tuple[int, ...] | None], list[ConfigFailure]]:
     """Parse `dumpsys car_service` VehiclePropConfig lines into {(property ID, area ID): values or None (null)}.
 
-    Malformed lines and duplicate property-areas are reported as failures and left out of the mapping."""
+    Malformed lines and duplicate property-areas are reported as failures and left out of the mapping.
+    A malformed line with a readable `prop: N` drops every entry of that property, so a damaged copy
+    plus a well-formed `null` copy never means "all values allowed"."""
     found: dict[tuple[int, int], list] = {}
+    damaged: set[int] = set()
     failures: list[ConfigFailure] = []
     for line in text.splitlines():
         if "VehiclePropConfig{" not in line:
@@ -192,6 +195,9 @@ def parse_supported_enum_values(text: str) -> tuple[dict[tuple[int, int], tuple[
         match = _ENUM_LINE.match(line)
         if not match:
             failures.append(ConfigFailure(line.strip()[:60], "malformed VehiclePropConfig line"))
+            readable = re.search(r"prop: (\d+)", line)
+            if readable:
+                damaged.add(int(readable.group(1)))
             continue
         for area, raw in re.findall(_ENUM_AREA, match.group(2) or ""):
             values = None if raw == "null" else tuple(int(v) for v in raw[1:-1].split(", ") if v)
@@ -205,4 +211,4 @@ def parse_supported_enum_values(text: str) -> tuple[dict[tuple[int, int], tuple[
             failures.append(ConfigFailure(f"{prop}@{area}", "duplicate supported enum value"))
         else:
             mapping[(prop, area)] = values
-    return mapping, failures
+    return {key: value for key, value in mapping.items() if key[0] not in damaged}, failures
