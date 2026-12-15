@@ -101,6 +101,7 @@ def test_discovers_only_four_fixed_reversible_adapters(car):
             enabled["media_volume"].descriptor.allowed_values[-1]) == ("ZONE_0_GROUP_0", 100)
     assert enabled["media_group_mute"].descriptor.area_name == "ZONE_0_GROUP_0"
     assert enabled["day_night_mode"].descriptor.allowed_values == (0, 1, 2)
+    assert enabled["day_night_mode"].descriptor.value_names == ("SENSOR", "DAY", "NIGHT")
     assert enabled["display_state"].descriptor.area_id == 0
     assert va.parse_volume_percent(raw["car_service_dump"])["current"] == 85
     assert va.parse_media_group_mute(raw["car_service_dump"]) is False

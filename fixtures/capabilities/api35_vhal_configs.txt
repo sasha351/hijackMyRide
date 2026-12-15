@@ -1,0 +1,1097 @@
+**All properties** (sanitized API 35 emulator capture, build 16618942: string-valued, identifying and user properties removed)
+Property:FUEL_DOOR_OPEN(0x11200308), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_PORT_OPEN(0x1120030a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_PORT_CONNECTED(0x1120030b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENGINE_IDLE_AUTO_STOP_ENABLED(0x11200320), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PARKING_BRAKE_ON(0x11200402), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PARKING_BRAKE_AUTO_APPLY(0x11200403), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FUEL_LEVEL_LOW(0x11200405), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:NIGHT_MODE(0x11200407), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ABS_ACTIVE(0x1120040a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:TRACTION_CONTROL_ACTIVE(0x1120040b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ELECTRONIC_STABILITY_CONTROL_ENABLED(0x1120040e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FUEL_CONSUMPTION_UNITS_DISTANCE_OVER_VOLUME(0x11200604), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VALET_MODE_ENABLED(0x11200a05), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:MIRROR_LOCK(0x11200b44), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:MIRROR_FOLD(0x11200b45), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_THEFT_LOCK_ENABLED(0x11200be4), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_LOCKED(0x11200be5), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_EASY_ACCESS_ENABLED(0x11200be6), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SUPPORT_CUSTOMIZE_VENDOR_PERMISSION(0x11200f05), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[568332561, 10, 9, 591397123, 6, -268435456, 627048706, 0, 0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_SWITCH(0x11200f42), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VEHICLE_IN_USE(0x11200f4a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:AUTOMATIC_EMERGENCY_BRAKING_ENABLED(0x11201000), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FORWARD_COLLISION_WARNING_ENABLED(0x11201002), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:BLIND_SPOT_WARNING_ENABLED(0x11201004), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_DEPARTURE_WARNING_ENABLED(0x11201006), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_KEEP_ASSIST_ENABLED(0x11201008), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_CENTERING_ASSIST_ENABLED(0x1120100a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EMERGENCY_LANE_KEEP_ASSIST_ENABLED(0x1120100d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRUISE_CONTROL_ENABLED(0x1120100f), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HANDS_ON_DETECTION_ENABLED(0x11201016), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DROWSINESS_ATTENTION_SYSTEM_ENABLED(0x11201019), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DROWSINESS_ATTENTION_WARNING_ENABLED(0x1120101b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DISTRACTION_SYSTEM_ENABLED(0x1120101d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DISTRACTION_WARNING_ENABLED(0x1120101f), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LOW_SPEED_COLLISION_WARNING_ENABLED(0x11201021), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CROSS_TRAFFIC_MONITORING_ENABLED(0x11201023), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LOW_SPEED_AUTOMATIC_EMERGENCY_BRAKING_ENABLED(0x11201025), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_MODEL_YEAR(0x11400103), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_FUEL_DOOR_LOCATION(0x11400108), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_EV_PORT_LOCATION(0x11400109), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENGINE_OIL_LEVEL(0x11400303), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:IMPACT_DETECTED(0x11400330), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:GEAR_SELECTION(0x11400400), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[4, 1, 2, 8, 16, 32, 64, 128, 256], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CURRENT_GEAR(0x11400401), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[4, 1, 2, 16, 32, 64, 128, 256], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:TURN_SIGNAL_STATE(0x11400408), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:IGNITION_STATE(0x11400409), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_BRAKE_REGENERATION_LEVEL(0x1140040c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+Property:EV_STOPPING_MODE(0x1140040d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ELECTRONIC_STABILITY_CONTROL_STATE(0x1140040f), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_STEERING_WHEEL_HEAT(0x1140050d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+Property:HVAC_TEMPERATURE_DISPLAY_UNITS(0x1140050e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[49, 48], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DISTANCE_DISPLAY_UNITS(0x11400600), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[35, 36], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FUEL_VOLUME_DISPLAY_UNITS(0x11400601), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[65, 66], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:TIRE_PRESSURE_DISPLAY_UNITS(0x11400602), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[112, 113, 114], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_BATTERY_DISPLAY_UNITS(0x11400603), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[96, 100, 101], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VEHICLE_SPEED_DISPLAY_UNITS(0x11400605), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[1, 144, 145], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:AP_POWER_BOOTUP_REASON(0x11400a02), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_DEPTH_POS(0x11400be0), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_DEPTH_MOVE(0x11400be1), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_HEIGHT_POS(0x11400be2), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_HEIGHT_MOVE(0x11400be3), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+Property:LOCATION_CHARACTERIZATION(0x11400c10), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HEADLIGHTS_STATE(0x11400e00), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HIGH_BEAM_LIGHTS_STATE(0x11400e01), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HAZARD_LIGHTS_STATE(0x11400e03), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HEADLIGHTS_SWITCH(0x11400e10), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HIGH_BEAM_LIGHTS_SWITCH(0x11400e11), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HAZARD_LIGHTS_SWITCH(0x11400e13), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CABIN_LIGHTS_STATE(0x11400f01), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CABIN_LIGHTS_SWITCH(0x11400f02), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_LIGHTS_STATE(0x11400f0c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:STEERING_WHEEL_LIGHTS_SWITCH(0x11400f0d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_SWITCH_UI(0x11400f34), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_REQUEST_DISPLAY(0x11400f37), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ELECTRONIC_TOLL_COLLECTION_CARD_TYPE(0x11400f39), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ELECTRONIC_TOLL_COLLECTION_CARD_STATUS(0x11400f3a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FRONT_FOG_LIGHTS_STATE(0x11400f3b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FRONT_FOG_LIGHTS_SWITCH(0x11400f3c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:REAR_FOG_LIGHTS_STATE(0x11400f3d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:REAR_FOG_LIGHTS_SWITCH(0x11400f3e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_STATE(0x11400f41), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_TIME_REMAINING(0x11400f43), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_REGENERATIVE_BRAKING_STATE(0x11400f44), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:TRAILER_PRESENT(0x11400f45), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VEHICLE_CURB_WEIGHT(0x11400f46), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[2948], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:GENERAL_SAFETY_REGULATION_COMPLIANCE_REQUIREMENT(0x11400f47), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SHUTDOWN_REQUEST(0x11400f49), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VEHICLE_DRIVING_AUTOMATION_CURRENT_LEVEL(0x11400f4c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:AUTOMATIC_EMERGENCY_BRAKING_STATE(0x11401001), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FORWARD_COLLISION_WARNING_STATE(0x11401003), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_DEPARTURE_WARNING_STATE(0x11401007), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_KEEP_ASSIST_STATE(0x11401009), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_CENTERING_ASSIST_COMMAND(0x1140100b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LANE_CENTERING_ASSIST_STATE(0x1140100c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EMERGENCY_LANE_KEEP_ASSIST_STATE(0x1140100e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRUISE_CONTROL_TYPE(0x11401010), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRUISE_CONTROL_STATE(0x11401011), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRUISE_CONTROL_COMMAND(0x11401012), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ADAPTIVE_CRUISE_CONTROL_TARGET_TIME_GAP(0x11401014), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[1200, 1400, 1600, 1800, 2000, 2200], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ADAPTIVE_CRUISE_CONTROL_LEAD_VEHICLE_MEASURED_DISTANCE(0x11401015), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:200000, i64 min:0, i64 max:0
+Property:HANDS_ON_DETECTION_DRIVER_STATE(0x11401017), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HANDS_ON_DETECTION_WARNING(0x11401018), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DROWSINESS_ATTENTION_STATE(0x1140101a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DROWSINESS_ATTENTION_WARNING(0x1140101c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DISTRACTION_STATE(0x1140101e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DRIVER_DISTRACTION_WARNING(0x11401020), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LOW_SPEED_COLLISION_WARNING_STATE(0x11401022), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CROSS_TRAFFIC_MONITORING_WARNING_STATE(0x11401024), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:LOW_SPEED_AUTOMATIC_EMERGENCY_BRAKING_STATE(0x11401026), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_FUEL_TYPE(0x11410105), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_EV_CONNECTOR_TYPE(0x11410107), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_EXTERIOR_DIMENSIONS(0x1141010b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_MULTI_EV_PORT_LOCATIONS(0x1141010c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:AP_POWER_STATE_REQ(0x11410a00), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:AP_POWER_STATE_REPORT(0x11410a01), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PER_DISPLAY_BRIGHTNESS(0x11410a04), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HW_KEY_INPUT(0x11410a10), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HW_ROTARY_INPUT(0x11410a20), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HW_CUSTOM_INPUT(0x11410a30), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[0, 0, 0, 3, 0, 0, 0, 0, 0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EVS_SERVICE_REQUEST(0x11410f10), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_DISPLAY_STATE(0x11410f35), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CAMERA_SERVICE_CURRENT_STATE(0x11410f4d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PER_DISPLAY_MAX_BRIGHTNESS(0x11410f4e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ANDROID_EPOCH_TIME(0x11500606), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT64(0x500000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WATCHDOG_ALIVE(0x11500f31), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT64(0x500000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VHAL_HEARTBEAT(0x11500f33), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT64(0x500000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WHEEL_TICK(0x11510306), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:INT64_VEC(0x510000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[15, 50000, 50000, 50000, 50000], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_FUEL_CAPACITY(0x11600104), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_EV_BATTERY_CAPACITY(0x11600106), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PERF_ODOMETER(0x11600204), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PERF_VEHICLE_SPEED(0x11600207), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PERF_VEHICLE_SPEED_DISPLAY(0x11600208), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PERF_STEERING_ANGLE(0x11600209), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:PERF_REAR_STEERING_ANGLE(0x11600210), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENGINE_COOLANT_TEMP(0x11600301), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENGINE_OIL_TEMP(0x11600304), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:0.100000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENGINE_RPM(0x11600305), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:FUEL_LEVEL(0x11600307), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:100.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:RANGE_REMAINING(0x11600308), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:2.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_BATTERY_LEVEL(0x11600309), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:100.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_BATTERY_INSTANTANEOUS_CHARGE_RATE(0x1160030c), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CURRENT_BATTERY_CAPACITY(0x1160030d), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_BATTERY_AVERAGE_TEMPERATURE(0x1160030e), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:2.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ENV_OUTSIDE_TEMPERATURE(0x11600703), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:2.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_CURRENT_DRAW_LIMIT(0x11600f3f), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[20], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:EV_CHARGE_PERCENT_LIMIT(0x11600f40), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[20, 40, 60, 80, 100], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRUISE_CONTROL_TARGET_SPEED(0x11601013), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:20.000000, f max:35.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_TEMPERATURE_VALUE_SUGGESTION(0x11610515), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:FLOAT_VEC(0x610000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_NAVIGATION_STATE(0x11700f38), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:BYTES(0x700000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VEHICLE_MAP_SERVICE(0x11e00c00), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:OBD2_LIVE_FRAME(0x11e00d00), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[0, 0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:OBD2_FREEZE_FRAME(0x11e00d01), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[0, 0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:OBD2_FREEZE_FRAME_INFO(0x11e00d02), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:OBD2_FREEZE_FRAME_CLEAR(0x11e00d03), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[1], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WATCHDOG_TERMINATED_PROCESS(0x11e00f32), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_REPORT_STATE(0x11e00f36), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[0, 0, 0, 11, 0, 0, 0, 0, 16], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CLUSTER_HEARTBEAT(0x11e00f4b), group:SYSTEM(0x10000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[0, 0, 0, 0, 0, 2, 0, 0, 16], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_DEFROSTER(0x13200504), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_ELECTRIC_DEFROSTER_ON(0x13200514), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WINDOW_LOCK(0x13200bc4), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_2_RIGHT|ROW_2_LEFT|ROW_1_RIGHT(0x540), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WINDOW_POS(0x13400bc0), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x100), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x400), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROOF_TOP_1(0x10000), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:WINDOW_MOVE(0x13400bc1), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x100), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x400), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROOF_TOP_1(0x10000), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:WINDSHIELD_WIPERS_PERIOD(0x13400bc5), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:3000, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:3000, i64 min:0, i64 max:0
+Property:WINDSHIELD_WIPERS_STATE(0x13400bc6), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:WINDSHIELD_WIPERS_SWITCH(0x13400bc7), group:SYSTEM(0x10000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:MIRROR_AUTO_FOLD_ENABLED(0x14200b46), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_RIGHT|DRIVER_LEFT(0x3), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:MIRROR_AUTO_TILT_ENABLED(0x14200b47), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_RIGHT|DRIVER_LEFT(0x3), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_SIDE_MIRROR_HEAT(0x1440050c), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_RIGHT|DRIVER_LEFT(0x3), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:2, i64 min:0, i64 max:0
+Property:MIRROR_Z_POS(0x14400b40), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+        areaId:DRIVER_RIGHT(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+        areaId:DRIVER_CENTER(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+Property:MIRROR_Z_MOVE(0x14400b41), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:DRIVER_RIGHT(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:DRIVER_CENTER(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:MIRROR_Y_POS(0x14400b42), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+        areaId:DRIVER_RIGHT(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+        areaId:DRIVER_CENTER(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-3, i max:3, i64 min:0, i64 max:0
+Property:MIRROR_Y_MOVE(0x14400b43), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:DRIVER_RIGHT(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:DRIVER_CENTER(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:BLIND_SPOT_WARNING_STATE(0x14401005), group:SYSTEM(0x10000000), areaType:MIRROR(0x4000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:DRIVER_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:DRIVER_RIGHT(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_AC_ON(0x15200505), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_MAX_AC_ON(0x15200506), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_MAX_DEFROST_ON(0x15200507), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_RIGHT|ROW_1_LEFT(0x5), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_RECIRC_ON(0x15200508), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_DUAL_ON(0x15200509), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT|ROW_1_RIGHT|ROW_1_LEFT(0x75), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_AUTO_ON(0x1520050a), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_POWER_ON(0x15200510), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[356517135, 354419973, 354419978, 354419986, 356517121, 356517120, 354419974, 354419976, 358614274, 358614275], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_AUTO_RECIRC_ON(0x15200512), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HEAD_UP_DISPLAY_ENABLED(0x15200a06), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_BELT_BUCKLED(0x15200b82), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_EASY_ACCESS_ENABLED(0x15200b9d), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_AIRBAG_ENABLED(0x15200b9e), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:GLOVE_BOX_LOCKED(0x15200bf1), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:INFO_DRIVER_SEAT(0x1540010a), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN, access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_FAN_SPEED(0x15400500), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:1, i max:7, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:1, i max:7, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:1, i max:7, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:1, i max:7, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:1, i max:7, i64 min:0, i64 max:0
+Property:HVAC_FAN_DIRECTION(0x15400501), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_SEAT_TEMPERATURE(0x1540050b), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-2, i max:2, i64 min:0, i64 max:0
+Property:HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_SEAT_VENTILATION(0x15400513), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+Property:SEAT_MEMORY_SELECT(0x15400b80), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+Property:SEAT_MEMORY_SET(0x15400b81), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:3, i64 min:0, i64 max:0
+Property:SEAT_BELT_HEIGHT_POS(0x15400b83), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+Property:SEAT_BELT_HEIGHT_MOVE(0x15400b84), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_FORE_AFT_POS(0x15400b85), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_FORE_AFT_MOVE(0x15400b86), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_BACKREST_ANGLE_1_POS(0x15400b87), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_HEIGHT_POS(0x15400b8b), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_HEIGHT_MOVE(0x15400b8c), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_DEPTH_POS(0x15400b8d), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_DEPTH_MOVE(0x15400b8e), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_TILT_POS(0x15400b8f), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_TILT_MOVE(0x15400b90), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_ANGLE_POS(0x15400b97), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_ANGLE_MOVE(0x15400b98), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_FORE_AFT_POS(0x15400b99), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_FOOTWELL_LIGHTS_STATE(0x15400b9b), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_FOOTWELL_LIGHTS_SWITCH(0x15400b9c), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-10, i max:10, i64 min:0, i64 max:0
+Property:SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:SEAT_WALK_IN_POS(0x15400ba3), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:5, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:5, i64 min:0, i64 max:0
+Property:SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+Property:SEAT_AIRBAGS_DEPLOYED(0x15400ba5), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:SEAT_OCCUPANCY(0x15400bb0), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:GLOVE_BOX_DOOR_POS(0x15400bf0), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:10, i64 min:0, i64 max:0
+Property:READING_LIGHTS_STATE(0x15400f03), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:READING_LIGHTS_SWITCH(0x15400f04), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_TEMPERATURE_CURRENT(0x15600502), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HVAC_TEMPERATURE_SET(0x15600503), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[160, 280, 5, 608, 824, 9], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HW_KEY_INPUT_V2(0x15e00a11), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:HW_MOTION_INPUT(0x15e00a12), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DOOR_LOCK(0x16200b02), group:SYSTEM(0x10000000), areaType:DOOR(0x6000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DOOR_CHILD_LOCK_ENABLED(0x16200b03), group:SYSTEM(0x10000000), areaType:DOOR(0x6000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:DOOR_POS(0x16400b00), group:SYSTEM(0x10000000), areaType:DOOR(0x6000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:1, i64 min:0, i64 max:0
+        areaId:REAR(0x20000000), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:1, i64 min:0, i64 max:0
+Property:DOOR_MOVE(0x16400b01), group:SYSTEM(0x10000000), areaType:DOOR(0x6000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-1, i max:1, i64 min:0, i64 max:0
+Property:TIRE_PRESSURE(0x17600309), group:SYSTEM(0x10000000), areaType:WHEEL(0x7000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:2.000000
+        areaId:LEFT_FRONT(0x1), access:READ(0x1), f min:193.000000, f max:300.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:RIGHT_FRONT(0x2), access:READ(0x1), f min:193.000000, f max:300.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:LEFT_REAR(0x4), access:READ(0x1), f min:193.000000, f max:300.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:RIGHT_REAR(0x8), access:READ(0x1), f min:193.000000, f max:300.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:CRITICALLY_LOW_TIRE_PRESSURE(0x1760030a), group:SYSTEM(0x10000000), areaType:WHEEL(0x7000000), valueType:FLOAT(0x600000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:LEFT_FRONT(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:RIGHT_FRONT(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:RIGHT_REAR(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:LEFT_REAR(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_POSITION(0x18410c20), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:INT32_VEC(0x410000),
+    access:READ(0x1), changeMode:CONTINUOUS(0x2), configArray:[], minSampleRateHz:1.000000, maxSampleRateHz:10.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), group:SYSTEM(0x10000000), areaType:VENDOR(0x8000000), valueType:FLOAT_VEC(0x610000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:UNKNOWN_AREA_ID(0x1), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x2), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x4), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x8), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x10), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x20), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x40), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x80), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x100), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x200), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x400), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:UNKNOWN_AREA_ID(0x800), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21202a11), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21400f34), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21400f37), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21402a11), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21402a13), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21410f35), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:INT32_VEC(0x410000),
+    access:WRITE(0x2), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:WRITE(0x2), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21602a11), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21700f38), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:BYTES(0x700000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21702a12), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:BYTES(0x700000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21e00f36), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ(0x1), changeMode:ON_CHANGE(0x1), configArray:[0, 0, 0, 11, 0, 0, 0, 0, 16], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x21e01111), group:VENDOR(0x20000000), areaType:GLOBAL(0x1000000), valueType:MIXED(0xe00000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[1, 1, 0, 2, 0, 0, 1, 0, 0], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x23400103), group:VENDOR(0x20000000), areaType:WINDOW(0x3000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:FRONT_WINDSHIELD(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-100, i max:100, i64 min:0, i64 max:0
+        areaId:REAR_WINDSHIELD(0x2), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-100, i max:100, i64 min:0, i64 max:0
+        areaId:ROOF_TOP_1(0x10000), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-100, i max:100, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x25600102), group:VENDOR(0x20000000), areaType:SEAT(0x5000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_2_CENTER|ROW_2_LEFT|ROW_1_LEFT(0x31), access:READ_WRITE(0x3), f min:-10.000000, f max:10.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT|ROW_1_RIGHT(0x44), access:READ_WRITE(0x3), f min:-10.000000, f max:10.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:VENDOR_PROPERTY(0x26200101), group:VENDOR(0x20000000), areaType:DOOR(0x6000000), valueType:BOOLEAN(0x200000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0

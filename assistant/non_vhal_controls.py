@@ -48,6 +48,7 @@ def _descriptor(backend: str, *, allowed=None, display_id: int = 0) -> ControlDe
             "day_night_mode:global", "set_day_night_mode", "Day/night override",
             backend, "global", "GLOBAL", 0, backend, "mode", "enum", "MODE",
             0, 2, None, (0, 1, 2), "day_night_mode", _SOURCE, _SETTERS[backend],
+            ("SENSOR", "DAY", "NIGHT"),
         )
     if backend == "display_state":
         return ControlDescriptor(

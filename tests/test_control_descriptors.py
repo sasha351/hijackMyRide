@@ -139,7 +139,8 @@ def test_named_live_enum_uses_its_raw_numeric_code_for_descriptor_validation():
         [config("CURRENT_GEAR", "0x11400401", "INT32", [area(minimum=0, maximum=8)])],
         [observed],
         metadata(CURRENT_GEAR={"property_id": "0x11400401", "value_kind": "enum",
-                               "unit": "GEAR", "allowed_values": [0, 4, 8]}),
+                               "unit": "GEAR", "allowed_values": [0, 4, 8],
+                               "value_names": ["A", "B", "C"]}),
     )
     assert item.enabled
     assert choose_distinct_value(item.descriptor, 4) == 0
@@ -177,7 +178,7 @@ def test_tool_schema_and_runtime_agree_for_each_scalar_kind():
         TEST_INT={"property_id": "0x12345678", "value_kind": "integer", "unit": "COUNT"},
         TEST_FLOAT={"property_id": "0x12345674", "value_kind": "number", "unit": "RATIO", "step": 0.5},
         TEST_ENUM={"property_id": "0x12345675", "value_kind": "enum", "unit": "MODE",
-                   "allowed_values": [0, 1, 2]},
+                   "allowed_values": [0, 1, 2], "value_names": ["A", "B", "C"]},
     ))
     capabilities = {item.descriptor.tool_name: capability_for(item.descriptor) for item in entries}
     tools = {tool["name"]: tool for tool in tool_definitions(capabilities)}
@@ -222,3 +223,118 @@ def test_rejects_tool_name_collisions_and_overlong_names_use_property_id():
     assert entry(entries, "SAME_NAME").enabled is False
     long_entry = entry(entries, "THIS_PROPERTY_NAME_IS_DELIBERATELY_LONGER_THAN_THE_TOOL_NAME_LIMIT_BY_A_LOT", 1)
     assert long_entry.descriptor.tool_name == "set_p12345678_a1"
+
+
+def enum_meta(**extra):
+    return {"property_id": "0x12345675", "value_kind": "enum", "unit": "MODE",
+            "allowed_values": [0, 1], "value_names": ["OFF", "ON"], **extra}
+
+
+def test_enum_with_undefined_live_bounds_keeps_allowed_values_and_names():
+    cfg = config("TEST_MODE", "0x12345675", "INT32", [area(minimum=0, maximum=0)])
+    [item] = build_vhal_inventory([cfg], [value("TEST_MODE", "0x12345675", 0)],
+                                  metadata(TEST_MODE=enum_meta()))
+    descriptor = item.descriptor
+    assert item.enabled, item.reason
+    assert (descriptor.minimum, descriptor.maximum, descriptor.step) == (None, None, None)
+    assert descriptor.allowed_values == (0, 1) and descriptor.value_names == ("OFF", "ON")
+    capability = capability_for(descriptor)
+    assert "Values: 0=OFF, 1=ON." in capability["description"]
+    [_, tool] = tool_definitions({descriptor.tool_name: capability})
+    assert tool["parameters"]["properties"]["value"] == {"type": "integer", "enum": [0, 1]}
+    assert validate_command(Command(descriptor.tool_name, {"value": 1}), {descriptor.tool_name: capability}) == 1
+    for bad in (2, -1, 0.5, True):
+        with pytest.raises(ValueError):
+            validate_command(Command(descriptor.tool_name, {"value": bad}), {descriptor.tool_name: capability})
+    assert choose_distinct_value(descriptor, 0) == 1
+
+
+def test_enum_with_defined_live_bounds_still_checks_choices_against_them():
+    cfg = config("TEST_MODE", "0x12345675", "INT32", [area(minimum=0, maximum=0 + 1)])
+    [item] = build_vhal_inventory([cfg], [value("TEST_MODE", "0x12345675", 0)],
+                                  metadata(TEST_MODE=enum_meta(allowed_values=[0, 1, 2],
+                                                               value_names=["A", "B", "C"])))
+    assert not item.enabled and "contradict live bounds" in item.reason
+
+
+@pytest.mark.parametrize("kind,value_type,unit,step,current", [
+    ("integer", "INT32", "RELATIVE", None, 1), ("integer", "INT64", "RELATIVE", None, 1),
+    ("number", "FLOAT", "RATIO", 0.5, 1.0),
+])
+def test_integer_and_number_with_undefined_bounds_are_disabled_with_a_reason(kind, value_type, unit, step, current):
+    cfg = config("TEST_X", "0x12345690", value_type, [area(minimum=0, maximum=0)])
+    facts = {"property_id": "0x12345690", "value_kind": kind, "unit": unit}
+    if step:
+        facts["step"] = step
+    [item] = build_vhal_inventory([cfg], [value("TEST_X", "0x12345690", current)], metadata(TEST_X=facts))
+    assert not item.enabled and "undefined" in item.reason
+
+
+@pytest.mark.parametrize("names", [None, [], ["OFF"], ["OFF", ""], ["OFF", "OFF"], ["OFF", 1], "OFF,ON"])
+def test_enum_with_fixed_choices_requires_matching_unique_value_names(names):
+    facts = enum_meta()
+    if names is None:
+        del facts["value_names"]
+    else:
+        facts["value_names"] = names
+    cfg = config("TEST_MODE", "0x12345675", "INT32", [area()])
+    [item] = build_vhal_inventory([cfg], [value("TEST_MODE", "0x12345675", 0)], metadata(TEST_MODE=facts))
+    assert not item.enabled and "value names" in item.reason
+
+
+def unit_config(array, bounds=(0, 0)):
+    return PropertyConfig("TEST_UNITS", "0x12345691", "GLOBAL", "INT32", "READ_WRITE", "ON_CHANGE",
+                          tuple(array), (area(minimum=bounds[0], maximum=bounds[1]),))
+
+
+def unit_meta(**extra):
+    return {"property_id": "0x12345691", "value_kind": "enum", "unit": "ENUM", "choices_from": "config_array",
+            "allowed_values": [0x30, 0x31], "value_names": ["CELSIUS", "FAHRENHEIT"], **extra}
+
+
+def test_config_array_choices_come_from_live_array_and_are_named_from_the_enum():
+    [item] = build_vhal_inventory([unit_config((0x31, 0x30))],
+                                  [value("TEST_UNITS", "0x12345691", 0x30)], metadata(TEST_UNITS=unit_meta()))
+    assert item.enabled, item.reason
+    assert item.descriptor.allowed_values == (0x31, 0x30)
+    assert item.descriptor.value_names == ("FAHRENHEIT", "CELSIUS")
+
+
+@pytest.mark.parametrize("array", [(), (0x30, 0x30), (0x30, 0x99), (0x30, True)])
+def test_bad_config_array_choices_disable_the_entry(array):
+    [item] = build_vhal_inventory([unit_config(array)], [value("TEST_UNITS", "0x12345691", 0x30)],
+                                  metadata(TEST_UNITS=unit_meta()))
+    assert not item.enabled and "config array" in item.reason
+
+
+def test_config_array_is_ignored_without_the_explicit_marker():
+    facts = unit_meta()
+    del facts["choices_from"]
+    [item] = build_vhal_inventory([unit_config((0x30,))], [value("TEST_UNITS", "0x12345691", 0x30)],
+                                  metadata(TEST_UNITS=facts))
+    assert item.descriptor.allowed_values == (0x30, 0x31)
+
+
+def test_config_array_without_a_data_enum_uses_the_number_and_unit_as_names():
+    facts = {"property_id": "0x12345691", "value_kind": "enum", "unit": "MILLI_SECS",
+             "choices_from": "config_array"}
+    [item] = build_vhal_inventory([unit_config((1200, 1400))], [value("TEST_UNITS", "0x12345691", 1200)],
+                                  metadata(TEST_UNITS=facts))
+    assert item.enabled, item.reason
+    assert item.descriptor.allowed_values == (1200, 1400)
+    assert item.descriptor.value_names == ("1200 MILLI_SECS", "1400 MILLI_SECS")
+
+
+def test_labels_append_the_humanized_area_except_for_global():
+    cfg = config("TEST_INT", "0x12345678", "INT32", [
+        area("ROW_1_LEFT", 1, minimum=0, maximum=5), area("ROW_1_RIGHT|ROW_1_LEFT", 5, minimum=0, maximum=5),
+    ])
+    values = [value("TEST_INT", "0x12345678", 2, area_name="ROW_1_LEFT", area_id=1, unit="COUNT"),
+              value("TEST_INT", "0x12345678", 2, area_name="ROW_1_RIGHT|ROW_1_LEFT", area_id=5, unit="COUNT")]
+    facts = {"property_id": "0x12345678", "value_kind": "integer", "unit": "COUNT", "driver_label": "Test count"}
+    entries = build_vhal_inventory([cfg], values, metadata(TEST_INT=facts))
+    assert [e.descriptor.driver_label for e in entries] == [
+        "Test count (Row 1 Left)", "Test count (Row 1 Right + Row 1 Left)"]
+    [glob] = build_vhal_inventory([config("TEST_INT", "0x12345678", "INT32", [area(minimum=0, maximum=5)])],
+                                  [value("TEST_INT", "0x12345678", 2, unit="COUNT")], metadata(TEST_INT=facts))
+    assert glob.descriptor.driver_label == "Test count"

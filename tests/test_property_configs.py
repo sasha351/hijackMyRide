@@ -1,3 +1,4 @@
+import pytest
 from pathlib import Path
 
 from translator import capabilities, vehicle_adapter
@@ -112,3 +113,38 @@ def test_get_property_configs_uses_one_unfiltered_read_only_command(monkeypatch)
     returned, configs, failures = capabilities.get_property_configs("emulator-5554")
     assert returned == raw and configs and failures
     assert calls == [(["cmd", "car_service", "get-carpropertyconfig"], "emulator-5554")]
+
+
+def _block(area_line, name="TEST_JOINED", pid="0x12345680"):
+    return (f"Property:{name}({pid}), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), "
+            "valueType:BOOLEAN(0x200000),\n"
+            "    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[], "
+            "minSampleRateHz:0.000000, maxSampleRateHz:0.000000\n"
+            f"        {area_line}, access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, "
+            "i min:0, i max:0, i64 min:0, i64 max:0\n")
+
+
+def test_joined_area_names_are_accepted_with_their_numeric_id():
+    configs, failures = parse_property_configs(_block("areaId:ROW_1_RIGHT|ROW_1_LEFT(0x5)"))
+    assert failures == []
+    assert [(a.name, a.area_id) for a in configs[0].areas] == [("ROW_1_RIGHT|ROW_1_LEFT", 5)]
+
+
+@pytest.mark.parametrize("area_line", [
+    "areaId:UNKNOWN", "areaId:ROW_1_RIGHT|(0x5)", "areaId:|ROW_1_LEFT(0x5)",
+    "areaId:ROW_1_RIGHT||ROW_1_LEFT(0x5)", "areaId:row_1(0x5)", "areaId:A B(0x5)",
+])
+def test_other_area_names_stay_strict_and_do_not_weaken_neighbors(area_line):
+    text = _block("areaId:ROW_1_RIGHT|ROW_1_LEFT(0x5)", "GOOD_BEFORE", "0x12345681")
+    text += _block(area_line) + _block("areaId:GLOBAL(0x0)", "GOOD_AFTER", "0x12345682")
+    configs, failures = parse_property_configs(text)
+    assert [c.name for c in configs] == ["GOOD_BEFORE", "GOOD_AFTER"]
+    assert [f.identity for f in failures] == ["TEST_JOINED"]
+
+
+def test_get_property_reports_the_same_joined_name_and_id_as_the_config():
+    line = ("HalPropValue{Property ID: TEST_JOINED(0x12345680), Area ID: ROW_1_RIGHT|ROW_1_LEFT(0x5), "
+            "ElapsedRealtimeNanos: 1, Status: AVAILABLE(0x0), Value: TRUE}")
+    observed = vehicle_adapter.parse_hal_line(line)
+    [config], _ = parse_property_configs(_block("areaId:ROW_1_RIGHT|ROW_1_LEFT(0x5)"))
+    assert (observed.area, observed.area_id) == (config.areas[0].name, config.areas[0].area_id)

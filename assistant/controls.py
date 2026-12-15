@@ -32,6 +32,7 @@ class ControlDescriptor:
     observation_key: str
     metadata_source: str
     metadata_property_id: str
+    value_names: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,15 @@ def _tool_name(property_name: str, property_id: str, area_id: int) -> str:
 def _disabled(config: PropertyConfig, area, observation_key: str, reason: str) -> InventoryEntry:
     return InventoryEntry(config.name, config.property_id, area.name, area.area_id,
                           observation_key, False, None, reason)
+
+
+def _valid_names(names, count) -> bool:
+    return (isinstance(names, list) and len(names) == count and
+            all(isinstance(name, str) and name.strip() for name in names) and len(set(names)) == count)
+
+
+def _is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def _values(values: Mapping[str, PropertyValue] | Iterable[PropertyValue]) -> list[PropertyValue]:
@@ -171,19 +181,51 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
             minimum, maximum = area.minimum, area.maximum
             step = None
             allowed_values = None
+            value_names = None
+            # HalPropConfig treats a 0..0 integer/float range as "not defined".
+            undefined = kind != "boolean" and minimum == 0 and maximum == 0
             if kind == "boolean":
                 minimum = maximum = None
             elif kind == "enum":
-                choices = facts.get("allowed_values")
-                if (not isinstance(choices, list) or not choices or
-                        any(not isinstance(choice, int) or isinstance(choice, bool) for choice in choices) or
+                if undefined:
+                    minimum = maximum = None
+                choices, member_names = facts.get("allowed_values"), facts.get("value_names")
+                marker = facts.get("choices_from")
+                if marker not in (None, "config_array"):
+                    inventory.append(_disabled(config, area, observation_key, "unsupported choices source"))
+                    continue
+                if marker == "config_array":
+                    live = list(config.config_array)
+                    if not live or not all(_is_int(c) for c in live) or len(set(live)) != len(live):
+                        inventory.append(_disabled(config, area, observation_key,
+                                                   "config array choices are empty, duplicate or invalid"))
+                        continue
+                    if choices is None:
+                        member_names = [f"{c} {unit}" for c in live]
+                    elif (isinstance(choices, list) and all(_is_int(c) for c in choices) and
+                          len(set(choices)) == len(choices) and _valid_names(member_names, len(choices)) and
+                          all(c in choices for c in live)):
+                        member_names = [member_names[choices.index(c)] for c in live]
+                    else:
+                        inventory.append(_disabled(config, area, observation_key,
+                                                   "config array choices are not documented enum members"))
+                        continue
+                    choices = live
+                elif (not isinstance(choices, list) or not choices or
+                        any(not _is_int(choice) for choice in choices) or
                         len(set(choices)) != len(choices)):
                     inventory.append(_disabled(config, area, observation_key, "enum metadata has no valid permitted values"))
                     continue
-                allowed_values = tuple(choices)
+                if not _valid_names(member_names, len(choices)):
+                    inventory.append(_disabled(config, area, observation_key, "enum metadata has no valid value names"))
+                    continue
+                allowed_values, value_names = tuple(choices), tuple(member_names)
                 if original not in allowed_values:
                     inventory.append(_disabled(config, area, observation_key, "current value is outside permitted values"))
                     continue
+            elif undefined:
+                inventory.append(_disabled(config, area, observation_key, "live scalar bounds are undefined (0..0)"))
+                continue
             elif minimum is None or maximum is None or minimum > maximum:
                 inventory.append(_disabled(config, area, observation_key, "live scalar bounds are missing or invalid"))
                 continue
@@ -206,13 +248,16 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
 
             tool_name = _tool_name(config.name, config.property_id, area.area_id)
             label = facts.get("driver_label")
+            where = area.name.replace("|", " + ").replace("_", " ").title()
             if not isinstance(label, str) or not label.strip():
-                label = f"{config.name.replace('_', ' ').title()} ({area.name.replace('_', ' ').title()})"
+                label = f"{config.name.replace('_', ' ').title()} ({where})"
+            elif area.name != "GLOBAL":
+                label = f"{label} ({where})"
             descriptor = ControlDescriptor(
                 _candidate_id(config.property_id, area.area_id), tool_name, label,
                 config.name, config.property_id.lower(), area.name, area.area_id, "vhal", "value",
                 kind, unit, minimum, maximum, step, allowed_values, observation_key,
-                source, metadata_id.lower(),
+                source, metadata_id.lower(), value_names,
             )
             try:
                 choose_distinct_value(descriptor, original)
@@ -244,7 +289,9 @@ def capability_for(descriptor: ControlDescriptor) -> dict:
         "step": descriptor.step,
         "schema_step": True,
         "allowed_values": descriptor.allowed_values,
-        "description": f"Set {descriptor.driver_label} in {descriptor.unit}.",
+        "description": f"Set {descriptor.driver_label} in {descriptor.unit}." + (
+            " Values: " + ", ".join(f"{v}={n}" for v, n in zip(descriptor.allowed_values, descriptor.value_names)) + "."
+            if descriptor.value_names else ""),
         "candidate_id": descriptor.candidate_id,
         "tool_name": descriptor.tool_name,
         "property_name": descriptor.property_name,

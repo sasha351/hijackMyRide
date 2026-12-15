@@ -1,3 +1,4 @@
+import json
 from dataclasses import replace
 
 import pytest
@@ -9,7 +10,7 @@ from assistant.controls import ControlDescriptor
 from translator import vehicle_adapter as va
 
 
-SOURCE = "AOSP Android 15 android-15.0.0_r1; TEST_* entries are sanitized fixture metadata"
+SOURCE = json.loads(candidate_translator._METADATA.read_text())["source"]
 
 
 FLOAT_CONFIG = """Property:TEST_FLOAT(0x12345674), group:VENDOR(0x20000000), areaType:GLOBAL(0x0), valueType:FLOAT(0x600000),
@@ -35,7 +36,7 @@ def enum_descriptor():
     return ControlDescriptor(
         "vhal:0x12345675@0x0", "set_test_mode_a0", "Test mode", "TEST_MODE",
         "0x12345675", "GLOBAL", 0, "vhal", "value", "enum", "MODE", 0, 1,
-        None, (0, 1), "TEST_MODE@0", SOURCE, "0x12345675",
+        None, (0, 1), "TEST_MODE@0", SOURCE, "0x12345675", ("MODE_OFF", "MODE_ON"),
     )
 
 
@@ -304,7 +305,7 @@ def test_integer_candidate_accepts_matching_int64_live_type(car):
         driver_label="Test Count (Global)", property_name="TEST_COUNT", property_id="0x12345676",
         value_kind="integer", unit="COUNT", step=1,
         allowed_values=None, observation_key="TEST_COUNT@0",
-        metadata_property_id="0x12345676",
+        metadata_property_id="0x12345676", value_names=None,
     )
     original_call = car.__call__
 
@@ -408,3 +409,50 @@ def test_restoration_bypasses_only_stationary_and_normalizes_named_enum_readback
 def test_requires_explicit_emulator_serial(car, serial):
     with pytest.raises(ValueError):
         CandidateTranslator(serial, descriptor())
+
+
+def test_enum_with_undefined_bounds_is_revalidated_and_still_enforces_allowed_values(car):
+    car.enum = True
+    car.config = ENUM_CONFIG.replace("i min:0, i max:1", "i min:0, i max:0")
+    candidate = replace(enum_descriptor(), minimum=None, maximum=None)
+    translator = CandidateTranslator("emulator-5554", candidate)
+
+    assert translator.discovery["validated"] is True, translator.discovery
+    assert translator.descriptor == candidate
+    schema = next(tool for tool in translator.tools if tool["name"] == candidate.tool_name)
+    assert schema["parameters"]["properties"]["value"] == {"type": "integer", "enum": [0, 1]}
+    assert translator.execute(Command(candidate.tool_name, {"value": 2})).accepted is False
+    assert car.writes == []
+    result = translator.execute(Command(candidate.tool_name, {"value": 1}))
+    assert result.verification == "confirmed" and car.writes
+
+
+@pytest.mark.parametrize("live_max,candidate_bounds", [
+    (1, (None, None)),    # live bounds became defined
+    (0, (0, 1)),          # live bounds became undefined
+    (0, (0, 0)),
+])
+def test_live_change_between_undefined_and_defined_bounds_disables_candidate(car, live_max, candidate_bounds):
+    car.enum = True
+    car.config = ENUM_CONFIG.replace("i min:0, i max:1", f"i min:0, i max:{live_max}")
+    candidate = replace(enum_descriptor(), minimum=candidate_bounds[0], maximum=candidate_bounds[1])
+    translator = CandidateTranslator("emulator-5554", candidate)
+    assert translator.discovery["validated"] is False
+    assert [tool["name"] for tool in translator.tools] == ["get_vehicle_state"]
+
+
+@pytest.mark.parametrize("changes", [
+    {"value_names": None}, {"value_names": ("MODE_OFF",)}, {"value_names": ("MODE_OFF", "MODE_OFF")},
+    {"value_names": ("MODE_OFF", "")}, {"value_names": ["MODE_OFF", "MODE_ON"]},
+    {"minimum": None}, {"maximum": None}, {"minimum": 0, "maximum": 0},
+])
+def test_enum_descriptor_shape_requires_names_and_consistent_bounds(car, changes):
+    car.enum = True
+    translator = CandidateTranslator("emulator-5554", replace(enum_descriptor(), **changes))
+    assert translator.discovery["validated"] is False
+    assert [tool["name"] for tool in translator.tools] == ["get_vehicle_state"]
+
+
+def test_non_enum_descriptor_must_not_carry_value_names(car):
+    translator = CandidateTranslator("emulator-5554", descriptor(value_names=("A", "B")))
+    assert translator.discovery["validated"] is False

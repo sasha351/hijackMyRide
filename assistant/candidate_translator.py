@@ -68,11 +68,17 @@ def _validate_descriptor_shape(descriptor: ControlDescriptor) -> None:
                  math.isfinite(descriptor.step) and descriptor.step > 0 and descriptor.allowed_values is None)
     elif descriptor.value_kind == "enum":
         values = descriptor.allowed_values
-        valid = (bounded and descriptor.step is None and isinstance(values, tuple) and bool(values) and
+        names = descriptor.value_names
+        undefined = descriptor.minimum is None and descriptor.maximum is None
+        valid = ((bounded or undefined) and descriptor.step is None and isinstance(values, tuple) and bool(values) and
                  all(isinstance(value, int) and not isinstance(value, bool) for value in values) and
                  len(values) == len(set(values)) and
-                 all(descriptor.minimum <= value <= descriptor.maximum for value in values))
+                 (undefined or all(descriptor.minimum <= value <= descriptor.maximum for value in values)) and
+                 isinstance(names, tuple) and len(names) == len(values) and len(set(names)) == len(names) and
+                 all(isinstance(name, str) and name.strip() for name in names))
     else:
+        valid = False
+    if descriptor.value_kind != "enum" and descriptor.value_names is not None:
         valid = False
     if not valid:
         raise ValueError("stale descriptor identity or semantics")
@@ -121,8 +127,10 @@ def revalidate_vhal_descriptor(serial: str, descriptor: ControlDescriptor) -> Co
     if config.value_type not in expected_types[descriptor.value_kind]:
         raise va.AdapterError("live property value type changed")
     area = areas[0]
-    if descriptor.value_kind != "boolean" and (area.minimum, area.maximum) != (
-            descriptor.minimum, descriptor.maximum):
+    live_bounds = (area.minimum, area.maximum)
+    if descriptor.value_kind == "enum" and live_bounds == (0, 0):
+        live_bounds = (None, None)  # HalPropConfig: 0..0 means "not defined"
+    if descriptor.value_kind != "boolean" and live_bounds != (descriptor.minimum, descriptor.maximum):
         raise va.AdapterError("live property-area range changed")
     observed = va.get_property(descriptor.property_name, descriptor.area_id, serial)
     try:

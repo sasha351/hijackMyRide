@@ -43,7 +43,7 @@ _HEADER = re.compile(
 )
 _ACCESS = re.compile(r"\baccess:(?P<name>READ_WRITE|READ|WRITE)\((?P<code>0x[0-9a-fA-F]+)\)")
 _CHANGE = re.compile(r"\bchangeMode:(?P<name>STATIC|ON_CHANGE|CONTINUOUS)\((?P<code>0x[0-9a-fA-F]+)\)")
-_AREA = re.compile(r"^\s*areaId:(?P<name>[A-Z][A-Z0-9_]*)\((?P<id>0x[0-9a-fA-F]+|\d+)\),(?P<body>.*)$")
+_AREA = re.compile(r"^\s*areaId:(?P<name>[A-Z][A-Z0-9_]*(?:\|[A-Z][A-Z0-9_]*)*)\((?P<id>0x[0-9a-fA-F]+|\d+)\),(?P<body>.*)$")
 _BOUNDS = {
     "FLOAT": ("f", float),
     "INT32": ("i", int),

@@ -1,12 +1,820 @@
 {
-  "source": "AOSP Android 15 android-15.0.0_r1; TEST_* entries are sanitized fixture metadata",
+  "source": "AOSP Android 15 tag android-15.0.0_r1, hardware/interfaces/automotive/vehicle/aidl_property/android/hardware/automotive/vehicle/VehicleProperty.aidl and its enum .aidl files; property IDs computed from the AIDL expressions and matched against the live API 35 IDs; configArray choices per AIDL docs and HalPropConfig.CONFIG_ARRAY_DEFINES_SUPPORTED_ENUM_VALUES; TEST_* entries are sanitized fixture metadata",
   "properties": {
     "HVAC_TEMPERATURE_SET": {
       "property_id": "0x15600503",
-      "driver_label": "Front-left HVAC target",
+      "driver_label": "HVAC target",
       "value_kind": "number",
       "unit": "CELSIUS",
       "step": 0.5
+    },
+    "FUEL_DOOR_OPEN": {
+      "property_id": "0x11200308",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "EV_CHARGE_PORT_OPEN": {
+      "property_id": "0x1120030a",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "ENGINE_IDLE_AUTO_STOP_ENABLED": {
+      "property_id": "0x11200320",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "ELECTRONIC_STABILITY_CONTROL_ENABLED": {
+      "property_id": "0x1120040e",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "FUEL_CONSUMPTION_UNITS_DISTANCE_OVER_VOLUME": {
+      "property_id": "0x11200604",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "VALET_MODE_ENABLED": {
+      "property_id": "0x11200a05",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "MIRROR_LOCK": {
+      "property_id": "0x11200b44",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "MIRROR_FOLD": {
+      "property_id": "0x11200b45",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "STEERING_WHEEL_THEFT_LOCK_ENABLED": {
+      "property_id": "0x11200be4",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "STEERING_WHEEL_LOCKED": {
+      "property_id": "0x11200be5",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "STEERING_WHEEL_EASY_ACCESS_ENABLED": {
+      "property_id": "0x11200be6",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "EV_CHARGE_SWITCH": {
+      "property_id": "0x11200f42",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "VEHICLE_IN_USE": {
+      "property_id": "0x11200f4a",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "AUTOMATIC_EMERGENCY_BRAKING_ENABLED": {
+      "property_id": "0x11201000",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "FORWARD_COLLISION_WARNING_ENABLED": {
+      "property_id": "0x11201002",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "BLIND_SPOT_WARNING_ENABLED": {
+      "property_id": "0x11201004",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "LANE_DEPARTURE_WARNING_ENABLED": {
+      "property_id": "0x11201006",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "LANE_KEEP_ASSIST_ENABLED": {
+      "property_id": "0x11201008",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "LANE_CENTERING_ASSIST_ENABLED": {
+      "property_id": "0x1120100a",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "EMERGENCY_LANE_KEEP_ASSIST_ENABLED": {
+      "property_id": "0x1120100d",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "CRUISE_CONTROL_ENABLED": {
+      "property_id": "0x1120100f",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HANDS_ON_DETECTION_ENABLED": {
+      "property_id": "0x11201016",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DRIVER_DROWSINESS_ATTENTION_SYSTEM_ENABLED": {
+      "property_id": "0x11201019",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DRIVER_DROWSINESS_ATTENTION_WARNING_ENABLED": {
+      "property_id": "0x1120101b",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DRIVER_DISTRACTION_SYSTEM_ENABLED": {
+      "property_id": "0x1120101d",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DRIVER_DISTRACTION_WARNING_ENABLED": {
+      "property_id": "0x1120101f",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "LOW_SPEED_COLLISION_WARNING_ENABLED": {
+      "property_id": "0x11201021",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "CROSS_TRAFFIC_MONITORING_ENABLED": {
+      "property_id": "0x11201023",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "LOW_SPEED_AUTOMATIC_EMERGENCY_BRAKING_ENABLED": {
+      "property_id": "0x11201025",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "EV_BRAKE_REGENERATION_LEVEL": {
+      "property_id": "0x1140040c",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "EV_STOPPING_MODE": {
+      "property_id": "0x1140040d",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        1,
+        2,
+        3
+      ],
+      "value_names": [
+        "CREEP",
+        "ROLL",
+        "HOLD"
+      ]
+    },
+    "HVAC_STEERING_WHEEL_HEAT": {
+      "property_id": "0x1140050d",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "HVAC_TEMPERATURE_DISPLAY_UNITS": {
+      "property_id": "0x1140050e",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        48,
+        49
+      ],
+      "value_names": [
+        "CELSIUS",
+        "FAHRENHEIT"
+      ],
+      "choices_from": "config_array"
+    },
+    "DISTANCE_DISPLAY_UNITS": {
+      "property_id": "0x11400600",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        33,
+        35,
+        36
+      ],
+      "value_names": [
+        "METER",
+        "KILOMETER",
+        "MILE"
+      ],
+      "choices_from": "config_array"
+    },
+    "FUEL_VOLUME_DISPLAY_UNITS": {
+      "property_id": "0x11400601",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        65,
+        66
+      ],
+      "value_names": [
+        "LITER",
+        "GALLON"
+      ],
+      "choices_from": "config_array"
+    },
+    "TIRE_PRESSURE_DISPLAY_UNITS": {
+      "property_id": "0x11400602",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        112,
+        113,
+        114
+      ],
+      "value_names": [
+        "KILOPASCAL",
+        "PSI",
+        "BAR"
+      ],
+      "choices_from": "config_array"
+    },
+    "EV_BATTERY_DISPLAY_UNITS": {
+      "property_id": "0x11400603",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        96,
+        100,
+        101
+      ],
+      "value_names": [
+        "WATT_HOUR",
+        "AMPERE_HOURS",
+        "KILOWATT_HOUR"
+      ],
+      "choices_from": "config_array"
+    },
+    "VEHICLE_SPEED_DISPLAY_UNITS": {
+      "property_id": "0x11400605",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        1,
+        144,
+        145
+      ],
+      "value_names": [
+        "METER_PER_SEC",
+        "MILES_PER_HOUR",
+        "KILOMETERS_PER_HOUR"
+      ],
+      "choices_from": "config_array"
+    },
+    "STEERING_WHEEL_DEPTH_POS": {
+      "property_id": "0x11400be0",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "STEERING_WHEEL_DEPTH_MOVE": {
+      "property_id": "0x11400be1",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "STEERING_WHEEL_HEIGHT_POS": {
+      "property_id": "0x11400be2",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "STEERING_WHEEL_HEIGHT_MOVE": {
+      "property_id": "0x11400be3",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "HEADLIGHTS_SWITCH": {
+      "property_id": "0x11400e10",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "HIGH_BEAM_LIGHTS_SWITCH": {
+      "property_id": "0x11400e11",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "HAZARD_LIGHTS_SWITCH": {
+      "property_id": "0x11400e13",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "CABIN_LIGHTS_SWITCH": {
+      "property_id": "0x11400f02",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "STEERING_WHEEL_LIGHTS_SWITCH": {
+      "property_id": "0x11400f0d",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "FRONT_FOG_LIGHTS_SWITCH": {
+      "property_id": "0x11400f3c",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "REAR_FOG_LIGHTS_SWITCH": {
+      "property_id": "0x11400f3e",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "CRUISE_CONTROL_TYPE": {
+      "property_id": "0x11401010",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        1,
+        2,
+        3
+      ],
+      "value_names": [
+        "STANDARD",
+        "ADAPTIVE",
+        "PREDICTIVE"
+      ]
+    },
+    "ADAPTIVE_CRUISE_CONTROL_TARGET_TIME_GAP": {
+      "property_id": "0x11401014",
+      "value_kind": "enum",
+      "unit": "MILLI_SECS",
+      "choices_from": "config_array"
+    },
+    "HVAC_DEFROSTER": {
+      "property_id": "0x13200504",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_ELECTRIC_DEFROSTER_ON": {
+      "property_id": "0x13200514",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "WINDOW_LOCK": {
+      "property_id": "0x13200bc4",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "WINDOW_POS": {
+      "property_id": "0x13400bc0",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "WINDOW_MOVE": {
+      "property_id": "0x13400bc1",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "WINDSHIELD_WIPERS_SWITCH": {
+      "property_id": "0x13400bc7",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "value_names": [
+        "OFF",
+        "MIST",
+        "INTERMITTENT_LEVEL_1",
+        "INTERMITTENT_LEVEL_2",
+        "INTERMITTENT_LEVEL_3",
+        "INTERMITTENT_LEVEL_4",
+        "INTERMITTENT_LEVEL_5",
+        "CONTINUOUS_LEVEL_1",
+        "CONTINUOUS_LEVEL_2",
+        "CONTINUOUS_LEVEL_3",
+        "CONTINUOUS_LEVEL_4",
+        "CONTINUOUS_LEVEL_5",
+        "AUTO",
+        "SERVICE"
+      ]
+    },
+    "MIRROR_AUTO_FOLD_ENABLED": {
+      "property_id": "0x14200b46",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "MIRROR_AUTO_TILT_ENABLED": {
+      "property_id": "0x14200b47",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_SIDE_MIRROR_HEAT": {
+      "property_id": "0x1440050c",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "MIRROR_Z_POS": {
+      "property_id": "0x14400b40",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "MIRROR_Z_MOVE": {
+      "property_id": "0x14400b41",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "MIRROR_Y_POS": {
+      "property_id": "0x14400b42",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "MIRROR_Y_MOVE": {
+      "property_id": "0x14400b43",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "HVAC_AC_ON": {
+      "property_id": "0x15200505",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_MAX_AC_ON": {
+      "property_id": "0x15200506",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_MAX_DEFROST_ON": {
+      "property_id": "0x15200507",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_RECIRC_ON": {
+      "property_id": "0x15200508",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_DUAL_ON": {
+      "property_id": "0x15200509",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_AUTO_ON": {
+      "property_id": "0x1520050a",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_POWER_ON": {
+      "property_id": "0x15200510",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_AUTO_RECIRC_ON": {
+      "property_id": "0x15200512",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HEAD_UP_DISPLAY_ENABLED": {
+      "property_id": "0x15200a06",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "SEAT_BELT_BUCKLED": {
+      "property_id": "0x15200b82",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "SEAT_EASY_ACCESS_ENABLED": {
+      "property_id": "0x15200b9d",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "SEAT_AIRBAG_ENABLED": {
+      "property_id": "0x15200b9e",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "GLOVE_BOX_LOCKED": {
+      "property_id": "0x15200bf1",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "HVAC_FAN_SPEED": {
+      "property_id": "0x15400500",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "HVAC_FAN_DIRECTION": {
+      "property_id": "0x15400501",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        1,
+        2,
+        4
+      ],
+      "value_names": [
+        "FACE",
+        "FLOOR",
+        "DEFROST"
+      ]
+    },
+    "HVAC_SEAT_TEMPERATURE": {
+      "property_id": "0x1540050b",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "HVAC_SEAT_VENTILATION": {
+      "property_id": "0x15400513",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_BELT_HEIGHT_POS": {
+      "property_id": "0x15400b83",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_BELT_HEIGHT_MOVE": {
+      "property_id": "0x15400b84",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_FORE_AFT_POS": {
+      "property_id": "0x15400b85",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_FORE_AFT_MOVE": {
+      "property_id": "0x15400b86",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_BACKREST_ANGLE_1_POS": {
+      "property_id": "0x15400b87",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_BACKREST_ANGLE_1_MOVE": {
+      "property_id": "0x15400b88",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEIGHT_POS": {
+      "property_id": "0x15400b8b",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEIGHT_MOVE": {
+      "property_id": "0x15400b8c",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_DEPTH_POS": {
+      "property_id": "0x15400b8d",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_DEPTH_MOVE": {
+      "property_id": "0x15400b8e",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_TILT_POS": {
+      "property_id": "0x15400b8f",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_TILT_MOVE": {
+      "property_id": "0x15400b90",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_FORE_AFT_POS": {
+      "property_id": "0x15400b91",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_FORE_AFT_MOVE": {
+      "property_id": "0x15400b92",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_SIDE_SUPPORT_POS": {
+      "property_id": "0x15400b93",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_SIDE_SUPPORT_MOVE": {
+      "property_id": "0x15400b94",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_HEIGHT_MOVE": {
+      "property_id": "0x15400b96",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_ANGLE_POS": {
+      "property_id": "0x15400b97",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_ANGLE_MOVE": {
+      "property_id": "0x15400b98",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_FORE_AFT_POS": {
+      "property_id": "0x15400b99",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_FORE_AFT_MOVE": {
+      "property_id": "0x15400b9a",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_FOOTWELL_LIGHTS_SWITCH": {
+      "property_id": "0x15400b9c",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "SEAT_CUSHION_SIDE_SUPPORT_POS": {
+      "property_id": "0x15400b9f",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_CUSHION_SIDE_SUPPORT_MOVE": {
+      "property_id": "0x15400ba0",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_VERTICAL_POS": {
+      "property_id": "0x15400ba1",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_LUMBAR_VERTICAL_MOVE": {
+      "property_id": "0x15400ba2",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_WALK_IN_POS": {
+      "property_id": "0x15400ba3",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "SEAT_HEADREST_HEIGHT_POS_V2": {
+      "property_id": "0x15400ba4",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "GLOVE_BOX_DOOR_POS": {
+      "property_id": "0x15400bf0",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "READING_LIGHTS_SWITCH": {
+      "property_id": "0x15400f04",
+      "value_kind": "enum",
+      "unit": "ENUM",
+      "allowed_values": [
+        0,
+        1,
+        2,
+        256
+      ],
+      "value_names": [
+        "OFF",
+        "ON",
+        "DAYTIME_RUNNING",
+        "AUTOMATIC"
+      ]
+    },
+    "DOOR_LOCK": {
+      "property_id": "0x16200b02",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DOOR_CHILD_LOCK_ENABLED": {
+      "property_id": "0x16200b03",
+      "value_kind": "boolean",
+      "unit": "BOOLEAN"
+    },
+    "DOOR_POS": {
+      "property_id": "0x16400b00",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
+    },
+    "DOOR_MOVE": {
+      "property_id": "0x16400b01",
+      "value_kind": "integer",
+      "unit": "RELATIVE"
     },
     "TEST_INT": {
       "property_id": "0x12345678",
@@ -30,7 +838,14 @@
       "driver_label": "Test mode",
       "value_kind": "enum",
       "unit": "MODE",
-      "allowed_values": [0, 1]
+      "allowed_values": [
+        0,
+        1
+      ],
+      "value_names": [
+        "MODE_OFF",
+        "MODE_ON"
+      ]
     },
     "TEST_COUNT": {
       "property_id": "0x12345676",
