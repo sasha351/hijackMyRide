@@ -256,14 +256,15 @@ class CandidateTranslator:
                 state.get("CURRENT_GEAR@0") == 4 and state.get("GEAR_SELECTION@0") == 4 and
                 state.get("PARKING_BRAKE_ON@0") is True)
 
-    def execute(self, cmd: Command) -> Result:
-        return self._execute(cmd, require_stationary=True)
+    def execute(self, cmd: Command, *, expected_original: bool | int | float | None = None) -> Result:
+        return self._execute(cmd, require_stationary=True, expected_original=expected_original)
 
     def execute_restoration(self, cmd: Command) -> Result:
         """Execute a restoration through the same validation, bypassing only stationary state."""
         return self._execute(cmd, require_stationary=False)
 
-    def _execute(self, cmd: Command, *, require_stationary: bool) -> Result:
+    def _execute(self, cmd: Command, *, require_stationary: bool,
+                 expected_original: bool | int | float | None = None) -> Result:
         before = self.read_state()
         try:
             value = validate_command(cmd, self.capabilities)
@@ -275,6 +276,9 @@ class CandidateTranslator:
             return Result(False, False, "candidate observation unavailable", before, before)
         if require_stationary and not self._stationary(before):
             return Result(False, False, "stationary precondition unavailable", before, before)
+        if expected_original is not None and not self._matches(before[self.descriptor.observation_key],
+                                                               expected_original):
+            return Result(False, False, "pre-write observation differs from the captured original", before, before)
 
         result = Result(True, False, state_before=before, write_attempted=True, verification="unknown")
         self.write_attempts.append(cmd)

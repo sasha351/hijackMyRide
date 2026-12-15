@@ -13,7 +13,7 @@ import pytest
 
 from assistant import candidate_translator
 from assistant.candidate_translator import CandidateTranslator
-from assistant.contract import Command, Result
+from assistant.contract import Command
 from assistant.controls import build_vhal_inventory
 from assistant.non_vhal_controls import discover_non_vhal
 from experiments import probe_controls
@@ -317,7 +317,7 @@ class Stub:
     def read_state(self):
         return self.state
 
-    def execute(self, cmd):
+    def execute(self, cmd, *, expected_original=None):
         self.executed.append(cmd)
         raise AssertionError("must not write")
 
@@ -599,36 +599,24 @@ def test_generated_bench_outputs_are_ignored():
 
 # --- fix round 1: false confirmation, settle polling, report honesty, endings, minors -----------------
 
-class Writer:
-    """Translator stub whose pre-write observation and readback are scripted."""
-    def __init__(self, descriptor, before):
-        self.descriptor, self.discovery, self.before = descriptor, {"validated": True}, before
-        self.capabilities = {descriptor.tool_name: candidate_translator.capability_for(descriptor)}
-        self.write_attempts, self.restored = [], []
-        self.key = descriptor.observation_key
+@pytest.mark.parametrize("new_value,reason", [
+    (0.5, "differs from the captured original"),
+    (None, "candidate observation unavailable"),
+])
+def test_probe_refuses_to_write_if_original_changes_or_becomes_unreadable(car, new_value, reason):
+    def change_after_capture(_intent):
+        if new_value is None:
+            car.candidate_reads_fail = True
+        else:
+            car.float = new_value
 
-    def read_state(self):
-        return {"unavailable": {}, "read_errors": {}, self.key: 1.0}
+    record = test_control(partial(CandidateTranslator, SERIAL), float_descriptor(), on_intent=change_after_capture)
 
-    def execute(self, cmd):
-        self.write_attempts.append(cmd)
-        return Result(True, True, state_before=self.before, state_after={self.key: 1.5}, write_attempted=True,
-                      verification="confirmed")
-
-    def execute_restoration(self, cmd):
-        self.restored.append(cmd)
-        return Result(True, True, state_after={self.key: 1.0}, write_attempted=True, verification="confirmed")
-
-
-@pytest.mark.parametrize("before,outcome", [
-    ({}, "read_error"), ({"TEST_FLOAT@0": 0.5}, "mismatch"), ({"TEST_FLOAT@0": 1.0000001}, "confirmed")])
-def test_confirmed_requires_the_pre_write_observation_to_match_the_original(before, outcome):
-    descriptor = float_descriptor()
-    writer = Writer(descriptor, before)
-    record = test_control(lambda d: writer, descriptor)
-    assert record["outcome"] == outcome and record["pre_write"] == before.get("TEST_FLOAT@0")
-    assert (outcome == "confirmed") or record["reason"]
-    assert [c.args["value"] for c in writer.restored] == [1.0] and record["restoration"]["verification"] == "confirmed"
+    assert record["outcome"] == "skipped" and reason in record["reason"]
+    assert record["pre_write"] == new_value
+    assert record["restoration"]["verification"] == "not_attempted"
+    assert car.writes == []
+    assert car.float == (1.0 if new_value is None else new_value)
 
 
 def test_normal_vhal_write_is_refused_when_the_candidate_observation_is_unavailable(car):

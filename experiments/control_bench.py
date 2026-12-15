@@ -109,8 +109,9 @@ def test_control(factory, descriptor: ControlDescriptor, on_intent=None) -> dict
         if on_intent:
             on_intent({"type": "intent", "candidate_id": descriptor.candidate_id, "original": record["original"],
                        "target": record["target"], "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-        result = translator.execute(target)  # refuses unless stationary and the observation is available
+        result = translator.execute(target, expected_original=record["original"])
         state = result.state_before or {}
+        record["pre_write"] = state.get(descriptor.observation_key)
         keys = ("PERF_VEHICLE_SPEED@0", "CURRENT_GEAR@0", "GEAR_SELECTION@0", "PARKING_BRAKE_ON@0")
         record["stationary"] = {key: state.get(key) for key in keys}
         for kind in ("unavailable", "read_errors"):
@@ -121,19 +122,12 @@ def test_control(factory, descriptor: ControlDescriptor, on_intent=None) -> dict
         record["write"] = {"executed": result.executed, "response": result.write_response,
                            "error": result.error, "verification": result.verification}
         record["after_state"] = result.state_after
-        pre = state.get(descriptor.observation_key)
-        record["pre_write"] = pre
         if result.verification == "confirmed":
             record["outcome"] = "write_error_confirmed_change" if result.error else "confirmed"
         elif result.error:
             record["outcome"] = "write_error"
         else:
             record["outcome"] = "mismatch" if result.verification == "mismatch" else "read_error"
-        if record["outcome"] in {"confirmed", "write_error_confirmed_change"}:
-            if pre is None:
-                record.update(outcome="read_error", reason="pre-write observation missing")
-            elif not same_value(descriptor, pre, record["original"]):
-                record.update(outcome="mismatch", reason="pre-write observation differs from the captured original")
     except Exception as exc:  # anything else (incl. KeyboardInterrupt) still restores in `finally`, then propagates
         record["errors"].append(repr(exc))
         attempted = bool(translator is not None and translator.write_attempts)

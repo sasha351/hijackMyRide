@@ -188,10 +188,12 @@ def discover_non_vhal(serial: str) -> tuple[list[InventoryEntry], dict[str, str]
             raise va.AdapterError(errors["display_dump"])
         states = va.parse_display_states(raw["display_dump"])
         groups = va.parse_display_groups(raw["display_dump"])
+        unknown_group = next((display_id for display_id, group in groups.items() if group is None), None)
         for display_id in states:
             group = groups[display_id]
             others = sorted(d for d, g in groups.items() if g == group and d != display_id)
-            reason = (f"display {display_id} has no valid power group id" if group is None else
+            reason = (f"cannot verify power group isolation: display {unknown_group} has no valid power group id"
+                      if unknown_group is not None else
                       f"display shares power group {group} with display(s) "
                       f"{', '.join(map(str, others))}; individual state is not reversible"
                       if others else None)

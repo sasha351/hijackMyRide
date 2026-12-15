@@ -316,12 +316,21 @@ def test_displays_sharing_a_power_group_are_disabled(car):
         revalidate_non_vhal_descriptor("emulator-5554", descriptor)
 
 
-def test_missing_display_group_disables_only_that_display(car):
+@pytest.mark.parametrize("group_field", [
+    "noGroup 2",
+    "displayGroupId 2, displayGroupId 0",
+    "displayGroupId 2, displayGroupId invalid",
+    "displayGroupId 02",
+    "displayGroupId 2.5",
+    "displayGroupId 2147483648",
+])
+def test_invalid_display_group_disables_all_displays(car, group_field):
     from assistant.non_vhal_controls import discover_non_vhal
 
-    car.display_dump = car.display_dump.replace("displayId 3, displayGroupId 2", "displayId 3, noGroup 2")
+    car.display_dump = car.display_dump.replace("displayId 3, displayGroupId 2", f"displayId 3, {group_field}")
     entries, _ = discover_non_vhal("emulator-5554")
     shown = {e.area_id: e for e in entries if e.property_name == "display_state"}
 
-    assert shown[0].enabled and shown[2].enabled
-    assert not shown[3].enabled and "group" in shown[3].reason
+    assert set(shown) == {0, 2, 3}
+    assert all(not entry.enabled and "group" in entry.reason for entry in shown.values())
+    assert set(inventory_by_backend(entries)) == {"media_volume", "media_group_mute", "day_night_mode"}

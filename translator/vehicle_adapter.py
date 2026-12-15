@@ -454,11 +454,19 @@ def parse_display_states(text: str) -> dict[int, bool]:
 
 
 def parse_display_groups(text: str) -> dict[int, Optional[int]]:
-    """displayGroupId from each mBaseDisplayInfo; None when absent or not exactly one."""
+    """Read each display's group ID, or None when its group is invalid or ambiguous."""
     groups = {}
     for display_id, block in _display_blocks(text):
-        found = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bdisplayGroupId (\d+)\b", block)
-        groups[display_id] = int(found[0]) if len(found) == 1 else None
+        info = re.findall(r"(?m)^[ \t]*mBaseDisplayInfo=(.*)$", block)
+        group = None
+        if len(info) == 1 and len(re.findall(r"\bdisplayGroupId\b", info[0])) == 1:
+            match = re.fullmatch(
+                rf'DisplayInfo\{{"[^"]*", displayId {display_id}, displayGroupId (0|[1-9][0-9]{{0,9}}),.*\}}',
+                info[0],
+            )
+            if match and int(match[1]) <= 2**31 - 1:
+                group = int(match[1])
+        groups[display_id] = group
     return groups
 
 
