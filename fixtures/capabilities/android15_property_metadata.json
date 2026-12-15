@@ -17,6 +17,25 @@
       "property_id": "0x12345679",
       "value_kind": "boolean",
       "unit": "BOOLEAN"
+    },
+    "TEST_FLOAT": {
+      "property_id": "0x12345674",
+      "driver_label": "Test ratio",
+      "value_kind": "number",
+      "unit": "RATIO",
+      "step": 0.5
+    },
+    "TEST_MODE": {
+      "property_id": "0x12345675",
+      "driver_label": "Test mode",
+      "value_kind": "enum",
+      "unit": "MODE",
+      "allowed_values": [0, 1]
+    },
+    "TEST_COUNT": {
+      "property_id": "0x12345676",
+      "value_kind": "integer",
+      "unit": "COUNT"
     }
   }
 }

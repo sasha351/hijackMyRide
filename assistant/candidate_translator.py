@@ -1,21 +1,24 @@
 """Execute one live-revalidated, fixed VHAL property-area candidate."""
 from __future__ import annotations
 
+import json
 import math
 import re
+from pathlib import Path
 
 from translator import vehicle_adapter as va
 from translator.capabilities import parse_property_configs
 
 from .contract import Command, Result, tool_definitions, validate_command
-from .controls import ControlDescriptor, _descriptor_value, capability_for
+from .controls import ControlDescriptor, _descriptor_value, build_vhal_inventory, capability_for
 
 
+_METADATA = Path(__file__).resolve().parents[1] / "fixtures/capabilities/android15_property_metadata.json"
 _STATIONARY = (
-    ("PERF_VEHICLE_SPEED", 0),
-    ("CURRENT_GEAR", 0),
-    ("GEAR_SELECTION", 0),
-    ("PARKING_BRAKE_ON", 0),
+    ("PERF_VEHICLE_SPEED", "0x11600207"),
+    ("CURRENT_GEAR", "0x11400401"),
+    ("GEAR_SELECTION", "0x11400400"),
+    ("PARKING_BRAKE_ON", "0x11200402"),
 )
 
 
@@ -118,10 +121,20 @@ def revalidate_vhal_descriptor(serial: str, descriptor: ControlDescriptor) -> Co
             descriptor.minimum, descriptor.maximum):
         raise va.AdapterError("live property-area range changed")
     observed = va.get_property(descriptor.property_name, descriptor.area_id, serial)
-    value = _fixed_value(observed, descriptor)
-    if observed.status != "AVAILABLE" or value is None:
-        raise va.AdapterError(f"live value status is {observed.status}")
-    return descriptor
+    try:
+        metadata = json.loads(_METADATA.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise va.AdapterError(f"pinned property metadata is unavailable: {exc}") from exc
+    entries = build_vhal_inventory([config], [observed], metadata)
+    matches = [entry for entry in entries if entry.area_id == descriptor.area_id]
+    if len(matches) != 1:
+        raise va.AdapterError("fixed property-area is missing or ambiguous")
+    [entry] = matches
+    if not entry.enabled:
+        raise va.AdapterError(entry.reason)
+    if entry.descriptor != descriptor:
+        raise va.AdapterError("descriptor does not match live config and pinned metadata")
+    return entry.descriptor
 
 
 class CandidateTranslator:
@@ -131,9 +144,19 @@ class CandidateTranslator:
         if not isinstance(descriptor, ControlDescriptor):
             raise ValueError("candidate descriptor is missing or malformed")
         self.serial = serial
-        self.descriptor = descriptor
+        self.descriptor: ControlDescriptor | None = None
         self.write_attempts: list[Command] = []
-        self.discovery = {"candidate_id": descriptor.candidate_id}
+        self.discovery = {}
+        try:
+            _validate_descriptor_shape(descriptor)
+        except ValueError as exc:
+            reason = str(exc)
+            self.capabilities = {"candidate": {"enabled": False, "reason": reason}}
+            self.discovery.update(validated=False, error=reason)
+            self.tools = tool_definitions(self.capabilities)
+            return
+        self.descriptor = descriptor
+        self.discovery["candidate_id"] = descriptor.candidate_id
         try:
             self.descriptor = revalidate_vhal_descriptor(serial, descriptor)
             capability = capability_for(self.descriptor)
@@ -146,20 +169,24 @@ class CandidateTranslator:
 
     def read_state(self) -> dict:
         state: dict = {"unavailable": {}, "read_errors": {}}
-        reads = [(self.descriptor.property_name, self.descriptor.area_id)] + list(_STATIONARY)
+        reads = []
+        if self.descriptor is not None:
+            reads.append((self.descriptor.property_name, self.descriptor.area_id, None))
+        reads.extend((name, 0, property_id) for name, property_id in _STATIONARY)
         seen = set()
-        for name, area in reads:
-            key = self.descriptor.observation_key if (name, area) == (
-                self.descriptor.property_name, self.descriptor.area_id) else f"{name}@{area}"
+        for name, area, stationary_id in reads:
+            fixed = stationary_id is None
+            key = self.descriptor.observation_key if fixed else f"{name}@{area}"
             if key in seen:
                 continue
             seen.add(key)
             try:
                 observed = va.get_property(name, area, self.serial)
-                if (name, area) == (self.descriptor.property_name, self.descriptor.area_id):
+                if fixed:
                     value = _fixed_value(observed, self.descriptor)
                 else:
-                    if observed.name != name or observed.area_id != area:
+                    if (observed.name != name or observed.property_id.lower() != stationary_id or
+                            observed.area != "GLOBAL" or observed.area_id != area):
                         raise va.AdapterError("read returned a different property or area")
                     value = _descriptor_value(observed, "enum") if name in {
                         "CURRENT_GEAR", "GEAR_SELECTION"} else observed.value
