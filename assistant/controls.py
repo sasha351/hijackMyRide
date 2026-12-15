@@ -1,0 +1,246 @@
+"""Build fixed, fail-closed controls from live VHAL facts and pinned metadata."""
+from __future__ import annotations
+
+import math
+from collections import Counter
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from translator.capabilities import PropertyConfig
+from translator.vehicle_adapter import PropertyValue
+
+
+@dataclass(frozen=True)
+class ControlDescriptor:
+    candidate_id: str
+    tool_name: str
+    driver_label: str
+    property_name: str
+    property_id: str
+    area_name: str
+    area_id: int
+    backend: str
+    argument: str
+    value_kind: str
+    unit: str
+    minimum: int | float | None
+    maximum: int | float | None
+    step: int | float | None
+    allowed_values: tuple[bool | int | float, ...] | None
+    observation_key: str
+    metadata_source: str
+    metadata_property_id: str
+
+
+@dataclass(frozen=True)
+class InventoryEntry:
+    property_name: str
+    property_id: str
+    area_name: str
+    area_id: int
+    observation_key: str
+    enabled: bool
+    descriptor: ControlDescriptor | None
+    reason: str | None
+
+
+def _candidate_id(property_id: str, area_id: int) -> str:
+    return f"vhal:{property_id.lower()}@0x{area_id:x}"
+
+
+def _tool_name(property_name: str, property_id: str, area_id: int) -> str:
+    name = f"set_{property_name.lower()}_a{area_id:x}"
+    return name if len(name) <= 64 else f"set_p{property_id.lower().removeprefix('0x')}_a{area_id:x}"
+
+
+def _disabled(config: PropertyConfig, area, observation_key: str, reason: str) -> InventoryEntry:
+    return InventoryEntry(config.name, config.property_id, area.name, area.area_id,
+                          observation_key, False, None, reason)
+
+
+def _values(values: Mapping[str, PropertyValue] | Iterable[PropertyValue]) -> list[PropertyValue]:
+    return list(values.values() if isinstance(values, Mapping) else values)
+
+
+def _valid_original(kind: str, original: Any) -> bool:
+    if kind == "boolean":
+        return isinstance(original, bool)
+    if kind in {"integer", "enum"}:
+        return isinstance(original, int) and not isinstance(original, bool)
+    return (isinstance(original, (int, float)) and not isinstance(original, bool)
+            and math.isfinite(original))
+
+
+def choose_distinct_value(descriptor: ControlDescriptor, original) -> bool | int | float:
+    """Return one valid descriptor value different from a validated original."""
+    if not _valid_original(descriptor.value_kind, original):
+        raise ValueError("original does not match descriptor type")
+    if (descriptor.minimum is not None and
+            not descriptor.minimum <= original <= descriptor.maximum):
+        raise ValueError("original is outside descriptor bounds")
+    if descriptor.allowed_values is not None and original not in descriptor.allowed_values:
+        raise ValueError("original is outside permitted values")
+    if descriptor.step is not None:
+        origin = descriptor.minimum if descriptor.minimum is not None else 0
+        steps = (original - origin) / descriptor.step
+        if not math.isclose(steps, round(steps), abs_tol=1e-7, rel_tol=0):
+            raise ValueError("original does not satisfy descriptor increment")
+    if descriptor.value_kind == "boolean":
+        return not original
+    if descriptor.allowed_values is not None:
+        for value in descriptor.allowed_values:
+            if value != original:
+                return value
+        raise ValueError("descriptor has no distinct permitted value")
+    if descriptor.minimum is None or descriptor.maximum is None or descriptor.step is None:
+        raise ValueError("descriptor has no bounded increment")
+    above = original + descriptor.step
+    if above <= descriptor.maximum and not math.isclose(above, original, abs_tol=1e-12, rel_tol=0):
+        return int(above) if descriptor.value_kind == "integer" else float(above)
+    below = original - descriptor.step
+    if below >= descriptor.minimum and not math.isclose(below, original, abs_tol=1e-12, rel_tol=0):
+        return int(below) if descriptor.value_kind == "integer" else float(below)
+    raise ValueError("descriptor has no distinct valid target")
+
+
+def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Mapping) -> list[InventoryEntry]:
+    """Validate live property-area facts into fixed descriptors; retain disabled entries."""
+    configs = list(configs)
+    observations = _values(values)
+    source = metadata.get("source") if isinstance(metadata, Mapping) else None
+    properties = metadata.get("properties") if isinstance(metadata, Mapping) else None
+    properties = properties if isinstance(properties, Mapping) else {}
+    names = Counter(_tool_name(config.name, config.property_id, area.area_id)
+                    for config in configs for area in config.areas)
+    inventory = []
+
+    for config in configs:
+        for area in config.areas:
+            observation_key = (config.property_id if config.name == "VENDOR_PROPERTY" else config.name)
+            observation_key += f"@{area.area_id}"
+            if names[_tool_name(config.name, config.property_id, area.area_id)] != 1:
+                inventory.append(_disabled(config, area, observation_key, "generated tool name collides"))
+                continue
+            if config.access != "READ_WRITE" or area.access != "READ_WRITE":
+                inventory.append(_disabled(config, area, observation_key, "property-area is not readable and writable"))
+                continue
+
+            matches = [item for item in observations
+                       if item.name == config.name and item.property_id.lower() == config.property_id.lower()
+                       and item.area_id == area.area_id and item.area == area.name]
+            if len(matches) != 1:
+                inventory.append(_disabled(config, area, observation_key, "live property-area value missing or ambiguous"))
+                continue
+            observed = matches[0]
+            observation_key = observed.key()
+            if observed.status != "AVAILABLE":
+                inventory.append(_disabled(config, area, observation_key, f"live value status is {observed.status}"))
+                continue
+
+            facts = properties.get(config.name)
+            if not isinstance(source, str) or not source.strip() or not isinstance(facts, Mapping):
+                inventory.append(_disabled(config, area, observation_key, "matching pinned metadata is missing"))
+                continue
+            metadata_id = facts.get("property_id")
+            if not isinstance(metadata_id, str) or metadata_id.lower() != config.property_id.lower():
+                inventory.append(_disabled(config, area, observation_key, "metadata property ID does not match live config"))
+                continue
+            unit = facts.get("unit")
+            if not isinstance(unit, str) or not unit.strip() or (observed.unit is not None and observed.unit != unit):
+                inventory.append(_disabled(config, area, observation_key, "unit is missing or contradicts the live value"))
+                continue
+            kind = facts.get("value_kind")
+            compatible = ((config.value_type == "BOOLEAN" and kind == "boolean") or
+                          (config.value_type in {"INT32", "INT64"} and kind in {"integer", "enum"}) or
+                          (config.value_type == "FLOAT" and kind == "number"))
+            if not compatible or not _valid_original(kind, observed.value):
+                inventory.append(_disabled(config, area, observation_key, "value kind or current value contradicts live config"))
+                continue
+
+            minimum, maximum = area.minimum, area.maximum
+            step = None
+            allowed_values = None
+            if kind == "boolean":
+                minimum = maximum = None
+            elif kind == "enum":
+                choices = facts.get("allowed_values")
+                if (not isinstance(choices, list) or not choices or
+                        any(not isinstance(choice, int) or isinstance(choice, bool) for choice in choices) or
+                        len(set(choices)) != len(choices)):
+                    inventory.append(_disabled(config, area, observation_key, "enum metadata has no valid permitted values"))
+                    continue
+                allowed_values = tuple(choices)
+                if observed.value not in allowed_values:
+                    inventory.append(_disabled(config, area, observation_key, "current value is outside permitted values"))
+                    continue
+            elif minimum is None or maximum is None or minimum > maximum:
+                inventory.append(_disabled(config, area, observation_key, "live scalar bounds are missing or invalid"))
+                continue
+            elif kind == "integer":
+                step = 1
+            else:
+                step = facts.get("step")
+                if (isinstance(step, bool) or not isinstance(step, (int, float)) or
+                        not math.isfinite(step) or step <= 0):
+                    inventory.append(_disabled(config, area, observation_key, "float metadata has no valid increment"))
+                    continue
+
+            if minimum is not None and (observed.value < minimum or observed.value > maximum):
+                inventory.append(_disabled(config, area, observation_key, "current value is outside live bounds"))
+                continue
+            if allowed_values is not None and minimum is not None and any(
+                    choice < minimum or choice > maximum for choice in allowed_values):
+                inventory.append(_disabled(config, area, observation_key, "permitted values contradict live bounds"))
+                continue
+
+            tool_name = _tool_name(config.name, config.property_id, area.area_id)
+            label = facts.get("driver_label")
+            if not isinstance(label, str) or not label.strip():
+                label = f"{config.name.replace('_', ' ').title()} ({area.name.replace('_', ' ').title()})"
+            descriptor = ControlDescriptor(
+                _candidate_id(config.property_id, area.area_id), tool_name, label,
+                config.name, config.property_id.lower(), area.name, area.area_id, "vhal", "value",
+                kind, unit, minimum, maximum, step, allowed_values, observation_key,
+                source, metadata_id.lower(),
+            )
+            try:
+                choose_distinct_value(descriptor, observed.value)
+            except ValueError as exc:
+                inventory.append(_disabled(config, area, observation_key, str(exc)))
+                continue
+            inventory.append(InventoryEntry(config.name, config.property_id, area.name, area.area_id,
+                                            observation_key, True, descriptor, None))
+    return inventory
+
+
+def capability_for(descriptor: ControlDescriptor) -> dict:
+    """Return the declarative command contract for one fixed descriptor."""
+    value_type = "integer" if descriptor.value_kind == "enum" else descriptor.value_kind
+    identity = {
+        "candidate_id": descriptor.candidate_id,
+        "tool_name": descriptor.tool_name,
+        "property_name": descriptor.property_name,
+        "property_id": descriptor.property_id,
+        "area_id": descriptor.area_id,
+        "backend": descriptor.backend,
+    }
+    return {
+        "enabled": True,
+        "argument": descriptor.argument,
+        "value_type": value_type,
+        "minimum": descriptor.minimum,
+        "maximum": descriptor.maximum,
+        "step": descriptor.step,
+        "schema_step": True,
+        "allowed_values": descriptor.allowed_values,
+        "description": f"Set {descriptor.driver_label} in {descriptor.unit}.",
+        "candidate_id": descriptor.candidate_id,
+        "tool_name": descriptor.tool_name,
+        "property_name": descriptor.property_name,
+        "property_id": descriptor.property_id,
+        "area_id": descriptor.area_id,
+        "backend": descriptor.backend,
+        "source": descriptor.metadata_source,
+        "fixed_identity": identity,
+    }

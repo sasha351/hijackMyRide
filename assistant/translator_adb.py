@@ -37,7 +37,20 @@ class AdbTranslator:
                     raw = va.adb_shell(['dumpsys', 'car_service'], serial, timeout=30)
                     self.discovery['audio'] = raw
                     cap = va.parse_audio_config(raw, help_text)
-                self.capabilities[name] = {'enabled': True, **cap}
+                if name == 'set_hvac_temperature':
+                    contract = {
+                        'argument': 'celsius', 'value_type': 'number',
+                        'minimum': cap['min'], 'maximum': cap['max'], 'step': cap['step'],
+                        'allowed_values': None,
+                        'description': (f"Set front-left (area 1) HVAC target in Celsius, "
+                                        f"{cap['min']}–{cap['max']}, step {cap['step']} from {cap['min']}.")}
+                else:
+                    contract = {
+                        'argument': 'percent', 'value_type': 'integer',
+                        'minimum': 0, 'maximum': 100, 'step': 1, 'allowed_values': None,
+                        'description': ("Set media volume percent (zone 0, group 0). Read state first for relative "
+                                        "requests. Observed percent is quantized to a gain index.")}
+                self.capabilities[name] = {'enabled': True, **cap, **contract}
             except va.AdapterError as exc:
                 self.capabilities[name] = {'enabled': False, 'reason': str(exc)}
         self.tools = tool_definitions(self.capabilities)

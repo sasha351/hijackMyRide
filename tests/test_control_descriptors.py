@@ -1,0 +1,194 @@
+import math
+
+import pytest
+
+from assistant.contract import Command, tool_definitions, validate_command
+from assistant.controls import build_vhal_inventory, capability_for, choose_distinct_value
+from translator.capabilities import AreaConfig, PropertyConfig
+from translator.vehicle_adapter import PropertyValue
+
+
+SOURCE = "AOSP Android 15 API 35"
+
+
+def config(name, property_id, value_type, areas, *, access="READ_WRITE"):
+    return PropertyConfig(name, property_id, "GLOBAL", value_type, access, "ON_CHANGE", (), tuple(areas))
+
+
+def area(name="GLOBAL", area_id=0, *, access="READ_WRITE", minimum=None, maximum=None):
+    return AreaConfig(name, area_id, access, minimum, maximum)
+
+
+def value(name, property_id, current, *, area_name="GLOBAL", area_id=0, unit=None, status="AVAILABLE"):
+    return PropertyValue(name, property_id, area_name, area_id, status, current, unit, repr(current))
+
+
+def metadata(**properties):
+    return {"source": SOURCE, "properties": properties}
+
+
+def entry(entries, name, area_id=0):
+    return next(item for item in entries if item.property_name == name and item.area_id == area_id)
+
+
+def test_builds_only_complete_readable_fixed_descriptors():
+    configs = [
+        config("TEST_BOOLEAN", "0x12345679", "BOOLEAN", [area()]),
+        config("TEST_INT", "0x12345678", "INT32", [area(minimum=-5, maximum=25)]),
+        config("NO_FLOAT_STEP", "0x12345670", "FLOAT", [area(minimum=0.0, maximum=2.0)]),
+        config("NO_ENUM_CHOICES", "0x12345671", "INT32", [area(minimum=0, maximum=2)]),
+        config("WRITE_ONLY", "0x12345672", "BOOLEAN", [area(access="WRITE")], access="WRITE"),
+        config("STALE_METADATA", "0x12345673", "BOOLEAN", [area()]),
+    ]
+    values = {
+        item.key(): item
+        for item in [
+            value("TEST_BOOLEAN", "0x12345679", False),
+            value("TEST_INT", "0x12345678", 3, unit="COUNT"),
+            value("NO_FLOAT_STEP", "0x12345670", 1.0, unit="RATIO"),
+            value("NO_ENUM_CHOICES", "0x12345671", 1, unit="MODE"),
+            value("STALE_METADATA", "0x12345673", False),
+        ]
+    }
+    entries = build_vhal_inventory(configs, values, metadata(
+        TEST_BOOLEAN={"property_id": "0x12345679", "value_kind": "boolean", "unit": "BOOLEAN"},
+        TEST_INT={"property_id": "0x12345678", "value_kind": "integer", "unit": "COUNT"},
+        NO_FLOAT_STEP={"property_id": "0x12345670", "value_kind": "number", "unit": "RATIO"},
+        NO_ENUM_CHOICES={"property_id": "0x12345671", "value_kind": "enum", "unit": "MODE"},
+        WRITE_ONLY={"property_id": "0x12345672", "value_kind": "boolean", "unit": "BOOLEAN"},
+        STALE_METADATA={"property_id": "0xdeadbeef", "value_kind": "boolean", "unit": "BOOLEAN"},
+    ))
+
+    boolean_entry = entry(entries, "TEST_BOOLEAN")
+    bounded_int_entry = entry(entries, "TEST_INT")
+    assert choose_distinct_value(boolean_entry.descriptor, False) is True
+    assert choose_distinct_value(bounded_int_entry.descriptor, 3) == 4
+    assert entry(entries, "NO_FLOAT_STEP").enabled is False
+    assert entry(entries, "NO_ENUM_CHOICES").enabled is False
+    assert entry(entries, "WRITE_ONLY").enabled is False
+    assert entry(entries, "STALE_METADATA").enabled is False
+
+
+def test_areas_have_distinct_fixed_identity_and_no_target_arguments():
+    cfg = config("TEST_INT", "0x12345678", "INT32", [
+        area("LEFT", 1, minimum=0, maximum=5),
+        area("RIGHT", 4, minimum=0, maximum=5),
+    ])
+    values = [
+        value("TEST_INT", "0x12345678", 2, area_name="LEFT", area_id=1, unit="COUNT"),
+        value("TEST_INT", "0x12345678", 3, area_name="RIGHT", area_id=4, unit="COUNT"),
+    ]
+    entries = build_vhal_inventory([cfg], values, metadata(
+        TEST_INT={"property_id": "0x12345678", "value_kind": "integer", "unit": "COUNT"},
+    ))
+    left, right = (item.descriptor for item in entries)
+    assert left.candidate_id != right.candidate_id
+    assert (left.tool_name, right.tool_name) == ("set_test_int_a1", "set_test_int_a4")
+    for descriptor in (left, right):
+        cap = capability_for(descriptor)
+        tools = tool_definitions({descriptor.tool_name: cap})
+        schema = tools[1]["parameters"]
+        assert schema["required"] == [descriptor.argument]
+        assert set(schema["properties"]) == {descriptor.argument}
+        for extra in ("property", "property_id", "area", "area_id"):
+            with pytest.raises(ValueError):
+                validate_command(Command(descriptor.tool_name, {descriptor.argument: 2, extra: 1}),
+                                 {descriptor.tool_name: cap})
+
+
+def test_runtime_rejects_every_value_outside_declarative_contract():
+    cfg = config("TEST_FLOAT", "0x12345674", "FLOAT", [area(minimum=0.0, maximum=2.0)])
+    descriptor = build_vhal_inventory(
+        [cfg], [value("TEST_FLOAT", "0x12345674", 1.0, unit="RATIO")],
+        metadata(TEST_FLOAT={"property_id": "0x12345674", "value_kind": "number",
+                             "unit": "RATIO", "step": 0.5}),
+    )[0].descriptor
+    cap = capability_for(descriptor)
+    capabilities = {descriptor.tool_name: cap}
+    for bad in (True, "1", float("nan"), float("inf"), 0.1, -0.5, 2.5):
+        with pytest.raises(ValueError):
+            validate_command(Command(descriptor.tool_name, {descriptor.argument: bad}), capabilities)
+    with pytest.raises(ValueError):
+        validate_command(Command(descriptor.tool_name, {descriptor.argument: 1.0, "extra": 1}), capabilities)
+
+    for field, changed in (("property_name", "OTHER"), ("property_id", "0xdeadbeef"), ("area_id", 9)):
+        stale = dict(cap)
+        stale[field] = changed
+        with pytest.raises(ValueError):
+            validate_command(Command(descriptor.tool_name, {descriptor.argument: 1.0}),
+                             {descriptor.tool_name: stale})
+
+
+def test_current_value_must_satisfy_descriptor_increment():
+    cfg = config("TEST_FLOAT", "0x12345674", "FLOAT", [area(minimum=0.0, maximum=2.0)])
+    [item] = build_vhal_inventory(
+        [cfg], [value("TEST_FLOAT", "0x12345674", 1.1, unit="RATIO")],
+        metadata(TEST_FLOAT={"property_id": "0x12345674", "value_kind": "number",
+                             "unit": "RATIO", "step": 0.5}),
+    )
+    assert item.enabled is False
+
+
+def test_tool_schema_and_runtime_agree_for_each_scalar_kind():
+    configs = [
+        config("TEST_BOOLEAN", "0x12345679", "BOOLEAN", [area()]),
+        config("TEST_INT", "0x12345678", "INT32", [area(minimum=0, maximum=4)]),
+        config("TEST_FLOAT", "0x12345674", "FLOAT", [area(minimum=0.0, maximum=2.0)]),
+        config("TEST_ENUM", "0x12345675", "INT32", [area(minimum=0, maximum=2)]),
+    ]
+    values = [
+        value("TEST_BOOLEAN", "0x12345679", False),
+        value("TEST_INT", "0x12345678", 2, unit="COUNT"),
+        value("TEST_FLOAT", "0x12345674", 1.0, unit="RATIO"),
+        value("TEST_ENUM", "0x12345675", 1, unit="MODE"),
+    ]
+    entries = build_vhal_inventory(configs, values, metadata(
+        TEST_BOOLEAN={"property_id": "0x12345679", "value_kind": "boolean", "unit": "BOOLEAN"},
+        TEST_INT={"property_id": "0x12345678", "value_kind": "integer", "unit": "COUNT"},
+        TEST_FLOAT={"property_id": "0x12345674", "value_kind": "number", "unit": "RATIO", "step": 0.5},
+        TEST_ENUM={"property_id": "0x12345675", "value_kind": "enum", "unit": "MODE",
+                   "allowed_values": [0, 1, 2]},
+    ))
+    capabilities = {item.descriptor.tool_name: capability_for(item.descriptor) for item in entries}
+    tools = {tool["name"]: tool for tool in tool_definitions(capabilities)}
+    originals = {"TEST_BOOLEAN": False, "TEST_INT": 2, "TEST_FLOAT": 1.0, "TEST_ENUM": 1}
+    for item in entries:
+        descriptor = item.descriptor
+        cap = capabilities[descriptor.tool_name]
+        prop = tools[descriptor.tool_name]["parameters"]["properties"][descriptor.argument]
+        assert prop["type"] == cap["value_type"]
+        if cap["minimum"] is not None:
+            assert (prop["minimum"], prop["maximum"]) == (cap["minimum"], cap["maximum"])
+        if cap["step"] is not None:
+            assert math.isclose(prop["multipleOf"], cap["step"])
+        if cap["allowed_values"] is not None:
+            assert prop["enum"] == list(cap["allowed_values"])
+        target = choose_distinct_value(descriptor, originals[item.property_name])
+        assert validate_command(Command(descriptor.tool_name, {descriptor.argument: target}), capabilities) == target
+    enum_descriptor = entry(entries, "TEST_ENUM").descriptor
+    with pytest.raises(ValueError):
+        validate_command(Command(enum_descriptor.tool_name, {enum_descriptor.argument: 9}), capabilities)
+
+
+def test_rejects_tool_name_collisions_and_overlong_names_use_property_id():
+    configs = [
+        config("SAME_NAME", "0x12345676", "BOOLEAN", [area()]),
+        config("SAME_NAME", "0x12345677", "BOOLEAN", [area()]),
+        config("THIS_PROPERTY_NAME_IS_DELIBERATELY_LONGER_THAN_THE_TOOL_NAME_LIMIT_BY_A_LOT",
+               "0x12345678", "BOOLEAN", [area(area_id=1)]),
+    ]
+    values = [
+        value("SAME_NAME", "0x12345676", False),
+        value("SAME_NAME", "0x12345677", False),
+        value("THIS_PROPERTY_NAME_IS_DELIBERATELY_LONGER_THAN_THE_TOOL_NAME_LIMIT_BY_A_LOT",
+              "0x12345678", False, area_id=1),
+    ]
+    properties = {
+        "SAME_NAME": {"property_id": "0x12345676", "value_kind": "boolean", "unit": "BOOLEAN"},
+        "THIS_PROPERTY_NAME_IS_DELIBERATELY_LONGER_THAN_THE_TOOL_NAME_LIMIT_BY_A_LOT": {
+            "property_id": "0x12345678", "value_kind": "boolean", "unit": "BOOLEAN"},
+    }
+    entries = build_vhal_inventory(configs, values, metadata(**properties))
+    assert entry(entries, "SAME_NAME").enabled is False
+    long_entry = entry(entries, "THIS_PROPERTY_NAME_IS_DELIBERATELY_LONGER_THAN_THE_TOOL_NAME_LIMIT_BY_A_LOT", 1)
+    assert long_entry.descriptor.tool_name == "set_p12345678_a1"

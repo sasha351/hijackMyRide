@@ -12,8 +12,19 @@ class MockTranslator:
             'media_volume_percent': 50, 'hvac_temperature_celsius': 20,
             'speed_kph': 0, 'gear': 'PARK'}
         self.capabilities = {
-            'set_media_volume': {'enabled': True, 'min': 0, 'max': 100, 'source': 'synthetic'},
-            'set_hvac_temperature': {'enabled': True, 'min': 16, 'max': 28, 'step': 0.5, 'source': 'synthetic'},
+            'set_media_volume': {
+                'enabled': True, 'min': 0, 'max': 100, 'source': 'synthetic',
+                'argument': 'percent', 'value_type': 'integer', 'minimum': 0, 'maximum': 100,
+                'step': 1, 'allowed_values': None,
+                'description': ('Set media volume percent (zone 0, group 0). Read state first for relative requests. '
+                                'Observed percent is quantized to a gain index.'),
+            },
+            'set_hvac_temperature': {
+                'enabled': True, 'min': 16, 'max': 28, 'step': 0.5, 'source': 'synthetic',
+                'argument': 'celsius', 'value_type': 'number', 'minimum': 16, 'maximum': 28,
+                'allowed_values': None,
+                'description': 'Set front-left (area 1) HVAC target in Celsius, 16–28, step 0.5 from 16.',
+            },
         }
         self.tools = tool_definitions(self.capabilities)
 
