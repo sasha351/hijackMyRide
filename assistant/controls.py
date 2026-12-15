@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -70,6 +71,14 @@ def _valid_original(kind: str, original: Any) -> bool:
         return isinstance(original, int) and not isinstance(original, bool)
     return (isinstance(original, (int, float)) and not isinstance(original, bool)
             and math.isfinite(original))
+
+
+def _descriptor_value(observed: PropertyValue, kind: str):
+    if kind == "enum" and isinstance(observed.value, str):
+        match = re.fullmatch(rf"{re.escape(observed.value)}\((0x[0-9a-fA-F]+)\)", observed.raw_value)
+        if match:
+            return int(match.group(1), 16)
+    return observed.value
 
 
 def choose_distinct_value(descriptor: ControlDescriptor, original) -> bool | int | float:
@@ -154,7 +163,8 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
             compatible = ((config.value_type == "BOOLEAN" and kind == "boolean") or
                           (config.value_type in {"INT32", "INT64"} and kind in {"integer", "enum"}) or
                           (config.value_type == "FLOAT" and kind == "number"))
-            if not compatible or not _valid_original(kind, observed.value):
+            original = _descriptor_value(observed, kind)
+            if not compatible or not _valid_original(kind, original):
                 inventory.append(_disabled(config, area, observation_key, "value kind or current value contradicts live config"))
                 continue
 
@@ -171,7 +181,7 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                     inventory.append(_disabled(config, area, observation_key, "enum metadata has no valid permitted values"))
                     continue
                 allowed_values = tuple(choices)
-                if observed.value not in allowed_values:
+                if original not in allowed_values:
                     inventory.append(_disabled(config, area, observation_key, "current value is outside permitted values"))
                     continue
             elif minimum is None or maximum is None or minimum > maximum:
@@ -186,7 +196,7 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                     inventory.append(_disabled(config, area, observation_key, "float metadata has no valid increment"))
                     continue
 
-            if minimum is not None and (observed.value < minimum or observed.value > maximum):
+            if minimum is not None and (original < minimum or original > maximum):
                 inventory.append(_disabled(config, area, observation_key, "current value is outside live bounds"))
                 continue
             if allowed_values is not None and minimum is not None and any(
@@ -205,7 +215,7 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                 source, metadata_id.lower(),
             )
             try:
-                choose_distinct_value(descriptor, observed.value)
+                choose_distinct_value(descriptor, original)
             except ValueError as exc:
                 inventory.append(_disabled(config, area, observation_key, str(exc)))
                 continue

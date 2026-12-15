@@ -5,7 +5,7 @@ import pytest
 from assistant.contract import Command, tool_definitions, validate_command
 from assistant.controls import build_vhal_inventory, capability_for, choose_distinct_value
 from translator.capabilities import AreaConfig, PropertyConfig
-from translator.vehicle_adapter import PropertyValue
+from translator.vehicle_adapter import PropertyValue, parse_hal_line
 
 
 SOURCE = "AOSP Android 15 API 35"
@@ -127,6 +127,36 @@ def test_current_value_must_satisfy_descriptor_increment():
                              "unit": "RATIO", "step": 0.5}),
     )
     assert item.enabled is False
+
+
+def test_named_live_enum_uses_its_raw_numeric_code_for_descriptor_validation():
+    observed = parse_hal_line(
+        "HalPropValue{Property ID: CURRENT_GEAR(0x11400401), Area ID: GLOBAL(0x0), "
+        "ElapsedRealtimeNanos: 1, Status: AVAILABLE(0x0), Value: GEAR_PARK(0x4)}"
+    )
+    assert observed.value == "GEAR_PARK"
+    [item] = build_vhal_inventory(
+        [config("CURRENT_GEAR", "0x11400401", "INT32", [area(minimum=0, maximum=8)])],
+        [observed],
+        metadata(CURRENT_GEAR={"property_id": "0x11400401", "value_kind": "enum",
+                               "unit": "GEAR", "allowed_values": [0, 4, 8]}),
+    )
+    assert item.enabled
+    assert choose_distinct_value(item.descriptor, 4) == 0
+
+
+def test_offset_step_schema_does_not_reject_runtime_valid_value():
+    [item] = build_vhal_inventory(
+        [config("TEST_OFFSET", "0x12345674", "FLOAT", [area(minimum=0.1, maximum=1.1)])],
+        [value("TEST_OFFSET", "0x12345674", 0.6, unit="RATIO")],
+        metadata(TEST_OFFSET={"property_id": "0x12345674", "value_kind": "number",
+                              "unit": "RATIO", "step": 0.5}),
+    )
+    descriptor = item.descriptor
+    capabilities = {descriptor.tool_name: capability_for(descriptor)}
+    prop = tool_definitions(capabilities)[1]["parameters"]["properties"][descriptor.argument]
+    assert prop == {"type": "number", "minimum": 0.1, "maximum": 1.1}
+    assert validate_command(Command(descriptor.tool_name, {descriptor.argument: 0.6}), capabilities) == 0.6
 
 
 def test_tool_schema_and_runtime_agree_for_each_scalar_kind():

@@ -17,7 +17,10 @@ def tool_definitions(capabilities: dict) -> list[dict]:
             prop = {'type': value_type}
             if cap['minimum'] is not None:
                 prop.update(minimum=cap['minimum'], maximum=cap['maximum'])
-            if cap['step'] is not None and cap.get('schema_step'):
+            if (cap['step'] is not None and cap.get('schema_step') and
+                    (cap['minimum'] is None or math.isclose(
+                        cap['minimum'] / cap['step'], round(cap['minimum'] / cap['step']),
+                        abs_tol=1e-7, rel_tol=0))):
                 prop['multipleOf'] = cap['step']
             if cap['allowed_values'] is not None:
                 prop['enum'] = list(cap['allowed_values'])
