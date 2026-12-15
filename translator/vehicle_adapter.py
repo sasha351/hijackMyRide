@@ -417,18 +417,35 @@ def parse_day_night_mode(text: str) -> int:
 
 
 def parse_display_states(text: str) -> dict[int, bool]:
-    headers = list(re.finditer(r"(?m)^\s*Display (\d+):\s*$", text))
+    lines = text.splitlines()
+    starts = [i for i, l in enumerate(lines) if re.fullmatch(r"\s*Logical Displays: size=\d+\s*", l)]
+    if len(starts) != 1:
+        raise AdapterError("logical display section is missing or ambiguous")
+    declared = int(re.search(r"size=(\d+)", lines[starts[0]]).group(1))
+    indent = len(lines[starts[0]]) - len(lines[starts[0]].lstrip())
+    blocks, current = [], None
+    for line in lines[starts[0] + 1:]:
+        if not line.strip():
+            continue
+        depth = len(line) - len(line.lstrip())
+        header = re.fullmatch(r"\s*Display (\d+):\s*", line)
+        if depth <= indent and not (header and depth == indent):
+            break  # first line outside the section
+        if header and depth == indent:
+            current = (int(header.group(1)), [])
+            blocks.append(current)
+        elif current is not None:
+            current[1].append(line)
     states = {}
-    for index, header in enumerate(headers):
-        display_id = int(header.group(1))
-        block = text[header.end():headers[index + 1].start() if index + 1 < len(headers) else None]
+    for display_id, body in blocks:
+        block = "\n".join(body)
         ids = re.findall(r"(?m)^\s*mDisplayId=(\d+)\s*$", block)
         values = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bstate (ON|OFF)\b.*$", block)
         if len(ids) != 1 or int(ids[0]) != display_id or len(values) != 1 or display_id in states:
             raise AdapterError("display identity or state is missing or ambiguous")
         states[display_id] = values[0] == "ON"
-    if not states:
-        raise AdapterError("display state not found")
+    if not states or len(blocks) != declared:
+        raise AdapterError("display state not found or size mismatch")
     return states
 
 

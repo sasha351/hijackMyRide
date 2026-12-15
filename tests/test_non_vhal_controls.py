@@ -1,3 +1,4 @@
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -39,10 +40,10 @@ class Car:
                 f"ElapsedRealtimeNanos: 1, Status: AVAILABLE(0x0), Value: {values[name]}}}")
 
     def current_car_dump(self):
-        forced = {0: "false, timestamp of dayNight sensor is: 123456", 1: "day", 2: "night"}[self.day_mode]
+        forced = {0: "false, timestamp of dayNight sensor is: 4984279710", 1: "day", 2: "night"}[self.day_mode]
         return (self.car_dump.replace("0 38 32 32", f"0 38 32 {self.gain}")
                 .replace("Is Muted(false)", f"Is Muted({str(self.muted).lower()})")
-                .replace("Forced Mode? false, timestamp of dayNight sensor is: 123456",
+                .replace("Forced Mode? false, timestamp of dayNight sensor is: 4984279710",
                          f"Forced Mode? {forced}"))
 
     def __call__(self, args, timeout):
@@ -55,7 +56,7 @@ class Car:
             return self.current_car_dump()
         if tail == ["dumpsys", "display"]:
             state = "ON" if self.display_on else "OFF"
-            return self.display_dump.replace("state ON", f"state {state}")
+            return self.display_dump.replace("state ON", f"state {state}", 1)  # display 0 only
         if tail[:3] == ["cmd", "car_service", "get-property-value"]:
             return self.stationary(tail[3])
         self.writes.append(tail)
@@ -82,7 +83,11 @@ def car(monkeypatch):
 
 
 def inventory_by_backend(entries):
-    return {entry.descriptor.backend: entry for entry in entries if entry.descriptor is not None}
+    by_backend = {}
+    for entry in entries:  # display 0 is listed first
+        if entry.descriptor is not None:
+            by_backend.setdefault(entry.descriptor.backend, entry)
+    return by_backend
 
 
 def test_discovers_only_four_fixed_reversible_adapters(car):
@@ -100,7 +105,7 @@ def test_discovers_only_four_fixed_reversible_adapters(car):
     assert va.parse_volume_percent(raw["car_service_dump"])["current"] == 85
     assert va.parse_media_group_mute(raw["car_service_dump"]) is False
     assert va.parse_day_night_mode(raw["car_service_dump"]) == 0
-    assert va.parse_display_states(raw["display_dump"]) == {0: True}
+    assert va.parse_display_states(raw["display_dump"]) == {0: True, 2: True, 3: True}
     unsupported = [entry for entry in entries if entry.property_name == "inject-vhal-event"]
     assert len(unsupported) == 1 and unsupported[0].reason == "no explicit reversible adapter"
 
@@ -220,3 +225,54 @@ def test_unsupported_inventory_entries_cannot_become_candidate_descriptors(car):
     assert all(entry.descriptor is None for entry in unsupported)
     assert all(entry.reason for entry in unsupported)
     assert not any(isinstance(entry.descriptor, ControlDescriptor) for entry in unsupported)
+
+
+LIVE = Path(__file__).resolve().parents[1] / ".superpowers/sdd/2026-12-14-expanded-aaos-control-bench/live"
+
+
+def test_every_help_command_is_inventoried_or_known_read_only(car):
+    from assistant.non_vhal_controls import discover_non_vhal
+
+    entries, _ = discover_non_vhal("emulator-5554")
+    disabled = {e.property_name for e in entries if not e.enabled}
+
+    assert {"enable-uxr", "silent-mode", "emulate-driving-state", "switch-user", "power-off",
+            "inject-vhal-event", "set-property-value"} <= disabled
+    assert not disabled & {"get-property-value", "list-vhal-props", "-h", "Inject", "delay_time_seconds"}
+    assert all(e.reason == "no explicit reversible adapter" for e in entries
+               if not e.enabled and e.property_name in disabled)
+
+
+@pytest.mark.skipif(not (LIVE / "help.txt").exists(), reason="live capture not present")
+def test_full_live_help_inventory():
+    from assistant.non_vhal_controls import _unsupported_help_entries
+
+    names = {e.property_name for e in _unsupported_help_entries((LIVE / "help.txt").read_text())}
+
+    assert {"enable-uxr", "silent-mode", "emulate-driving-state", "switch-user", "logout-user",
+            "remove-user", "create-user", "define-power-policy", "apply-power-policy",
+            "define-power-policy-group", "apply-cts-verifier-power-off-policy",
+            "apply-cts-verifier-power-on-policy", "power-off", "unset-audio-mirror",
+            "watchdog-control-health-check", "telemetry", "control-component-enabled-state",
+            "assign-extra-display", "unassign-extra-display",
+            "add-input-descriptor-association-to-display-unique-id",
+            "remove-input-descriptor-association", "test-echo-reverse-bytes"} <= names
+    assert not names & {"get-property-value", "list-vhal-props", "check-lock-is-secure", "get-uxr-config"}
+    assert all(re.fullmatch(r"[a-z][a-z0-9-]*", n) for n in names)
+
+
+@pytest.mark.skipif(not (LIVE / "display.txt").exists(), reason="live capture not present")
+def test_parses_full_live_display_dump():
+    assert va.parse_display_states((LIVE / "display.txt").read_text()) == {0: True, 2: True, 3: True}
+
+
+def test_display_size_must_match_parsed_displays():
+    text = sections()[2].replace("Logical Displays: size=3", "Logical Displays: size=4")
+    with pytest.raises(va.AdapterError):
+        va.parse_display_states(text)
+
+
+def test_visible_day_with_forced_night_is_night():
+    # CarNightService.dump() prints the sensor setting as Mode:; forcing night leaves it at day.
+    dump = "  *DAY NIGHT POLICY*\n  Mode:day\n  Forced Mode? night\n"
+    assert va.parse_day_night_mode(dump) == 2
