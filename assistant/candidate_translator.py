@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections.abc import Mapping
 from pathlib import Path
 
 from translator import vehicle_adapter as va
@@ -125,6 +126,8 @@ def revalidate_vhal_descriptor(serial: str, descriptor: ControlDescriptor) -> Co
         metadata = json.loads(_METADATA.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         raise va.AdapterError(f"pinned property metadata is unavailable: {exc}") from exc
+    if not isinstance(metadata, Mapping):
+        raise va.AdapterError("pinned property metadata must be a mapping")
     entries = build_vhal_inventory([config], [observed], metadata)
     matches = [entry for entry in entries if entry.area_id == descriptor.area_id]
     if len(matches) != 1:

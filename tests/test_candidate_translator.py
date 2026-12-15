@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from assistant import candidate_translator
 from assistant.candidate_translator import CandidateTranslator
 from assistant.contract import Command
 from assistant.controls import ControlDescriptor
@@ -252,6 +253,21 @@ def test_forged_pinned_semantics_disable_before_write(monkeypatch, candidate):
 
     assert [tool["name"] for tool in translator.tools] == ["get_vehicle_state"]
     assert not result.write_attempted
+    assert car.writes == []
+
+
+@pytest.mark.parametrize("raw", ["[]", "null"])
+def test_non_mapping_pinned_metadata_disables_candidate(monkeypatch, tmp_path, raw):
+    car = Car()
+    metadata = tmp_path / "metadata.json"
+    metadata.write_text(raw)
+    monkeypatch.setattr(va, "_runner", car)
+    monkeypatch.setattr(candidate_translator, "_METADATA", metadata)
+
+    translator = CandidateTranslator("emulator-5554", descriptor())
+
+    assert [tool["name"] for tool in translator.tools] == ["get_vehicle_state"]
+    assert translator.discovery["error"] == "pinned property metadata must be a mapping"
     assert car.writes == []
 
 
