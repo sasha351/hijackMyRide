@@ -227,9 +227,6 @@ def test_unsupported_inventory_entries_cannot_become_candidate_descriptors(car):
     assert not any(isinstance(entry.descriptor, ControlDescriptor) for entry in unsupported)
 
 
-LIVE = Path(__file__).resolve().parents[1] / ".superpowers/sdd/2026-12-14-expanded-aaos-control-bench/live"
-
-
 def test_every_help_command_is_inventoried_or_known_read_only(car):
     from assistant.non_vhal_controls import discover_non_vhal
 
@@ -243,27 +240,48 @@ def test_every_help_command_is_inventoried_or_known_read_only(car):
                if not e.enabled and e.property_name in disabled)
 
 
-@pytest.mark.skipif(not (LIVE / "help.txt").exists(), reason="live capture not present")
-def test_full_live_help_inventory():
+FULL_HELP = Path(__file__).resolve().parents[1] / "fixtures/capabilities/api35_car_service_help.txt"
+UNSUPPORTED = {
+    "add-input-descriptor-association-to-display-unique-id",
+    "apply-cts-verifier-power-off-policy", "apply-cts-verifier-power-on-policy",
+    "apply-power-policy", "assign-extra-display", "control-component-enabled-state",
+    "create-user", "define-power-policy", "define-power-policy-group", "disable-feature",
+    "emulate-driving-state", "enable-camera-service-type", "enable-feature", "enable-uxr",
+    "garage-mode", "get-initial-user-info", "hibernate", "inject-continuous-events",
+    "inject-custom-input", "inject-error-event", "inject-key", "inject-motion",
+    "inject-rotary", "inject-vhal-event", "logout-user", "power-off",
+    "projection-tethering", "remove-input-descriptor-association", "remove-user",
+    "reset-selected-volume-context", "reset-user-in-occupant-zone", "resume",
+    "set-audio-mirror", "set-audio-zone-for-uid", "set-camera-id", "set-current-uxr-mode",
+    "set-drivingsafety-region", "set-occupant-zone-for-user", "set-power-policy-group",
+    "set-process-group", "set-process-profile", "set-property-value",
+    "set-rearview-camera-id", "set-start-bg-users-on-garage-mode",
+    "set-user-auth-association", "silent-mode", "start-fixed-activity", "stop-fixed-mode",
+    "suspend", "switch-user", "telemetry", "test-echo-reverse-bytes",
+    "unassign-extra-display", "unset-audio-mirror", "watchdog-control-health-check",
+    "watchdog-control-package-killable-state", "watchdog-inject-power-state",
+    "watchdog-io-set-3p-foreground-bytes", "watchdog-resource-overuse-kill",
+}
+
+
+def test_full_api35_help_inventory_is_exact():
     from assistant.non_vhal_controls import _unsupported_help_entries
 
-    names = {e.property_name for e in _unsupported_help_entries((LIVE / "help.txt").read_text())}
+    entries = _unsupported_help_entries(FULL_HELP.read_text())
 
-    assert {"enable-uxr", "silent-mode", "emulate-driving-state", "switch-user", "logout-user",
-            "remove-user", "create-user", "define-power-policy", "apply-power-policy",
-            "define-power-policy-group", "apply-cts-verifier-power-off-policy",
-            "apply-cts-verifier-power-on-policy", "power-off", "unset-audio-mirror",
-            "watchdog-control-health-check", "telemetry", "control-component-enabled-state",
-            "assign-extra-display", "unassign-extra-display",
-            "add-input-descriptor-association-to-display-unique-id",
-            "remove-input-descriptor-association", "test-echo-reverse-bytes"} <= names
-    assert not names & {"get-property-value", "list-vhal-props", "check-lock-is-secure", "get-uxr-config"}
-    assert all(re.fullmatch(r"[a-z][a-z0-9-]*", n) for n in names)
+    assert {e.property_name for e in entries} == UNSUPPORTED
+    assert len(entries) == len(UNSUPPORTED) and not any(e.enabled for e in entries)
 
 
-@pytest.mark.skipif(not (LIVE / "display.txt").exists(), reason="live capture not present")
-def test_parses_full_live_display_dump():
-    assert va.parse_display_states((LIVE / "display.txt").read_text()) == {0: True, 2: True, 3: True}
+def test_unknown_headers_are_included_and_prose_is_not():
+    from assistant.non_vhal_controls import _unsupported_help_entries
+
+    text = ("Car service commands:\n\t-h\n\t  Print.\n\treboot\n\t  Reboots.\n\tfoo x\n\tFoo-bar\n"
+            "\tfoo_bar\n\tgo [a|b]\n\t  re-enable the thing\n\t  read-only mode\n"
+            "\t  odd-header [x]\n\tget-uxr-config\n")
+    names = [e.property_name for e in _unsupported_help_entries(text)]
+
+    assert names == ["reboot", "foo", "Foo-bar", "foo_bar", "go", "odd-header"]
 
 
 def test_display_size_must_match_parsed_displays():

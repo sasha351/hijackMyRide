@@ -18,7 +18,7 @@ _SETTERS = {
 }
 # Exact read-only commands confirmed from the API 35 help text; anything else is listed as disabled.
 _READ_ONLY_COMMANDS = {
-    "get-do-activities", "get-carpropertyconfig", "get-property-value", "get-initial-user-info",
+    "get-do-activities", "get-carpropertyconfig", "get-property-value",
     "get-initial-user", "get-user-auth-association", "get-current-power-policy",
     "get-rearview-camera-id", "get-camera-id", "check-camera-service-type-enabled",
     "watchdog-io-get-3p-foreground-bytes", "check-lock-is-secure", "list-vhal-props",
@@ -26,8 +26,6 @@ _READ_ONLY_COMMANDS = {
     "get-user-by-display", "get-current-ux-restrictions", "get-current-uxr-mode",
     "get-supported-uxr-modes", "get-uxr-config", "get-input-and-display-info",
 }
-# One-word commands; other headers are hyphenated, which keeps lowercase prose lines out.
-_SINGLE_WORD_COMMANDS = {"suspend", "hibernate", "resume", "telemetry"}
 
 
 def _descriptor(backend: str, *, allowed=None, display_id: int = 0) -> ControlDescriptor:
@@ -103,9 +101,10 @@ def _has_help(help_text: str, signature: str) -> bool:
 
 
 def _unsupported_help_entries(help_text: str) -> list[InventoryEntry]:
-    # A header starts a line or follows a tab (some descriptions run into the next header).
-    commands = re.findall(r"(?m)(?:^|\t)[ ]*([a-z][a-z0-9-]*)(?=[ \t]|$)", help_text)
-    commands = [c for c in commands if "-" in c or c in _SINGLE_WORD_COMMANDS]
+    # Headers sit directly after a tab (line-initial, or glued to the previous line); descriptions
+    # are tab + spaces. The one misindented real header is tab + two spaces + name + " [".
+    commands = [c for c in re.findall(r"\t(\S+)", help_text) if not c.startswith("-")]
+    commands += re.findall(r"(?m)^\t  ([a-z][a-z0-9]*(?:-[a-z0-9]+)+) \[", help_text)
     skip = set(_SETTERS.values()) | _READ_ONLY_COMMANDS
     return [
         InventoryEntry(command, command, "UNKNOWN", -1, command, False, None,

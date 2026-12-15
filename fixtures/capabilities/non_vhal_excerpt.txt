@@ -1,5 +1,8 @@
-# Excerpts captured from the API 35 emulator build 16618942 (read-only help and dumpsys
-# output) and trimmed; no accounts, serials or tokens. Audio lines are sanitized.
+# Parser fixture, trimmed from read-only captures of the API 35 emulator build 16618942.
+# CAR_SERVICE_HELP: selected command entries, verbatim. DAY NIGHT POLICY lines: verbatim.
+# Audio lines (CarVolumeGroup block): sanitized/modelled, not a verbatim capture.
+# DISPLAY_DUMP: verbatim Logical Displays section plus trailing mDisplayId lines; it keeps the
+# emulator's display identifiers (display ids, port/model addresses). No accounts, serials or tokens.
 === CAR_SERVICE_HELP ===
 Car service commands:
 	day-night-mode [day|night|sensor]
