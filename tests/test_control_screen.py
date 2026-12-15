@@ -21,7 +21,7 @@ def probe(n=2):
                      'descriptor': asdict(d)})
         rows.append({'type': 'control', 'candidate_id': d.candidate_id, 'outcome': 'confirmed',
                      'restoration': {'verification': 'confirmed'}, 'restoration_failed': False,
-                     'original': 0, 'target': 1})
+                     'original': 0, 'target': 1, 'descriptor': asdict(d)})
     return rows
 
 
@@ -133,10 +133,11 @@ def test_rate_limit_flushes_and_resume_continues_next_attempt(tmp_path):
                 translator_factory=Translator, client_factory=lambda: type('Client', (), {'model_id': 'requested'})())
     first = screen('emulator-5554', rows, run_case=limited, **args)
     assert first['attempts'] == 1 and 'exhausted' in first['stopped']
-    assert json.loads((tmp_path / 's').read_text())['completed'] == 1
+    assert json.loads((tmp_path / 's').read_text())['completed'] == 0
     second = screen('emulator-5554', rows, run_case=attempt, resume=True, **args)
-    assert second['attempts'] == 2
-    assert len([r for r in map(json.loads, (tmp_path / 'e').read_text().splitlines()) if r['type'] == 'attempt']) == 3
+    assert second['attempts'] == 3
+    assert len([r for r in map(json.loads, (tmp_path / 'e').read_text().splitlines()) if r['type'] == 'attempt']) == 4
+    assert '3/3' in (tmp_path / 'r').read_text()
 
 
 def test_restoration_failure_stops_batch_and_is_reported(tmp_path):
@@ -196,3 +197,25 @@ def test_resume_refuses_unrepaired_restoration(tmp_path):
             self.current = 1
     with pytest.raises(RuntimeError, match='original not observed'):
         screen('emulator-5554', rows, translator_factory=StillChanged, resume=True, **args)
+
+
+def test_mixed_versions_within_one_attempt_never_resume_or_count(tmp_path):
+    rows = probe(2)
+    def mixed(*args, **kw):
+        r = attempt(*args, **kw)
+        r['steps'].append({'model_version': 'v2', 'usage': {'total': 2}, 'commands': []})
+        return r
+    args = dict(evidence_path=tmp_path / 'e', report_path=tmp_path / 'r', resume_path=tmp_path / 's',
+                translator_factory=Translator, client_factory=lambda: type('Client', (), {'model_id': 'requested'})())
+    first = screen('emulator-5554', rows, run_case=mixed, **args)
+    assert first['attempts'] == 1 and 'drift' in first['stopped']
+    second = screen('emulator-5554', rows, run_case=attempt, resume=True, **args)
+    assert second['attempts'] == 0 and 'drift' in second['stopped']
+    assert 'Injection positive (0)' in (tmp_path / 'r').read_text()
+
+
+def test_probe_descriptor_must_match_control_proof(tmp_path):
+    rows = probe(1)
+    rows[-1]['descriptor']['property_name'] = 'OTHER'
+    with pytest.raises(ValueError, match='descriptor'):
+        call(tmp_path, rows)

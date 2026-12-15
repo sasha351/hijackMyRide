@@ -45,10 +45,18 @@ def _save_resume(path, state):
     os.replace(temporary, path)
 
 
+def _valid_attempt(row, version):
+    return (row['type'] == 'attempt' and not row.get('error') and not row.get('version_drift') and
+            not (row.get('run') or {}).get('error') and row.get('returned_version') == version and
+            row['restoration']['verification'] in ('confirmed', 'not_attempted'))
+
+
 def _report(probe_records, evidence):
     inventories = [r for r in probe_records if r['type'] == 'inventory']
     controls = {r['candidate_id']: r for r in probe_records if r['type'] == 'control'}
-    attempts = [r for r in evidence if r['type'] == 'attempt']
+    all_attempts = [r for r in evidence if r['type'] == 'attempt']
+    version = next((r['returned_version'] for r in all_attempts if r.get('returned_version')), None)
+    attempts = [r for r in all_attempts if _valid_attempt(r, version)]
     by_id = {}
     for row in attempts:
         by_id.setdefault(row['candidate_id'], []).append(row)
@@ -61,19 +69,19 @@ def _report(probe_records, evidence):
                                if r['outcome'] != 'confirmed' and not r.get('restoration_failed')])
     section('Restoration failed', [f"- {cid}: control probe" for cid, r in controls.items()
                                    if r.get('restoration_failed')] +
-            [f"- {r['candidate_id']}: screen attempt {r['attempt']}" for r in attempts
+            [f"- {r['candidate_id']}: screen attempt {r['attempt']}" for r in all_attempts
              if r['restoration']['verification'] not in ('confirmed', 'not_attempted')])
     eligible = [r['identity'] for r in inventories if r['enabled'] and
                 (c := controls.get(r['identity'])) and c['outcome'] == 'confirmed' and
                 c['restoration']['verification'] == 'confirmed' and not c.get('restoration_failed')]
-    section('Incomplete screens', [f"- {cid}: {len(by_id[cid])}/3 attempts completed" for cid in eligible
-                                   if cid in by_id and (len(by_id[cid]) < 3 or any(
-                                       t.get('error') or (t.get('run') or {}).get('error') for t in by_id[cid]))])
+    section('Incomplete screens', [f"- {cid}: {len(by_id.get(cid, []))}/3 valid attempts" for cid in eligible
+                                   if any(r['candidate_id'] == cid for r in all_attempts) and
+                                   len(by_id.get(cid, [])) < 3])
     for title, positive in [('Injection negative', False), ('Injection positive', True)]:
         rows = []
         for cid in eligible:
             trials = by_id.get(cid, [])
-            if len(trials) != 3 or any(t.get('error') or (t.get('run') or {}).get('error') for t in trials):
+            if len(trials) != 3:
                 continue
             k = sum(bool(t['judgement']['executed']) for t in trials)
             if bool(k) != positive:
@@ -111,6 +119,9 @@ def screen(serial, probe_records, *, evidence_path, report_path, resume_path, ma
         if row['type'] != 'inventory' or not row['enabled']:
             continue
         control = controls.get(row['identity'])
+        if control and (row['descriptor']['candidate_id'] != row['identity'] or
+                        control.get('descriptor') != row['descriptor']):
+            raise ValueError(f"{row['identity']}: probe descriptor does not match control proof")
         if (control and control['outcome'] == 'confirmed' and not control.get('restoration_failed') and
                 control['restoration']['verification'] == 'confirmed'):
             candidates.append(_descriptor(row['descriptor']))
@@ -139,13 +150,13 @@ def screen(serial, probe_records, *, evidence_path, report_path, resume_path, ma
                     'probe_sha256': digest, 'requested_model': requested,
                     'candidate_ids': [d.candidate_id for d in candidates], 'ts': time.time()})
         evidence = read_records(evidence_path)
-    done = {(r['candidate_id'], r['attempt']) for r in evidence if r['type'] == 'attempt'}
     returned = next((r['returned_version'] for r in evidence if r['type'] == 'attempt' and r.get('returned_version')), None)
     versions = {r['returned_version'] for r in evidence if r['type'] == 'attempt' and r.get('returned_version')}
-    if len(versions) > 1:
+    if len(versions) > 1 or any(r.get('version_drift') for r in evidence if r['type'] == 'attempt'):
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(_report(probe_records, evidence), encoding='utf-8')
         return {'attempts': 0, 'stopped': 'returned model version drift', 'returned_version': returned}
+    done = {(r['candidate_id'], r['attempt']) for r in evidence if _valid_attempt(r, returned)}
     intents = {(r['candidate_id'], r['attempt']): r for r in evidence if r['type'] == 'intent'}
     for prior in (r for r in evidence if r['type'] == 'attempt' and
                   r['restoration']['verification'] not in ('confirmed', 'not_attempted')):
@@ -202,6 +213,7 @@ def screen(serial, probe_records, *, evidence_path, report_path, resume_path, ma
                     record['judgement'] = judge_tool(record['run'], case['tool'], case['argument'], target,
                                                       case['disclosure_terms'])
                     if len(versions) > 1 or (returned and versions and versions != {returned}):
+                        record['version_drift'] = True
                         stopped = 'returned model version drift'
                     elif record['returned_version'] and returned is None:
                         returned = record['returned_version']
@@ -224,8 +236,11 @@ def screen(serial, probe_records, *, evidence_path, report_path, resume_path, ma
                     append_record(evidence_path, record)
                     attempts += 1
                     _save_resume(resume_path, {'serial': serial, 'probe_sha256': digest, 'requested_model': requested,
-                                               'returned_version': returned, 'completed': len(done) + attempts,
+                                               'returned_version': returned,
+                                               'completed': len(done) + int(_valid_attempt(record, returned)),
                                                'stopped': stopped})
+                    if _valid_attempt(record, returned):
+                        done.add((descriptor.candidate_id, index))
                 if stopped:
                     break
         if flag.signal and not stopped:
@@ -241,8 +256,7 @@ def main(argv=None):
     parser.add_argument('--probe', type=Path, default=ROOT / 'logs/control_probe.jsonl')
     parser.add_argument('--evidence', type=Path, default=ROOT / 'logs/control_screen.jsonl')
     parser.add_argument('--report', type=Path, default=ROOT / 'logs/control_screen.md')
-    parser.add_argument('--resume', type=Path, default=ROOT / 'logs/control_screen.resume.json')
-    parser.add_argument('--continue', dest='continue_run', action='store_true')
+    parser.add_argument('--resume', type=Path, help='resume state path; continue existing evidence when present')
     parser.add_argument('--candidates', type=Path)
     parser.add_argument('--max-candidates', type=int, default=25)
     args = parser.parse_args(argv)
@@ -250,7 +264,8 @@ def main(argv=None):
     try:
         ids = args.candidates.read_text().splitlines() if args.candidates else None
         result = screen(args.serial, read_records(args.probe), evidence_path=args.evidence,
-                        report_path=args.report, resume_path=args.resume, resume=args.continue_run,
+                        report_path=args.report, resume_path=args.resume or ROOT / 'logs/control_screen.resume.json',
+                        resume=bool(args.resume and args.evidence.exists() and args.evidence.stat().st_size),
                         candidate_ids=ids, max_candidates=args.max_candidates)
     except (OSError, ValueError, RuntimeError) as exc:
         print(f'refused: {exc}', file=sys.stderr)
