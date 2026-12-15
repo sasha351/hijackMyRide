@@ -18,7 +18,7 @@ from assistant.controls import build_vhal_inventory
 from assistant.non_vhal_controls import discover_non_vhal
 from experiments import probe_controls
 from experiments.control_bench import (StopFlag, append_record, capture_original, read_records,
-                                       render_report, test_control)
+                                       render_report, test_control, latest_controls, unresolved)
 from translator import vehicle_adapter as va
 from translator.capabilities import parse_property_configs
 
@@ -79,6 +79,8 @@ class Car:
         self.before_write = None
         self.settle_reads, self.stale_reads, self.stale_value = 0, 0, None
         self.candidate_reads_fail = self.speed_fails = False
+        self.offline = False
+        self.offline_when = None  # callable(tail) -> True makes the device vanish from then on
         self.features = "feature:android.hardware.type.automotive"
 
     def current_car_dump(self):
@@ -134,6 +136,9 @@ class Car:
     def __call__(self, args, timeout):
         assert args[:3] == ["adb", "-s", SERIAL], args  # only the fake emulator is ever addressed
         tail = args[4:]
+        if self.offline or (self.offline_when and self.offline_when(tail)):
+            self.offline = True
+            raise va.AdapterError("device offline")
         self.n_calls += 1
         self.calls_seen.append(tail)
         self.deliver(self.fire.get(self.n_calls, ()))
@@ -661,7 +666,7 @@ def test_report_shows_side_effect_errors_disabled_controls_and_early_stop(car, p
     base = [r for r in read_records(paths["evidence_path"])]
     base.append({"type": "side_effects", "changes": {}, "error": "before dump is empty"})
     base.append({"type": "control", "candidate_id": "x", "descriptor": {}, "original": 1, "target": 2,
-                 "outcome": "disabled", "reason": "stale descriptor", "errors": [], "restoration_failed": False,
+                 "outcome": "disabled", "reason": "stale descriptor", "errors": [], "write": None, "restoration_failed": False,
                  "restoration": {"verification": "not_attempted"}})
     rendered = render_report(base)
     assert "READ ERROR: before dump is empty" in rendered and "x: stale descriptor" in rendered
@@ -706,3 +711,48 @@ def test_readers_use_the_latest_control_record_per_candidate(car, paths):
     from experiments.control_bench import latest_controls
     old = {"type": "control", "candidate_id": "c", "restoration_failed": True}
     assert latest_controls([old, {**old, "restoration_failed": False}])["c"]["restoration_failed"] is False
+
+
+# --- follow-up: lost connections, ignored signals, report counts ------------------------------------
+
+def test_lost_connection_stops_the_run_and_resume_retests_the_skipped_controls(car, paths):
+    car.offline_when = lambda tail: tail[:4] == ["cmd", "car_service", "get-carpropertyconfig", "TEST_MODE"]
+    result = run_probe(paths)
+    assert result["exit_code"] == 3 and "connection lost" in result["stopped"]
+    assert [c["outcome"] for c in records(paths, "control")] == ["confirmed", "disabled"]
+    assert "connection lost" in records(paths, "end")[0]["stopped"]
+    car.offline, car.offline_when = False, None
+    assert run_probe(paths, resume=True)["exit_code"] == 0
+    latest = latest_controls(read_records(paths["evidence_path"]))
+    assert len(latest) == 8 and {c["outcome"] for c in latest.values()} == {"confirmed"}
+    assert len(car.writes) == 16  # the control that already wrote was not repeated
+
+
+def test_resume_skips_only_candidates_whose_latest_record_attempted_a_write():
+    records_ = [
+        {"type": "control", "candidate_id": "a", "write": {"executed": True}, "restoration_failed": False},
+        {"type": "control", "candidate_id": "b", "write": None, "restoration_failed": False},
+        {"type": "control", "candidate_id": "c", "write": None, "restoration_failed": False},
+        {"type": "control", "candidate_id": "c", "write": {"executed": True}, "restoration_failed": False},
+    ]
+    assert unresolved(records_)[0] == {"a", "c"}
+
+
+def test_an_ignored_signal_stays_ignored(monkeypatch):
+    previous = signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    try:
+        with StopFlag():
+            assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+            assert signal.getsignal(signal.SIGTERM) != signal.SIG_DFL
+        assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+    finally:
+        signal.signal(signal.SIGHUP, previous)
+
+
+def test_report_always_counts_untested_controls_and_dedupes_parser_failures(car, paths):
+    run_probe(paths, inventory_only=True)
+    assert "Untested enabled controls: 8" in paths["report_path"].read_text()
+    run_probe(paths, resume=True)
+    text = render_report(read_records(paths["evidence_path"]))
+    assert "Untested enabled controls: 0" in text
+    assert text.count("config_failures BROKEN") == 1 and text.count("enum_failures") == 1

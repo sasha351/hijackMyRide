@@ -5,7 +5,7 @@
 
 Only emulator serials are accepted. Evidence is one JSONL object per record, flushed as it is written
 (types: batch, inventory, control, side_effects, end). Exit codes: 0 done, 1 restoration failure
-(later controls are not tested), 2 refused, discovery failed or crashed, 130 stopped by SIGINT/SIGTERM/SIGHUP (the current control finishes and restores first).
+(later controls are not tested), 3 adb connection lost, 2 refused, discovery failed or crashed, 130 stopped by SIGINT/SIGTERM/SIGHUP (the current control finishes and restores first).
 """
 from __future__ import annotations
 
@@ -71,6 +71,13 @@ def _side_effects(before_text, after_text, configs) -> dict:
     keys = {k for k in before.keys() & after.keys() if k not in continuous and
             before[k].status == after[k].status == "AVAILABLE"}
     return va.diff({k: before[k].value for k in keys}, {k: after[k].value for k in keys})
+
+
+def _connected(serial, fingerprint) -> bool:
+    try:
+        return va.adb_shell(["getprop", "ro.build.fingerprint"], serial).strip() == fingerprint
+    except va.AdapterError:
+        return False
 
 
 def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=False, resume=False,
@@ -169,6 +176,9 @@ def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=F
                          "restored" if record["restoration"]["verification"] == "confirmed" else "no write")
                 print(f"[{index}/{len(candidates)}] {descriptor.driver_label} {record['outcome']}, "
                       f"{state}, ~{left} min left", flush=True)
+                if record["write"] is None and not _connected(serial, fingerprint):
+                    exit_code, stopped = 3, f"adb connection lost after {descriptor.candidate_id}"
+                    break
                 if record["restoration_failed"]:
                     exit_code, stopped = 1, f"restoration failed for {descriptor.candidate_id}"
                     break

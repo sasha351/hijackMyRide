@@ -27,11 +27,12 @@ class StopFlag:
     """Context manager: SIGINT/SIGTERM/SIGHUP only set `.signal`; nothing raises mid-control.
 
     Callers check the flag BETWEEN controls, so a write is always followed by its restoration."""
-    SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+    SIGNALS = tuple(getattr(signal, name) for name in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, name))
 
     def __enter__(self):
         self.signal = None
-        self._old = {n: signal.signal(n, self._set) for n in self.SIGNALS}
+        # a signal that was already ignored (e.g. nohup) stays ignored
+        self._old = {n: signal.signal(n, self._set) for n in self.SIGNALS if signal.getsignal(n) != signal.SIG_IGN}
         return self
 
     def _set(self, number, frame):
@@ -54,12 +55,13 @@ def latest_controls(records: list[dict]) -> dict[str, dict]:
 
 
 def unresolved(records: list[dict]) -> tuple[set[str], list[dict]]:
-    """(candidates whose latest record is a control, records whose original must be observed before resuming).
+    """(candidates whose latest record is a control that attempted a write, records whose original must be
+    observed before resuming). Controls that never wrote (disabled, read_error, skipped) are tested again.
 
     The risky ones are an intent with no later control record (crash between write and append) and a
     control whose restoration failed."""
     latest = {r["candidate_id"]: r for r in records if r["type"] in {"intent", "control"}}
-    return ({c for c, r in latest.items() if r["type"] == "control"},
+    return ({c for c, r in latest.items() if r["type"] == "control" and r["write"] is not None},
             [r for r in latest.values() if r["type"] == "intent" or r["restoration_failed"]])
 
 
@@ -79,6 +81,7 @@ def test_control(factory, descriptor: ControlDescriptor, on_intent=None) -> dict
     """Write one distinct valid value once, confirm it, restore the original. Returns one control record.
 
     `factory(descriptor)` builds a fresh translator (e.g. `functools.partial(CandidateTranslator, serial)`).
+    Callers must hold a StopFlag so a signal cannot interrupt the write/restore sequence.
     `on_intent(record)` is called (and should append + flush) BEFORE the write, so a crash leaves evidence."""
     record = {"type": "control", "candidate_id": descriptor.candidate_id, "descriptor": asdict(descriptor),
               "original": None, "target": None, "pre_write": None, "stationary": None, "write": None, "after_state": None,
@@ -178,7 +181,8 @@ def render_report(records: list[dict]) -> str:
     failed = [r for r in controls if r["outcome"] not in {"confirmed", "disabled"} and not r["restoration_failed"]]
     disabled_now = [r for r in controls if r["outcome"] == "disabled"]
     enabled_ids = [r["descriptor"]["candidate_id"] for r in records if r["type"] == "inventory" and r["enabled"]]
-    untested = [c for c in dict.fromkeys(enabled_ids) if c not in latest_controls(records)]
+    tested = unresolved(records)[0]
+    untested = [c for c in dict.fromkeys(enabled_ids) if c not in tested]
     end = next((r for r in reversed(records) if r["type"] == "end"), None)
     pending = [r for r in unresolved(records)[1] if r["type"] == "intent"]
     verified = [r for r in controls if r["outcome"] == "confirmed" and r["restoration"]["verification"] == "confirmed"]
@@ -187,6 +191,7 @@ def render_report(records: list[dict]) -> str:
     def section(title, rows):
         lines.extend([f"## {title} ({len(rows)})", *(rows or ["none"]), ""])
 
+    lines.extend([f"Untested enabled controls: {len(untested)}", ""])
     if end and end["stopped"]:
         lines.extend([f"Run stopped early: {end['stopped']}; {len(untested)} enabled controls untested.", ""])
     section("Writes with no result record (original must be verified)", [
@@ -203,9 +208,9 @@ def render_report(records: list[dict]) -> str:
             disabled[r["reason"]].append(r["identity"])
     section("Disabled entries by reason", [f"- {reason}: {len(ids)} ({', '.join(ids[:5])}{', ...' if len(ids) > 5 else ''})"
                                            for reason, ids in sorted(disabled.items())])
-    batch = next((r for r in records if r["type"] == "batch"), {})
-    section("Parser failures", [f"- {k} {f['identity']}: {f['reason']}"
-                                for k in ("config_failures", "enum_failures") for f in batch.get(k, [])])
+    parser = dict.fromkeys(f"- {k} {f['identity']}: {f['reason']}" for r in records if r["type"] == "batch"
+                           for k in ("config_failures", "enum_failures") for f in r.get(k, []))
+    section("Parser failures", list(parser))
     effects = []
     for r in records:
         if r["type"] == "side_effects":
