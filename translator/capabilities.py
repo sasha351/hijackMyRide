@@ -6,7 +6,7 @@ import math
 import re
 from dataclasses import dataclass
 
-from .vehicle_adapter import AdapterError, get_property_config_dump
+from .vehicle_adapter import get_property_config_dump
 
 
 @dataclass(frozen=True)
@@ -39,10 +39,10 @@ class ConfigFailure:
 _HEADER = re.compile(
     r"^Property:(?P<name>[A-Z][A-Z0-9_]*)\((?P<pid>0x[0-9a-fA-F]+)\),"
     r".*?areaType:(?P<area>[A-Z][A-Z0-9_]*)\([^)]*\),"
-    r".*?valueType:(?P<type>[A-Z][A-Z0-9_]*)\([^)]*\),\s*$"
+    r".*?valueType:(?P<type>[A-Z][A-Z0-9_]*)\((?P<type_code>0x[0-9a-fA-F]+)\),\s*$"
 )
-_ACCESS = re.compile(r"\baccess:(READ_WRITE|READ|WRITE)\(0x[0-9a-fA-F]+\)")
-_CHANGE = re.compile(r"\bchangeMode:(STATIC|ON_CHANGE|CONTINUOUS)\(0x[0-9a-fA-F]+\)")
+_ACCESS = re.compile(r"\baccess:(?P<name>READ_WRITE|READ|WRITE)\((?P<code>0x[0-9a-fA-F]+)\)")
+_CHANGE = re.compile(r"\bchangeMode:(?P<name>STATIC|ON_CHANGE|CONTINUOUS)\((?P<code>0x[0-9a-fA-F]+)\)")
 _AREA = re.compile(r"^\s*areaId:(?P<name>[A-Z][A-Z0-9_]*)\((?P<id>0x[0-9a-fA-F]+|\d+)\),(?P<body>.*)$")
 _BOUNDS = {
     "FLOAT": ("f", float),
@@ -50,6 +50,14 @@ _BOUNDS = {
     "INT64": ("i64", int),
 }
 _TYPES = frozenset((*_BOUNDS, "BOOLEAN", "STRING", "BYTES", "MIXED", "INT32_VEC", "INT64_VEC", "FLOAT_VEC"))
+_TYPE_CODES = {
+    "STRING": 0x00100000, "BOOLEAN": 0x00200000, "INT32": 0x00400000,
+    "INT32_VEC": 0x00410000, "INT64": 0x00500000, "INT64_VEC": 0x00510000,
+    "FLOAT": 0x00600000, "FLOAT_VEC": 0x00610000, "BYTES": 0x00700000,
+    "MIXED": 0x00E00000,
+}
+_ACCESS_CODES = {"READ": 0x1, "WRITE": 0x2, "READ_WRITE": 0x3}
+_CHANGE_CODES = {"STATIC": 0x0, "ON_CHANGE": 0x1, "CONTINUOUS": 0x2}
 _ACCESS_PERMISSIONS = {"READ": {"read"}, "WRITE": {"write"}, "READ_WRITE": {"read", "write"}}
 
 
@@ -67,11 +75,19 @@ def _parse_block(block: str) -> PropertyConfig:
     name, prop_id, area_type, value_type = header.group("name", "pid", "area", "type")
     if value_type not in _TYPES:
         raise ValueError(f"unknown value type {value_type}")
+    if int(header.group("type_code"), 16) != _TYPE_CODES[value_type]:
+        raise ValueError(f"value type {value_type} has contradictory numeric code")
     if len(lines) < 2:
         raise ValueError("missing property access and change mode")
     access_match, change_match = _ACCESS.search(lines[1]), _CHANGE.search(lines[1])
     if not access_match or not change_match:
         raise ValueError("missing or invalid property access/change mode")
+    prop_access = access_match.group("name")
+    change_mode = change_match.group("name")
+    if int(access_match.group("code"), 16) != _ACCESS_CODES[prop_access]:
+        raise ValueError(f"property access {prop_access} has contradictory numeric code")
+    if int(change_match.group("code"), 16) != _CHANGE_CODES[change_mode]:
+        raise ValueError(f"change mode {change_mode} has contradictory numeric code")
     array_match = re.search(r"\bconfigArray:\[([^]]*)\]", " ".join(lines[:2]))
     if not array_match:
         raise ValueError("missing or malformed configArray")
@@ -95,8 +111,9 @@ def _parse_block(block: str) -> PropertyConfig:
         area_access_match = _ACCESS.search(match.group("body"))
         if not area_access_match:
             raise ValueError("missing or invalid per-area access")
-        area_access = area_access_match.group(1)
-        prop_access = access_match.group(1)
+        area_access = area_access_match.group("name")
+        if int(area_access_match.group("code"), 16) != _ACCESS_CODES[area_access]:
+            raise ValueError(f"per-area access {area_access} has contradictory numeric code")
         if not _ACCESS_PERMISSIONS[area_access] <= _ACCESS_PERMISSIONS[prop_access]:
             raise ValueError("per-area access grants more access than property")
         minimum = maximum = None
@@ -115,7 +132,9 @@ def _parse_block(block: str) -> PropertyConfig:
         areas.append(AreaConfig(match.group("name"), area_id, area_access, minimum, maximum))
     if len({a.area_id for a in areas}) != len(areas):
         raise ValueError("duplicate property-area identity within block")
-    return PropertyConfig(name, prop_id.lower(), area_type, value_type, access_match.group(1), change_match.group(1), array, tuple(areas))
+    if not areas:
+        raise ValueError("property has no area configs")
+    return PropertyConfig(name, prop_id.lower(), area_type, value_type, prop_access, change_mode, array, tuple(areas))
 
 
 def parse_property_configs(text: str) -> tuple[list[PropertyConfig], list[ConfigFailure]]:

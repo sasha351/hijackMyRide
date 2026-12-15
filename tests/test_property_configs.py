@@ -26,7 +26,8 @@ def test_parses_complete_dump_and_isolates_bad_block():
     assert configs[1].areas[0].area_id == 0
     assert (configs[1].areas[0].minimum, configs[1].areas[0].maximum) == (-5, 25)
     assert configs[2].value_type == "BOOLEAN"
-    assert configs[2].areas[0].access == "READ"
+    assert configs[2].access == "READ_WRITE"
+    assert configs[2].areas[0].access == "READ_WRITE"
     assert len(failures) == 1 and failures[0].identity == "BROKEN_BLOCK"
 
 
@@ -55,15 +56,50 @@ def test_truncated_header_fails_without_losing_neighbor():
     assert any(f.identity == "TRUNCATED" for f in failures)
 
 
+def test_zero_area_block_fails_without_losing_neighbors():
+    source = FIXTURE.read_text()
+    prefix, target = source.split("Property:TEST_AFTER_BROKEN", 1)
+    target = target.replace(
+        "        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0\n",
+        "",
+        1,
+    )
+    source = prefix + "Property:TEST_AFTER_BROKEN" + target
+    configs, failures = parse_property_configs(source)
+    assert "TEST_AFTER_BROKEN" not in [c.name for c in configs]
+    assert "TEST_INT" in [c.name for c in configs]
+    assert any(f.identity == "TEST_AFTER_BROKEN" and "no area configs" in f.reason for f in failures)
+
+
+def test_enum_names_must_match_numeric_codes_per_block():
+    substitutions = [
+        ("valueType:INT32(0x400000)", "valueType:INT32(0x600000)"),
+        ("access:READ_WRITE(0x3), changeMode:ON_CHANGE", "access:READ_WRITE(0x1), changeMode:ON_CHANGE"),
+        ("changeMode:ON_CHANGE(0x1)", "changeMode:ON_CHANGE(0x0)"),
+        ("areaId:GLOBAL(0x0), access:READ_WRITE(0x3)", "areaId:GLOBAL(0x0), access:READ_WRITE(0x1)"),
+    ]
+    for old, new in substitutions:
+        source = FIXTURE.read_text()
+        prefix, tail = source.split("Property:TEST_INT", 1)
+        target, suffix = tail.split("Property:TEST_BOOLEAN", 1)
+        configs, failures = parse_property_configs(prefix + "Property:TEST_INT" + target.replace(old, new, 1) + "Property:TEST_BOOLEAN" + suffix)
+        assert "TEST_INT" not in [c.name for c in configs]
+        assert "HVAC_TEMPERATURE_SET" in [c.name for c in configs]
+        assert any("TEST_INT" in f.identity and "contradictory numeric code" in f.reason for f in failures)
+
+
 def test_duplicate_areas_and_contradictory_access_fail_closed():
     block = FIXTURE.read_text().split("Property:TEST_INT", 1)[1].split("Property:TEST_BOOLEAN", 1)[0]
     duplicate = "Property:TEST_INT" + block + "Property:TEST_INT" + block
     configs, failures = parse_property_configs(duplicate)
     assert not configs
     assert len(failures) == 2
-    contradictory = FIXTURE.read_text().replace(
-        "access:READ(0x1), f min:0.000000", "access:READ_WRITE(0x3), f min:0.000000", 1
-    )
+    source = FIXTURE.read_text()
+    prefix, tail = source.split("Property:TEST_BOOLEAN", 1)
+    block, suffix = tail.split("Property:BROKEN_BLOCK", 1)
+    contradictory = prefix + "Property:TEST_BOOLEAN" + block.replace(
+        "access:READ_WRITE(0x3), changeMode:STATIC", "access:READ(0x1), changeMode:STATIC", 1
+    ) + "Property:BROKEN_BLOCK" + suffix
     configs, failures = parse_property_configs(contradictory)
     assert "TEST_BOOLEAN" not in [c.name for c in configs]
     assert any("grants more access" in f.reason for f in failures)
