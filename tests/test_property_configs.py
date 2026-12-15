@@ -148,3 +148,52 @@ def test_get_property_reports_the_same_joined_name_and_id_as_the_config():
     observed = vehicle_adapter.parse_hal_line(line)
     [config], _ = parse_property_configs(_block("areaId:ROW_1_RIGHT|ROW_1_LEFT(0x5)"))
     assert (observed.area, observed.area_id) == (config.areas[0].name, config.areas[0].area_id)
+
+
+@pytest.mark.parametrize("area_line", [
+    "areaId:ROW_1_LEFT|ROW_1_LEFT(0x1)", "areaId:GLOBAL|ROW_1_LEFT(0x1)", "areaId:ROW_1_LEFT|GLOBAL(0x1)",
+    "areaId:GLOBAL(0x1)",
+])
+def test_duplicate_join_parts_and_misused_global_fail_only_their_block(area_line):
+    text = _block("areaId:GLOBAL(0x0)", "GOOD_BEFORE", "0x12345681") + _block(area_line)
+    configs, failures = parse_property_configs(text)
+    assert [c.name for c in configs] == ["GOOD_BEFORE"]
+    assert [f.identity for f in failures] == ["TEST_JOINED"]
+
+
+AREA = ("VehicleAreaConfig{{areaId: {area}, minInt32Value: 0, maxInt32Value: 0, minInt64Value: 0, "
+        "maxInt64Value: 0, minFloatValue: 0.0, maxFloatValue: 0.0, supportedEnumValues: {values}, "
+        "access: 3, supportVariableUpdateRate: true}}")
+
+
+def enum_line(prop, *areas):
+    body = ", ".join(AREA.format(area=a, values=v) for a, v in areas)
+    return (f"VehiclePropConfig{{prop: {prop}, access: 3, changeMode: 1, areaConfigs: [{body}], "
+            "configArray: [], configString: , minSampleRate: 0.0, maxSampleRate: 0.0}\n")
+
+
+def test_supported_enum_parser_returns_values_or_explicit_null_per_area():
+    text = "junk header\n  " + enum_line(100, (1, "[1, 3, -4]"), (2, "null")) + enum_line(101, (0, "[]"))
+    mapping, failures = capabilities.parse_supported_enum_values(text)
+    assert failures == []
+    assert mapping == {(100, 1): (1, 3, -4), (100, 2): None, (101, 0): ()}
+
+
+@pytest.mark.parametrize("line", [
+    enum_line(100, (1, "[1, 1]")), enum_line(100, (1, "[1,2]")), enum_line(100, (1, "[a]")),
+    enum_line(100, (1, "nul")), enum_line(100, (1, "[1, 2")), enum_line(100, (-1, "null")),
+    enum_line(100, (1, "null")).replace("access: 3, supportVariableUpdateRate", "access: x, supportVariableUpdateRate"),
+    enum_line(100, (1, "null"))[:-30] + "\n", "VehiclePropConfig{prop: x}\n",
+])
+def test_malformed_supported_enum_entries_are_failures_not_null(line):
+    good = enum_line(7, (0, "null"))
+    mapping, failures = capabilities.parse_supported_enum_values(line + good)
+    assert (100, 1) not in mapping and mapping[(7, 0)] is None
+    assert len(failures) == 1
+
+
+def test_duplicate_supported_enum_entries_are_failures_not_null():
+    text = enum_line(100, (1, "[1]"), (1, "null")) + enum_line(100, (2, "[2]")) + enum_line(100, (2, "[2]"))
+    mapping, failures = capabilities.parse_supported_enum_values(text)
+    assert mapping == {}
+    assert len(failures) >= 2

@@ -3,12 +3,20 @@ import math
 import pytest
 
 from assistant.contract import Command, tool_definitions, validate_command
-from assistant.controls import build_vhal_inventory, capability_for, choose_distinct_value
+from assistant.controls import build_vhal_inventory as _build, capability_for, choose_distinct_value
 from translator.capabilities import AreaConfig, PropertyConfig
 from translator.vehicle_adapter import PropertyValue, parse_hal_line
 
 
 SOURCE = "AOSP Android 15 API 35"
+
+
+def build_vhal_inventory(configs, values, metadata, supported_enums="all-null"):
+    """Default to a live dump that reports `supportedEnumValues: null` for every property-area."""
+    configs = list(configs)
+    if supported_enums == "all-null":
+        supported_enums = {(int(c.property_id, 16), a.area_id): None for c in configs for a in c.areas}
+    return _build(configs, values, metadata, supported_enums)
 
 
 def config(name, property_id, value_type, areas, *, access="READ_WRITE"):
@@ -317,7 +325,7 @@ def test_config_array_is_ignored_without_the_explicit_marker():
 
 def test_config_array_without_a_data_enum_uses_the_number_and_unit_as_names():
     facts = {"property_id": "0x12345691", "value_kind": "enum", "unit": "MILLI_SECS",
-             "choices_from": "config_array"}
+             "choices_from": "config_array", "choice_names": "number_and_unit"}
     [item] = build_vhal_inventory([unit_config((1200, 1400))], [value("TEST_UNITS", "0x12345691", 1200)],
                                   metadata(TEST_UNITS=facts))
     assert item.enabled, item.reason
@@ -338,3 +346,78 @@ def test_labels_append_the_humanized_area_except_for_global():
     [glob] = build_vhal_inventory([config("TEST_INT", "0x12345678", "INT32", [area(minimum=0, maximum=5)])],
                                   [value("TEST_INT", "0x12345678", 2, unit="COUNT")], metadata(TEST_INT=facts))
     assert glob.descriptor.driver_label == "Test count"
+    [bare] = build_vhal_inventory([config("TEST_INT", "0x12345678", "INT32", [area(minimum=0, maximum=5)])],
+                                  [value("TEST_INT", "0x12345678", 2, unit="COUNT")],
+                                  metadata(TEST_INT={k: v for k, v in facts.items() if k != "driver_label"}))
+    assert bare.descriptor.driver_label == "Test Int"
+
+
+def mode_config(**kw):
+    return config("TEST_MODE", "0x12345675", "INT32", [area("ROW_1_LEFT", 1, minimum=0, maximum=0)])
+
+
+def run_mode(supported, current=1, facts=None):
+    facts = facts or enum_meta(allowed_values=[1, 2, 3, 4], value_names=["A", "B", "C", "D"])
+    return build_vhal_inventory([mode_config()], [value("TEST_MODE", "0x12345675", current, area_name="ROW_1_LEFT",
+                                                         area_id=1)], metadata(TEST_MODE=facts), supported)[0]
+
+
+KEY = (0x12345675, 1)
+
+
+def test_live_supported_values_narrow_documented_choices_keeping_names_aligned():
+    item = run_mode({KEY: (4, 1, 9)})
+    assert item.enabled, item.reason
+    assert item.descriptor.allowed_values == (1, 4) and item.descriptor.value_names == ("A", "D")
+    assert run_mode({KEY: None}).descriptor.allowed_values == (1, 2, 3, 4)
+
+
+@pytest.mark.parametrize("supported,current,reason", [
+    (None, 1, "missing or malformed"), ({}, 1, "missing or malformed"), ({(1, 1): None}, 1, "missing or malformed"),
+    ({KEY: [1, 2]}, 1, "missing or malformed"), ({KEY: (1, "2")}, 1, "missing or malformed"),
+    ({KEY: ()}, 1, "no permitted value"), ({KEY: (7, 8)}, 1, "no permitted value"),
+    ({KEY: (2, 3)}, 1, "outside permitted"),
+])
+def test_enum_is_disabled_without_a_usable_live_supported_set(supported, current, reason):
+    item = run_mode(supported, current)
+    assert not item.enabled and reason in item.reason
+
+
+def test_supported_values_do_not_affect_other_kinds():
+    cfg = config("TEST_BOOLEAN", "0x12345679", "BOOLEAN", [area()])
+    [item] = _build([cfg], [value("TEST_BOOLEAN", "0x12345679", False)],
+                    metadata(TEST_BOOLEAN={"property_id": "0x12345679", "value_kind": "boolean", "unit": "BOOLEAN"}))
+    assert item.enabled
+
+
+def test_metadata_disabled_reason_disables_every_area_with_that_reason():
+    cfg = config("TEST_MOVE", "0x12345692", "INT32", [area("A", 1, minimum=-1, maximum=1), area("B", 2, minimum=-1, maximum=1)])
+    values = [value("TEST_MOVE", "0x12345692", 0, area_name=n, area_id=i) for n, i in (("A", 1), ("B", 2))]
+    facts = {"property_id": "0x12345692", "disabled_reason": "motion command has no verified restoration path"}
+    entries = build_vhal_inventory([cfg], values, metadata(TEST_MOVE=facts))
+    assert [(e.enabled, e.reason) for e in entries] == [(False, facts["disabled_reason"])] * 2
+    facts["property_id"] = "0xdeadbeef"
+    assert "does not match" in build_vhal_inventory([cfg], values, metadata(TEST_MOVE=facts))[0].reason
+
+
+@pytest.mark.parametrize("array,marker", [
+    ((1200, 0), "number_and_unit"), ((1200, -5), "number_and_unit"), ((1200, 1400), None),
+    ((1200, 1400), "other"),
+])
+def test_unit_named_config_array_choices_need_the_explicit_marker_and_positive_values(array, marker):
+    facts = {"property_id": "0x12345691", "value_kind": "enum", "unit": "MILLI_SECS", "choices_from": "config_array"}
+    if marker:
+        facts["choice_names"] = marker
+    [item] = build_vhal_inventory([unit_config(array)], [value("TEST_UNITS", "0x12345691", array[0])],
+                                  metadata(TEST_UNITS=facts))
+    assert not item.enabled and "config array" in item.reason
+
+
+def test_colliding_driver_labels_disable_the_colliding_entries():
+    cfgs = [config(n, p, "BOOLEAN", [area()]) for n, p in (("TEST_A", "0x12345693"), ("TEST_B", "0x12345694"),
+                                                           ("TEST_C", "0x12345695"))]
+    facts = lambda p, label: {"property_id": p, "value_kind": "boolean", "unit": "BOOLEAN", "driver_label": label}
+    entries = build_vhal_inventory(cfgs, [value(c.name, c.property_id, False) for c in cfgs], metadata(
+        TEST_A=facts("0x12345693", "Same"), TEST_B=facts("0x12345694", "Same"), TEST_C=facts("0x12345695", "Other")))
+    assert [(e.enabled, e.reason) for e in entries] == [
+        (False, "driver label collides"), (False, "driver label collides"), (True, None)]

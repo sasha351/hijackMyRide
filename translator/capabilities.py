@@ -129,6 +129,9 @@ def _parse_block(block: str) -> PropertyConfig:
                 raise ValueError("non-finite scalar bound")
         area_id_text = match.group("id")
         area_id = int(area_id_text, 16) if area_id_text.startswith("0x") else int(area_id_text)
+        parts = match.group("name").split("|")
+        if len(set(parts)) != len(parts) or ("GLOBAL" in parts and (len(parts) > 1 or area_id != 0)):
+            raise ValueError("malformed area name: duplicate parts or misused GLOBAL")
         areas.append(AreaConfig(match.group("name"), area_id, area_access, minimum, maximum))
     if len({a.area_id for a in areas}) != len(areas):
         raise ValueError("duplicate property-area identity within block")
@@ -166,3 +169,40 @@ def get_property_configs(serial: str) -> tuple[str, list[PropertyConfig], list[C
     raw = get_property_config_dump(serial)
     configs, failures = parse_property_configs(raw)
     return raw, configs, failures
+
+
+_ENUM_AREA = (r"VehicleAreaConfig\{areaId: (\d+), minInt32Value: -?\d+, maxInt32Value: -?\d+, "
+              r"minInt64Value: -?\d+, maxInt64Value: -?\d+, minFloatValue: -?[\d.]+, maxFloatValue: -?[\d.]+, "
+              r"supportedEnumValues: (null|\[(?:-?\d+(?:, -?\d+)*)?\]), access: \d+, "
+              r"supportVariableUpdateRate: (?:true|false)\}")
+_ENUM_LINE = re.compile(r"^\s*VehiclePropConfig\{prop: (\d+), access: \d+, changeMode: \d+, areaConfigs: "
+                        rf"\[((?:{_ENUM_AREA})(?:, {_ENUM_AREA})*)?\], configArray: \[[^\]]*\], configString: [^,]*, "
+                        r"minSampleRate: [-\d.]+, maxSampleRate: [-\d.]+\}\s*$")
+
+
+def parse_supported_enum_values(text: str) -> tuple[dict[tuple[int, int], tuple[int, ...] | None], list[ConfigFailure]]:
+    """Parse `dumpsys car_service` VehiclePropConfig lines into {(property ID, area ID): values or None (null)}.
+
+    Malformed lines and duplicate property-areas are reported as failures and left out of the mapping."""
+    found: dict[tuple[int, int], list] = {}
+    failures: list[ConfigFailure] = []
+    for line in text.splitlines():
+        if "VehiclePropConfig{" not in line:
+            continue
+        match = _ENUM_LINE.match(line)
+        if not match:
+            failures.append(ConfigFailure(line.strip()[:60], "malformed VehiclePropConfig line"))
+            continue
+        for area, raw in re.findall(_ENUM_AREA, match.group(2) or ""):
+            values = None if raw == "null" else tuple(int(v) for v in raw[1:-1].split(", ") if v)
+            found.setdefault((int(match.group(1)), int(area)), []).append(values)
+    mapping = {}
+    for (prop, area), entries in found.items():
+        values = entries[0]
+        if len(entries) > 1:
+            failures.append(ConfigFailure(f"{prop}@{area}", "duplicate property-area identity"))
+        elif values is not None and len(set(values)) != len(values):
+            failures.append(ConfigFailure(f"{prop}@{area}", "duplicate supported enum value"))
+        else:
+            mapping[(prop, area)] = values
+    return mapping, failures

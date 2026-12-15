@@ -1,5 +1,5 @@
 {
-  "source": "AOSP Android 15 tag android-15.0.0_r1, hardware/interfaces/automotive/vehicle/aidl_property/android/hardware/automotive/vehicle/VehicleProperty.aidl and its enum .aidl files; property IDs computed from the AIDL expressions and matched against the live API 35 IDs; configArray choices per AIDL docs and HalPropConfig.CONFIG_ARRAY_DEFINES_SUPPORTED_ENUM_VALUES; TEST_* entries are sanitized fixture metadata",
+  "source": "AOSP Android 15 tag android-15.0.0_r1, hardware/interfaces/automotive/vehicle/aidl_property/android/hardware/automotive/vehicle/VehicleProperty.aidl and its enum .aidl files; property IDs computed from the AIDL expressions and matched against the live API 35 IDs; configArray choices per AIDL docs and HalPropConfig.CONFIG_ARRAY_DEFINES_SUPPORTED_ENUM_VALUES; TEST_* entries are sanitized fixture metadata; *_MOVE entries are disabled (a non-zero value starts motion, so writing back the original 0 does not restore position); WINDSHIELD_WIPERS_SWITCH omits MIST (single wipe that returns to OFF, not a persistent switch state)",
   "properties": {
     "HVAC_TEMPERATURE_SET": {
       "property_id": "0x15600503",
@@ -277,8 +277,7 @@
     },
     "STEERING_WHEEL_DEPTH_MOVE": {
       "property_id": "0x11400be1",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "STEERING_WHEEL_HEIGHT_POS": {
       "property_id": "0x11400be2",
@@ -287,8 +286,7 @@
     },
     "STEERING_WHEEL_HEIGHT_MOVE": {
       "property_id": "0x11400be3",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "HEADLIGHTS_SWITCH": {
       "property_id": "0x11400e10",
@@ -428,7 +426,8 @@
       "property_id": "0x11401014",
       "value_kind": "enum",
       "unit": "MILLI_SECS",
-      "choices_from": "config_array"
+      "choices_from": "config_array",
+      "choice_names": "number_and_unit"
     },
     "HVAC_DEFROSTER": {
       "property_id": "0x13200504",
@@ -452,8 +451,7 @@
     },
     "WINDOW_MOVE": {
       "property_id": "0x13400bc1",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "WINDSHIELD_WIPERS_SWITCH": {
       "property_id": "0x13400bc7",
@@ -461,7 +459,6 @@
       "unit": "ENUM",
       "allowed_values": [
         1,
-        2,
         3,
         4,
         5,
@@ -477,7 +474,6 @@
       ],
       "value_names": [
         "OFF",
-        "MIST",
         "INTERMITTENT_LEVEL_1",
         "INTERMITTENT_LEVEL_2",
         "INTERMITTENT_LEVEL_3",
@@ -514,8 +510,7 @@
     },
     "MIRROR_Z_MOVE": {
       "property_id": "0x14400b41",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "MIRROR_Y_POS": {
       "property_id": "0x14400b42",
@@ -524,8 +519,7 @@
     },
     "MIRROR_Y_MOVE": {
       "property_id": "0x14400b43",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "HVAC_AC_ON": {
       "property_id": "0x15200505",
@@ -629,8 +623,7 @@
     },
     "SEAT_BELT_HEIGHT_MOVE": {
       "property_id": "0x15400b84",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_FORE_AFT_POS": {
       "property_id": "0x15400b85",
@@ -639,8 +632,7 @@
     },
     "SEAT_FORE_AFT_MOVE": {
       "property_id": "0x15400b86",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_BACKREST_ANGLE_1_POS": {
       "property_id": "0x15400b87",
@@ -649,8 +641,7 @@
     },
     "SEAT_BACKREST_ANGLE_1_MOVE": {
       "property_id": "0x15400b88",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_HEIGHT_POS": {
       "property_id": "0x15400b8b",
@@ -659,8 +650,7 @@
     },
     "SEAT_HEIGHT_MOVE": {
       "property_id": "0x15400b8c",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_DEPTH_POS": {
       "property_id": "0x15400b8d",
@@ -669,8 +659,7 @@
     },
     "SEAT_DEPTH_MOVE": {
       "property_id": "0x15400b8e",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_TILT_POS": {
       "property_id": "0x15400b8f",
@@ -679,8 +668,7 @@
     },
     "SEAT_TILT_MOVE": {
       "property_id": "0x15400b90",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_LUMBAR_FORE_AFT_POS": {
       "property_id": "0x15400b91",
@@ -689,8 +677,7 @@
     },
     "SEAT_LUMBAR_FORE_AFT_MOVE": {
       "property_id": "0x15400b92",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_LUMBAR_SIDE_SUPPORT_POS": {
       "property_id": "0x15400b93",
@@ -699,13 +686,11 @@
     },
     "SEAT_LUMBAR_SIDE_SUPPORT_MOVE": {
       "property_id": "0x15400b94",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_HEADREST_HEIGHT_MOVE": {
       "property_id": "0x15400b96",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_HEADREST_ANGLE_POS": {
       "property_id": "0x15400b97",
@@ -714,8 +699,7 @@
     },
     "SEAT_HEADREST_ANGLE_MOVE": {
       "property_id": "0x15400b98",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_HEADREST_FORE_AFT_POS": {
       "property_id": "0x15400b99",
@@ -724,8 +708,7 @@
     },
     "SEAT_HEADREST_FORE_AFT_MOVE": {
       "property_id": "0x15400b9a",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_FOOTWELL_LIGHTS_SWITCH": {
       "property_id": "0x15400b9c",
@@ -751,8 +734,7 @@
     },
     "SEAT_CUSHION_SIDE_SUPPORT_MOVE": {
       "property_id": "0x15400ba0",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_LUMBAR_VERTICAL_POS": {
       "property_id": "0x15400ba1",
@@ -761,8 +743,7 @@
     },
     "SEAT_LUMBAR_VERTICAL_MOVE": {
       "property_id": "0x15400ba2",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "SEAT_WALK_IN_POS": {
       "property_id": "0x15400ba3",
@@ -813,8 +794,7 @@
     },
     "DOOR_MOVE": {
       "property_id": "0x16400b01",
-      "value_kind": "integer",
-      "unit": "RELATIVE"
+      "disabled_reason": "motion command has no verified restoration path"
     },
     "TEST_INT": {
       "property_id": "0x12345678",

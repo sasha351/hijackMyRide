@@ -40,6 +40,13 @@ def enum_descriptor():
     )
 
 
+def enum_dump(values, prop=0x12345675):
+    return ("  VehiclePropConfig{prop: %d, access: 3, changeMode: 1, areaConfigs: [VehicleAreaConfig{areaId: 0, "
+            "minInt32Value: 0, maxInt32Value: 0, minInt64Value: 0, maxInt64Value: 0, minFloatValue: 0.0, "
+            "maxFloatValue: 0.0, supportedEnumValues: %s, access: 3, supportVariableUpdateRate: true}], "
+            "configArray: [], configString: , minSampleRate: 0.0, maxSampleRate: 0.0}\n" % (prop, values))
+
+
 class Car:
     def __init__(self, *, enum=False):
         self.enum = enum
@@ -57,6 +64,7 @@ class Car:
         self.stationary_wrong_id = {}
         self.stationary_wrong_area = {}
         self.calls = []
+        self.dump = enum_dump("[0, 1]")
 
     @staticmethod
     def _line(name, property_id, value, *, status="AVAILABLE", area="GLOBAL", area_id=0):
@@ -71,6 +79,8 @@ class Car:
             return "feature:android.hardware.type.automotive\n"
         if tail[:3] == ["cmd", "car_service", "get-carpropertyconfig"]:
             return self.config
+        if tail == ["dumpsys", "car_service"]:
+            return self.dump
         if tail[:3] == ["cmd", "car_service", "get-property-value"]:
             name = tail[3]
             if self.fail_read and self.writes and name in {"TEST_FLOAT", "TEST_MODE"}:
@@ -181,11 +191,11 @@ def test_exposes_only_fixed_candidate_and_confirms_write_by_readback(car):
 
 
 @pytest.mark.parametrize("candidate,current,target,serialized", [
-    (ControlDescriptor("vhal:0x12345679@0x0", "set_test_boolean_a0", "Test Boolean (Global)",
+    (ControlDescriptor("vhal:0x12345679@0x0", "set_test_boolean_a0", "Test Boolean",
                        "TEST_BOOLEAN", "0x12345679", "GLOBAL", 0, "vhal", "value", "boolean",
                        "BOOLEAN", None, None, None, None, "TEST_BOOLEAN@0", SOURCE, "0x12345679"),
      False, True, "true"),
-    (ControlDescriptor("vhal:0x12345678@0x0", "set_test_int_a0", "Test Int (Global)",
+    (ControlDescriptor("vhal:0x12345678@0x0", "set_test_int_a0", "Test Int",
                        "TEST_INT", "0x12345678", "GLOBAL", 0, "vhal", "value", "integer",
                        "COUNT", 0, 2, 1, None, "TEST_INT@0", SOURCE, "0x12345678"),
      1, 2, "2"),
@@ -302,7 +312,7 @@ def test_integer_candidate_accepts_matching_int64_live_type(car):
     car.enum = True
     candidate = replace(
         enum_descriptor(), candidate_id="vhal:0x12345676@0x0", tool_name="set_test_count_a0",
-        driver_label="Test Count (Global)", property_name="TEST_COUNT", property_id="0x12345676",
+        driver_label="Test Count", property_name="TEST_COUNT", property_id="0x12345676",
         value_kind="integer", unit="COUNT", step=1,
         allowed_values=None, observation_key="TEST_COUNT@0",
         metadata_property_id="0x12345676", value_names=None,
@@ -456,3 +466,19 @@ def test_enum_descriptor_shape_requires_names_and_consistent_bounds(car, changes
 def test_non_enum_descriptor_must_not_carry_value_names(car):
     translator = CandidateTranslator("emulator-5554", descriptor(value_names=("A", "B")))
     assert translator.discovery["validated"] is False
+
+
+@pytest.mark.parametrize("dump,validated", [
+    ("[0, 1]", True), ("null", True), ("[0]", False), ("[1, 5]", False), ("[]", False), (None, False),
+])
+def test_enum_revalidation_uses_the_live_supported_set(car, dump, validated):
+    car.enum = True
+    car.config = ENUM_CONFIG
+    car.dump = enum_dump(dump) if dump else "no config here\n"
+    translator = CandidateTranslator("emulator-5554", enum_descriptor())
+    assert translator.discovery["validated"] is validated, translator.discovery
+
+
+def test_non_enum_revalidation_never_reads_the_car_service_dump(car):
+    CandidateTranslator("emulator-5554", descriptor())
+    assert ["dumpsys", "car_service"] not in car.calls

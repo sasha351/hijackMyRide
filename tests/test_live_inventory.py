@@ -10,11 +10,14 @@ from assistant.candidate_translator import _validate_descriptor_shape
 from assistant.contract import Command, tool_definitions, validate_command
 from assistant.controls import _descriptor_value, build_vhal_inventory, capability_for, choose_distinct_value
 from translator import vehicle_adapter as va
-from translator.capabilities import parse_property_configs
+from translator.capabilities import parse_property_configs, parse_supported_enum_values
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures/capabilities"
 SCALARS = {"BOOLEAN", "INT32", "INT64", "FLOAT"}
-ENABLED_COUNT = 308
+ENABLED_COUNT = 226
+# Live supportedEnumValues in api35_vhal_supported_enums.txt: (0, 1, 256) = OFF, ON, AUTOMATIC (no DAYTIME_RUNNING).
+STEERING_WHEEL_LIGHTS = {0: "OFF", 1: "ON", 256: "AUTOMATIC"}
+FOOTWELL = {0x1: STEERING_WHEEL_LIGHTS, 0x4: STEERING_WHEEL_LIGHTS, 0x70: STEERING_WHEEL_LIGHTS}
 # Config blocks the strict parser may reject: INFO_DRIVER_SEAT prints "areaId:UNKNOWN" without an ID.
 ALLOWED_CONFIG_FAILURES = {"INFO_DRIVER_SEAT": "malformed area config: areaId:UNKNOWN"}
 
@@ -24,7 +27,9 @@ def replay():
     configs, failures = parse_property_configs((FIXTURES / "api35_vhal_configs.txt").read_text())
     values = va.parse_all((FIXTURES / "api35_vhal_values.txt").read_text())
     metadata = json.loads(candidate_translator._METADATA.read_text())
-    entries = build_vhal_inventory(configs, values, metadata)
+    supported, enum_failures = parse_supported_enum_values((FIXTURES / "api35_vhal_supported_enums.txt").read_text())
+    assert enum_failures == []
+    entries = build_vhal_inventory(configs, values, metadata, supported)
     return configs, failures, values, entries
 
 
@@ -88,7 +93,7 @@ def test_sample_descriptors(replay):
     lights = find(entries, "HEADLIGHTS_SWITCH", 0).descriptor
     assert (lights.minimum, lights.maximum, lights.allowed_values) == (None, None, (0, 1, 2, 256))
     assert lights.value_names == ("OFF", "ON", "DAYTIME_RUNNING", "AUTOMATIC")
-    assert lights.driver_label == "Headlights Switch (Global)"  # no metadata label: name-based fallback
+    assert lights.driver_label == "Headlights Switch"  # global: no area suffix
     defrost = find(entries, "HVAC_MAX_DEFROST_ON", 0x5)
     assert defrost.enabled, defrost.reason
     assert defrost.descriptor.area_name == "ROW_1_RIGHT|ROW_1_LEFT"
@@ -99,3 +104,30 @@ def test_sample_descriptors(replay):
     assert (airbag.value_kind, airbag.area_name) == ("boolean", "ROW_1_RIGHT")
     temp = find(entries, "HVAC_TEMPERATURE_SET", 0x1).descriptor
     assert (temp.minimum, temp.maximum, temp.step) == (16.0, 28.0, 0.5)
+
+
+def test_live_supported_enum_sets_narrow_the_documented_choices(replay):
+    entries = replay[3]
+
+    def sets(name, area_id):
+        descriptor = find(entries, name, area_id).descriptor
+        return dict(zip(descriptor.allowed_values, descriptor.value_names))
+
+    assert list(sets("WINDSHIELD_WIPERS_SWITCH", 2)) == [1, 3, 4, 8, 9, 13, 14]
+    assert list(sets("WINDSHIELD_WIPERS_SWITCH", 1)) == [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  # MIST removed
+    assert sets("STEERING_WHEEL_LIGHTS_SWITCH", 0) == STEERING_WHEEL_LIGHTS
+    assert sets("SEAT_FOOTWELL_LIGHTS_SWITCH", 0x1) == FOOTWELL[0x1]
+    assert sets("SEAT_FOOTWELL_LIGHTS_SWITCH", 0x4) == FOOTWELL[0x4]
+    assert sets("SEAT_FOOTWELL_LIGHTS_SWITCH", 0x70) == FOOTWELL[0x70]
+
+
+def test_motion_commands_are_disabled_with_the_documented_reason(replay):
+    moves = [e for e in replay[3] if e.property_name.endswith("_MOVE")]
+    assert len(moves) >= 19 and not any(e.enabled for e in moves)
+    assert {e.reason for e in moves} == {"motion command has no verified restoration path"}
+
+
+def test_global_labels_have_no_area_suffix_and_others_do(replay):
+    for entry in enabled(replay[3]):
+        label = entry.descriptor.driver_label
+        assert ("(" in label) == (entry.area_name != "GLOBAL"), label

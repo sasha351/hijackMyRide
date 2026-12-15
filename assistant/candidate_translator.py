@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from translator import vehicle_adapter as va
-from translator.capabilities import parse_property_configs
+from translator.capabilities import parse_property_configs, parse_supported_enum_values
 
 from .contract import Command, Result, tool_definitions, validate_command
 from .controls import ControlDescriptor, _descriptor_value, build_vhal_inventory, capability_for
@@ -139,7 +139,10 @@ def revalidate_vhal_descriptor(serial: str, descriptor: ControlDescriptor) -> Co
         raise va.AdapterError(f"pinned property metadata is unavailable: {exc}") from exc
     if not isinstance(metadata, Mapping):
         raise va.AdapterError("pinned property metadata must be a mapping")
-    entries = build_vhal_inventory([config], [observed], metadata)
+    supported = None
+    if descriptor.value_kind == "enum":
+        supported, _ = parse_supported_enum_values(va.adb_shell(["dumpsys", "car_service"], serial, timeout=30))
+    entries = build_vhal_inventory([config], [observed], metadata, supported)
     matches = [entry for entry in entries if entry.area_id == descriptor.area_id]
     if len(matches) != 1:
         raise va.AdapterError("fixed property-area is missing or ambiguous")

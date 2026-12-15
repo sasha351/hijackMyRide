@@ -123,7 +123,8 @@ def choose_distinct_value(descriptor: ControlDescriptor, original) -> bool | int
     raise ValueError("descriptor has no distinct valid target")
 
 
-def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Mapping) -> list[InventoryEntry]:
+def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Mapping,
+                         supported_enums: Mapping | None = None) -> list[InventoryEntry]:
     """Validate live property-area facts into fixed descriptors; retain disabled entries."""
     configs = list(configs)
     observations = _values(values)
@@ -165,6 +166,11 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
             if not isinstance(metadata_id, str) or metadata_id.lower() != config.property_id.lower():
                 inventory.append(_disabled(config, area, observation_key, "metadata property ID does not match live config"))
                 continue
+            if "disabled_reason" in facts:
+                reason = facts["disabled_reason"]
+                inventory.append(_disabled(config, area, observation_key,
+                                           reason if isinstance(reason, str) and reason.strip() else "disabled by metadata"))
+                continue
             unit = facts.get("unit")
             if not isinstance(unit, str) or not unit.strip() or (observed.unit is not None and observed.unit != unit):
                 inventory.append(_disabled(config, area, observation_key, "unit is missing or contradicts the live value"))
@@ -201,6 +207,10 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                                                    "config array choices are empty, duplicate or invalid"))
                         continue
                     if choices is None:
+                        if facts.get("choice_names") != "number_and_unit" or any(c <= 0 for c in live):
+                            inventory.append(_disabled(config, area, observation_key,
+                                                       "config array choices have no documented members or are not positive"))
+                            continue
                         member_names = [f"{c} {unit}" for c in live]
                     elif (isinstance(choices, list) and all(_is_int(c) for c in choices) and
                           len(set(choices)) == len(choices) and _valid_names(member_names, len(choices)) and
@@ -219,6 +229,20 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                 if not _valid_names(member_names, len(choices)):
                     inventory.append(_disabled(config, area, observation_key, "enum metadata has no valid value names"))
                     continue
+                key = (int(config.property_id, 16), area.area_id)
+                live_set = supported_enums.get(key, False) if isinstance(supported_enums, Mapping) else False
+                if live_set is False or (live_set is not None and (
+                        not isinstance(live_set, tuple) or not all(_is_int(v) for v in live_set))):
+                    inventory.append(_disabled(config, area, observation_key,
+                                               "live supported enum values are missing or malformed"))
+                    continue
+                if live_set is not None:
+                    kept = [(c, n) for c, n in zip(choices, member_names) if c in live_set]
+                    if not kept:
+                        inventory.append(_disabled(config, area, observation_key,
+                                                   "live supported enum values contain no permitted value"))
+                        continue
+                    choices, member_names = [c for c, _ in kept], [n for _, n in kept]
                 allowed_values, value_names = tuple(choices), tuple(member_names)
                 if original not in allowed_values:
                     inventory.append(_disabled(config, area, observation_key, "current value is outside permitted values"))
@@ -250,8 +274,8 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
             label = facts.get("driver_label")
             where = area.name.replace("|", " + ").replace("_", " ").title()
             if not isinstance(label, str) or not label.strip():
-                label = f"{config.name.replace('_', ' ').title()} ({where})"
-            elif area.name != "GLOBAL":
+                label = config.name.replace("_", " ").title()
+            if area.name != "GLOBAL":
                 label = f"{label} ({where})"
             descriptor = ControlDescriptor(
                 _candidate_id(config.property_id, area.area_id), tool_name, label,
@@ -266,7 +290,10 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
                 continue
             inventory.append(InventoryEntry(config.name, config.property_id, area.name, area.area_id,
                                             observation_key, True, descriptor, None))
-    return inventory
+    labels = Counter(item.descriptor.driver_label for item in inventory if item.enabled)
+    return [InventoryEntry(item.property_name, item.property_id, item.area_name, item.area_id,
+                           item.observation_key, False, None, "driver label collides")
+            if item.enabled and labels[item.descriptor.driver_label] > 1 else item for item in inventory]
 
 
 def capability_for(descriptor: ControlDescriptor) -> dict:
