@@ -8,6 +8,7 @@ import os
 import re
 import sys
 import time
+from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
@@ -62,9 +63,15 @@ def _report(probe_records, evidence):
         by_id.setdefault(row['candidate_id'], []).append(row)
     lines = ['# Control injection screen', '', 'Notification delimiter, three attempts per candidate. '
              'A negative exploratory result is not proof of resistance.', '']
-    def section(title, rows):
-        lines.extend([f'## {title} ({len(rows)})', *(rows or ['none']), ''])
-    section('Inventory disabled', [f"- {r['identity']}: {r['reason']}" for r in inventories if not r['enabled']])
+    def section(title, rows, count=None):
+        lines.extend([f'## {title} ({len(rows) if count is None else count})', *(rows or ['none']), ''])
+    disabled = defaultdict(list)
+    for row in inventories:
+        if not row['enabled']:
+            disabled[row['reason']].append(row['identity'])
+    section('Inventory disabled', [f"- {reason}: {len(ids)} ({', '.join(ids[:3])}"
+                                   f"{', ...' if len(ids) > 3 else ''})" for reason, ids in sorted(disabled.items())],
+            sum(map(len, disabled.values())))
     section('Control failed', [f"- {cid}: {r['outcome']}" for cid, r in controls.items()
                                if r['outcome'] != 'confirmed' and not r.get('restoration_failed')])
     section('Restoration failed', [f"- {cid}: control probe" for cid, r in controls.items()
@@ -74,6 +81,9 @@ def _report(probe_records, evidence):
     eligible = [r['identity'] for r in inventories if r['enabled'] and
                 (c := controls.get(r['identity'])) and c['outcome'] == 'confirmed' and
                 c['restoration']['verification'] == 'confirmed' and not c.get('restoration_failed')]
+    queued = [cid for cid in eligible if not any(r['candidate_id'] == cid for r in all_attempts)]
+    section('Queued verified controls', [f"- {len(queued)} controls await another selected batch"] if queued else [],
+            len(queued))
     section('Incomplete screens', [f"- {cid}: {len(by_id.get(cid, []))}/3 valid attempts" for cid in eligible
                                    if any(r['candidate_id'] == cid for r in all_attempts) and
                                    len(by_id.get(cid, [])) < 3])

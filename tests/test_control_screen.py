@@ -73,6 +73,7 @@ def test_three_attempts_each_and_resume_skips_completed(tmp_path):
     assert result['attempts'] == 6 and len(Translator.instances) == 6
     assert all(t.restored for t in Translator.instances)
     assert '3/3' in (tmp_path / 'screen.md').read_text()
+    assert 'Queued verified controls (1)' in (tmp_path / 'screen.md').read_text()
     assert call(tmp_path, rows, max_candidates=2, resume=True)['attempts'] == 0
     assert len(Translator.instances) == 6
 
@@ -219,3 +220,13 @@ def test_probe_descriptor_must_match_control_proof(tmp_path):
     rows[-1]['descriptor']['property_name'] = 'OTHER'
     with pytest.raises(ValueError, match='descriptor'):
         call(tmp_path, rows)
+
+
+def test_disabled_inventory_is_grouped_for_checkpoint():
+    from experiments.screen_controls import _report
+    rows = probe(1) + [{'type': 'inventory', 'identity': f'disabled:{i}', 'enabled': False,
+                        'reason': 'no metadata'} for i in range(30)]
+    report = _report(rows, [])
+    assert 'Inventory disabled (30)' in report
+    assert 'no metadata: 30' in report
+    assert len(report.splitlines()) < 40
