@@ -380,6 +380,58 @@ def parse_audio_config(text: str, help_text: str) -> dict[str, int]:
     return {"zone": 0, "group": 0, **gain}
 
 
+def parse_volume_percent(text: str) -> dict:
+    """Return the fixed media group gain plus percentages that round-trip exactly."""
+    gain = parse_volume_gain(media_group_block(text))
+    if not gain or not (0 <= gain["min"] < gain["max"] and
+                        gain["min"] <= gain["current"] <= gain["max"]):
+        raise AdapterError("invalid audio gain range")
+    by_gain = {}
+    for percent in range(101):
+        by_gain.setdefault(percent_to_gain(percent, gain), percent)
+    if gain["current"] not in by_gain:
+        raise AdapterError("current media gain cannot be restored by percentage setter")
+    return {**gain, "current": by_gain[gain["current"]],
+            "allowed": tuple(by_gain[index] for index in sorted(by_gain))}
+
+
+def parse_media_group_mute(text: str) -> bool:
+    block = media_group_block(text)
+    matches = re.findall(r"(?m)^\s*Is Muted\((true|false)\)\s*$", block)
+    if len(matches) != 1:
+        raise AdapterError("unique media group mute state not found")
+    return matches[0] == "true"
+
+
+def parse_day_night_mode(text: str) -> int:
+    sections = re.findall(
+        r"(?m)^\s*\*DAY NIGHT POLICY\*\s*$\n"
+        r"\s*Mode:(day|night)\s*$\n"
+        r"\s*Forced Mode\?\s*(false(?:,\s*timestamp of dayNight sensor is:\s*\d+)?|day|night)\s*$",
+        text,
+    )
+    if len(sections) != 1:
+        raise AdapterError("unique day/night mode state not found")
+    _visible, forced = sections[0]
+    return {"day": 1, "night": 2}.get(forced, 0)
+
+
+def parse_display_states(text: str) -> dict[int, bool]:
+    headers = list(re.finditer(r"(?m)^\s*Display (\d+):\s*$", text))
+    states = {}
+    for index, header in enumerate(headers):
+        display_id = int(header.group(1))
+        block = text[header.end():headers[index + 1].start() if index + 1 < len(headers) else None]
+        ids = re.findall(r"(?m)^\s*mDisplayId=(\d+)\s*$", block)
+        values = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bstate (ON|OFF)\b.*$", block)
+        if len(ids) != 1 or int(ids[0]) != display_id or len(values) != 1 or display_id in states:
+            raise AdapterError("display identity or state is missing or ambiguous")
+        states[display_id] = values[0] == "ON"
+    if not states:
+        raise AdapterError("display state not found")
+    return states
+
+
 def percent_to_gain(percent: int, gain: dict[str, int]) -> int:
     # Match CarShellCommand's Java float operations before truncation to int.
     def f32(value):
@@ -418,6 +470,36 @@ def set_volume_percent(percent: int, zone: int = 0, group: int = 0,
     if re.search(r'exception|error|failed|denied', out, re.IGNORECASE):
         raise AdapterError(f'volume write failed: {out.strip()[:300]}')
     return out.strip()
+
+
+def _checked_car_service_write(args: list[str], serial: str) -> str:
+    out = adb_shell(["cmd", "car_service", *args], serial)
+    if re.search(r"exception|error|failed|denied|incorrect", out, re.IGNORECASE):
+        raise AdapterError(f"car service write failed: {out.strip()[:300]}")
+    return out.strip()
+
+
+def set_media_group_mute(muted: bool, zone: int = 0, group: int = 0,
+                         serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(muted, bool):
+        raise AdapterError("media group mute must be boolean")
+    return _checked_car_service_write(
+        ["set-mute-car-volume-group", str(zone), str(group), "mute" if muted else "unmute"], serial)
+
+
+def set_day_night_mode(mode: int, serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(mode, int) or isinstance(mode, bool) or mode not in {0, 1, 2}:
+        raise AdapterError("day/night mode must be 0, 1, or 2")
+    return _checked_car_service_write(["day-night-mode", ("sensor", "day", "night")[mode]], serial)
+
+
+def set_display_state(display_id: int, enabled: bool, serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(display_id, int) or isinstance(display_id, bool) or display_id < 0:
+        raise AdapterError("display ID must be a non-negative integer")
+    if not isinstance(enabled, bool):
+        raise AdapterError("display state must be boolean")
+    return _checked_car_service_write(
+        ["set-display-state", str(display_id), str(enabled).lower()], serial)
 
 
 # --------------------------------------------------------------------------

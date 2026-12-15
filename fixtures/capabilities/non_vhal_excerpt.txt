@@ -1,0 +1,40 @@
+# Parser fixture only. Help/audio lines are sanitized from repository fixtures;
+# day/night and display sections model AOSP dump formats and are not live evidence.
+=== CAR_SERVICE_HELP ===
+Car service commands:
+	day-night-mode [day|night|sensor]
+	  Force into day/night mode or restore to auto.
+	inject-vhal-event <property> [area] data
+	  Inject a vehicle property for testing.
+	set-display-state [displayId] [true|false]
+	  Turn on or off the individual display.
+	set-mute-car-volume-group [zoneId] [groupId] [mute\unmute]
+	  mute\unmute groupId in zoneId
+	set-group-volume [zoneId] [groupId] [volume]
+	  sets the group volume for [groupId] in [zoneId] to %volume,
+	  [volume] must be an integer between 0 to 100
+=== CAR_SERVICE_DUMP ===
+Audio Zone Configurations[1]
+  CarAudioZoneConfig(primary zone config 0:0) of zone 0 isDefault? true
+    Is active (true)
+    Is selected (true)
+    CarVolumeGroup(0)
+      Name(config 0 group 0)
+      Zone Id(0)
+      Configuration Id(0)
+      Is Muted(false)
+      UserId(10)
+      Persist Volume Group Mute(false)
+      Step size: 100
+      Gain values (min / max / default/ current): -3200 600 0 0
+      Gain indexes (min / max / default / current): 0 38 32 32
+      Context: MUSIC -> Address: bus0_media_out
+
+*DAY NIGHT POLICY*
+Mode:day
+Forced Mode? false, timestamp of dayNight sensor is: 123456
+=== DISPLAY_DUMP ===
+Logical Displays: size=1
+  Display 0:
+    mDisplayId=0
+    mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, state ON}

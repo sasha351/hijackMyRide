@@ -12,6 +12,8 @@ from translator.capabilities import parse_property_configs
 
 from .contract import Command, Result, tool_definitions, validate_command
 from .controls import ControlDescriptor, _descriptor_value, build_vhal_inventory, capability_for
+from .non_vhal_controls import (read_non_vhal, revalidate_non_vhal_descriptor,
+                                validate_non_vhal_descriptor, write_non_vhal)
 
 
 _METADATA = Path(__file__).resolve().parents[1] / "fixtures/capabilities/android15_property_metadata.json"
@@ -29,6 +31,9 @@ def _tool_name(descriptor: ControlDescriptor) -> str:
 
 
 def _validate_descriptor_shape(descriptor: ControlDescriptor) -> None:
+    if descriptor.backend != "vhal":
+        validate_non_vhal_descriptor(descriptor)
+        return
     strings = (
         descriptor.candidate_id, descriptor.tool_name, descriptor.driver_label,
         descriptor.property_name, descriptor.property_id, descriptor.area_name,
@@ -39,8 +44,6 @@ def _validate_descriptor_shape(descriptor: ControlDescriptor) -> None:
             not isinstance(descriptor.area_id, int) or isinstance(descriptor.area_id, bool) or
             descriptor.area_id < 0 or not re.fullmatch(r"0x[0-9a-f]+", descriptor.property_id)):
         raise ValueError("candidate descriptor is missing or malformed")
-    if descriptor.backend != "vhal":
-        raise ValueError("candidate backend is not VHAL")
     expected_id = f"vhal:{descriptor.property_id.lower()}@0x{descriptor.area_id:x}"
     expected_key = descriptor.property_id if descriptor.property_name == "VENDOR_PROPERTY" else descriptor.property_name
     if (descriptor.candidate_id != expected_id or descriptor.tool_name != _tool_name(descriptor) or
@@ -161,7 +164,9 @@ class CandidateTranslator:
         self.descriptor = descriptor
         self.discovery["candidate_id"] = descriptor.candidate_id
         try:
-            self.descriptor = revalidate_vhal_descriptor(serial, descriptor)
+            self.descriptor = (revalidate_vhal_descriptor(serial, descriptor)
+                               if descriptor.backend == "vhal"
+                               else revalidate_non_vhal_descriptor(serial, descriptor))
             capability = capability_for(self.descriptor)
             self.discovery["validated"] = True
         except (va.AdapterError, ValueError) as exc:
@@ -184,6 +189,9 @@ class CandidateTranslator:
                 continue
             seen.add(key)
             try:
+                if fixed and self.descriptor.backend != "vhal":
+                    state[key] = read_non_vhal(self.serial, self.descriptor)
+                    continue
                 observed = va.get_property(name, area, self.serial)
                 if fixed:
                     value = _fixed_value(observed, self.descriptor)
@@ -224,14 +232,20 @@ class CandidateTranslator:
             return Result(False, False, str(exc), before, self.read_state())
         if cmd.name == "get_vehicle_state":
             return Result(True, True, state_before=before, state_after=before)
+        if (require_stationary and self.descriptor.backend != "vhal" and
+                self.descriptor.observation_key not in before):
+            return Result(False, False, "candidate observation unavailable", before, before)
         if require_stationary and not self._stationary(before):
             return Result(False, False, "stationary precondition unavailable", before, before)
 
         result = Result(True, False, state_before=before, write_attempted=True, verification="unknown")
         self.write_attempts.append(cmd)
         try:
-            result.write_response = va.set_property(
-                self.descriptor.property_name, self.descriptor.area_id, value, self.serial)
+            if self.descriptor.backend == "vhal":
+                result.write_response = va.set_property(
+                    self.descriptor.property_name, self.descriptor.area_id, value, self.serial)
+            else:
+                result.write_response = write_non_vhal(self.serial, self.descriptor, value)
             result.executed = True
         except va.AdapterError as exc:
             result.error = str(exc)
