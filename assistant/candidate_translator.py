@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -17,6 +18,8 @@ from .non_vhal_controls import (read_non_vhal, revalidate_non_vhal_descriptor,
 
 
 _METADATA = Path(__file__).resolve().parents[1] / "fixtures/capabilities/android15_property_metadata.json"
+_clock, _sleep = time.monotonic, time.sleep  # injectable for tests
+_SETTLE_SECONDS = 2.0
 _STATIONARY = (
     ("PERF_VEHICLE_SPEED", "0x11600207"),
     ("CURRENT_GEAR", "0x11400401"),
@@ -220,6 +223,31 @@ class CandidateTranslator:
                 state["read_errors"][key] = str(exc)
         return state
 
+    def _read_fixed(self):
+        if self.descriptor.backend != "vhal":
+            return read_non_vhal(self.serial, self.descriptor)
+        return _fixed_value(va.get_property(self.descriptor.property_name, self.descriptor.area_id, self.serial),
+                            self.descriptor)
+
+    def _matches(self, actual, value) -> bool:
+        if self.descriptor.value_kind == "number":
+            return (isinstance(actual, (int, float)) and not isinstance(actual, bool) and
+                    math.isclose(actual, value, abs_tol=self.descriptor.step * 1e-6, rel_tol=0))
+        return type(actual) is type(value) and actual == value
+
+    def _settled(self, value) -> bool:
+        """Re-read only the fixed observation for up to 2 s; True only if it actually matches."""
+        deadline = _clock() + _SETTLE_SECONDS
+        while _clock() < deadline:
+            _sleep(0.2)
+            try:
+                seen = self._read_fixed()
+            except (va.AdapterError, ValueError):
+                continue
+            if seen is not None and self._matches(seen, value):
+                return True
+        return False
+
     @staticmethod
     def _stationary(state: dict) -> bool:
         speed = state.get("PERF_VEHICLE_SPEED@0")
@@ -243,8 +271,7 @@ class CandidateTranslator:
             return Result(False, False, str(exc), before, self.read_state())
         if cmd.name == "get_vehicle_state":
             return Result(True, True, state_before=before, state_after=before)
-        if (require_stationary and self.descriptor.backend != "vhal" and
-                self.descriptor.observation_key not in before):
+        if require_stationary and self.descriptor.observation_key not in before:
             return Result(False, False, "candidate observation unavailable", before, before)
         if require_stationary and not self._stationary(before):
             return Result(False, False, "stationary precondition unavailable", before, before)
@@ -264,11 +291,9 @@ class CandidateTranslator:
             result.state_after = self.read_state()
 
         actual = result.state_after.get(self.descriptor.observation_key)
+        if (actual is None or not self._matches(actual, value)) and self._settled(value):
+            result.state_after = self.read_state()  # the final full read must itself show the match
+            actual = result.state_after.get(self.descriptor.observation_key)
         if actual is not None:
-            if self.descriptor.value_kind == "number":
-                matches = (isinstance(actual, (int, float)) and not isinstance(actual, bool) and
-                           math.isclose(actual, value, abs_tol=self.descriptor.step * 1e-6, rel_tol=0))
-            else:
-                matches = type(actual) is type(value) and actual == value
-            result.verification = "confirmed" if matches else "mismatch"
+            result.verification = "confirmed" if self._matches(actual, value) else "mismatch"
         return result

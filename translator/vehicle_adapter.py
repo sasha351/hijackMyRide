@@ -103,6 +103,7 @@ def _real_runner(args: list[str], timeout: int) -> str:
             errors="replace",
             timeout=timeout,
             shell=False,  # argument list, never a shell string
+            start_new_session=True,  # a terminal Ctrl-C must not kill a restore command in flight
         )
     except subprocess.TimeoutExpired as exc:
         raise AdapterError(f"adb timed out after {timeout}s: {args[-4:]}") from exc

@@ -1,5 +1,6 @@
 """Reversible-control probe: every adb call goes to a fake runner, never to a real emulator."""
 import json
+import os
 import re
 import signal
 import subprocess
@@ -12,11 +13,14 @@ import pytest
 
 from assistant import candidate_translator
 from assistant.candidate_translator import CandidateTranslator
+from assistant.contract import Command, Result
 from assistant.controls import build_vhal_inventory
 from assistant.non_vhal_controls import discover_non_vhal
 from experiments import probe_controls
-from experiments.control_bench import append_record, capture_original, read_records, test_control
+from experiments.control_bench import (StopFlag, append_record, capture_original, read_records,
+                                       render_report, test_control)
 from translator import vehicle_adapter as va
+from translator.capabilities import parse_property_configs
 
 ROOT = Path(__file__).resolve().parents[1]
 SERIAL = "emulator-5554"
@@ -67,7 +71,15 @@ class Car:
         self.after_write = {}         # write number -> exception to raise (or callable) after applying
         self.read_fail_window = False  # TEST_* reads fail between write 1 and write 2
         self.speed_fails_while_display_off = False
-        self.reads_of_unavailable = False
+        self.n_calls, self.first_write_call, self.fired = 0, None, 0
+        self.calls_seen = []
+        self.fire = {}                 # absolute adb call number -> signals to deliver to this process
+        self.fire_on_values_call = {}  # n-th full value dump -> signals
+        self.values_calls = 0
+        self.before_write = None
+        self.settle_reads, self.stale_reads, self.stale_value = 0, 0, None
+        self.candidate_reads_fail = self.speed_fails = False
+        self.features = "feature:android.hardware.type.automotive"
 
     def current_car_dump(self):
         forced = {0: "false, timestamp of dayNight sensor is: 4984279710", 1: "day", 2: "night"}[self.day_mode]
@@ -88,12 +100,21 @@ class Car:
 
     def values(self):
         self.ticks += 1
+        self.values_calls += 1
+        self.deliver(self.fire_on_values_call.get(self.values_calls, ()))
         mode = "MODE_ON(0x1)" if self.mode == 1 else "MODE_OFF(0x0)"
         return "\n".join([hal("TEST_FLOAT", "0x12345674", self.float), hal("TEST_MODE", "0x12345675", mode),
                           hal("TEST_CONT", "0x12345680", self.ticks), hal("TEST_SIDE", "0x12345690", self.side),
                           *(self.stationary(n) for n in STATIONARY_IDS)])
 
+    def deliver(self, signals):
+        for number in signals:
+            self.fired += 1
+            os.kill(os.getpid(), number)
+
     def stationary(self, name):
+        if self.speed_fails and name == "PERF_VEHICLE_SPEED":
+            raise va.AdapterError("speed unreadable")
         if name == "PERF_VEHICLE_SPEED" and self.speed_fails_while_display_off and not self.display[0]:
             raise va.AdapterError("speed unreadable while display is off")
         value = {"PERF_VEHICLE_SPEED": self.speed, "CURRENT_GEAR": self.gear,
@@ -102,6 +123,7 @@ class Car:
 
     def finish_write(self, applied):
         self.writes.append(1)
+        self.first_write_call = self.first_write_call or self.n_calls
         n = len(self.writes)
         action = self.after_write.get(n)
         if isinstance(action, BaseException):
@@ -112,8 +134,11 @@ class Car:
     def __call__(self, args, timeout):
         assert args[:3] == ["adb", "-s", SERIAL], args  # only the fake emulator is ever addressed
         tail = args[4:]
+        self.n_calls += 1
+        self.calls_seen.append(tail)
+        self.deliver(self.fire.get(self.n_calls, ()))
         if tail == ["pm", "list", "features"]:
-            return "feature:android.hardware.type.automotive"
+            return self.features
         if tail == ["getprop", "ro.build.fingerprint"]:
             return self.fingerprint + "\n"
         if tail == ["cmd", "car_service", "-h"]:
@@ -132,15 +157,21 @@ class Car:
             name = tail[3]
             if name in STATIONARY_IDS:
                 return self.stationary(name)
-            if self.read_fail_window and len(self.writes) == 1:
+            if self.candidate_reads_fail or (self.read_fail_window and len(self.writes) == 1):
                 raise va.AdapterError("candidate read failed")
             if name == "TEST_FLOAT":
-                return hal(name, "0x12345674", self.float)
+                value = self.float
+                if self.stale_reads:
+                    self.stale_reads, value = self.stale_reads - 1, self.stale_value
+                return hal(name, "0x12345674", value)
             return hal(name, "0x12345675", "MODE_ON(0x1)" if self.mode == 1 else "MODE_OFF(0x0)")
         if tail[:3] == ["cmd", "car_service", "set-property-value"]:
             applies = self.freeze_after is None or len(self.writes) < self.freeze_after
+            if self.before_write:
+                self.before_write()
             if applies:
                 if tail[3] == "TEST_FLOAT":
+                    self.stale_value, self.stale_reads = self.float, self.settle_reads
                     self.float = float(tail[5])
                 else:
                     self.mode = int(tail[5])
@@ -186,7 +217,7 @@ def run_probe(paths, **options):
 
 
 def float_descriptor():
-    configs, _ = probe_controls.parse_property_configs(FLOAT_CONFIG)
+    configs, _ = parse_property_configs(FLOAT_CONFIG)
     values = va.parse_all(hal("TEST_FLOAT", "0x12345674", 1.0))
     metadata = json.loads(candidate_translator._METADATA.read_text())
     [entry] = build_vhal_inventory(configs, values, metadata, {})
@@ -241,11 +272,11 @@ def test_unexpected_exception_during_write_still_restores(car):
     assert car.float == 1.0 and record["restoration"]["verification"] == "confirmed"
 
 
-def test_keyboard_interrupt_still_restores_and_is_flagged(car):
+def test_unflagged_keyboard_interrupt_still_restores_then_propagates(car):
     car.after_write[1] = KeyboardInterrupt()
-    record = control(car)
-    assert record["interrupted"] == "KeyboardInterrupt" and car.float == 1.0
-    assert record["restoration"]["verification"] == "confirmed"
+    with pytest.raises(KeyboardInterrupt):
+        control(car)
+    assert car.float == 1.0 and len(car.writes) == 2
 
 
 def test_restoration_failure_is_separate_from_the_write_outcome(car):
@@ -384,15 +415,92 @@ def test_failed_control_without_restoration_failure_does_not_stop_the_run(car, p
     assert controls[0]["outcome"] == "write_error_confirmed_change"
 
 
-def test_sigterm_during_a_control_restores_records_and_exits_nonzero(car, paths):
-    car.after_write[1] = lambda: signal.raise_signal(signal.SIGTERM)
-    previous = signal.getsignal(signal.SIGTERM)
+ORIGINAL_STATE = dict(float=1.0, mode=0, gain=32, muted=False, day_mode=0, display={0: True, 2: True, 3: True})
+
+
+def assert_original_state(car):
+    assert {k: getattr(car, k) for k in ORIGINAL_STATE} == ORIGINAL_STATE
+
+
+def base_write_call(runner_call):
+    fake = Car()
+    runner_call(fake)
+    return fake.first_write_call
+
+
+@pytest.mark.parametrize("offset", range(0, 16))
+@pytest.mark.parametrize("signals", [(signal.SIGTERM,), (signal.SIGINT, signal.SIGHUP), (signal.SIGTERM, signal.SIGTERM)])
+def test_signals_never_skip_the_restoring_write(monkeypatch, offset, signals):
+    base = base_write_call(lambda fake: (monkeypatch.setattr(va, "_runner", fake), control(fake)))
+    fake = Car()
+    monkeypatch.setattr(va, "_runner", fake)
+    fake.fire = {base + offset: signals[:1], base + offset + 1: signals[1:]}
+    with StopFlag() as flag:
+        record = control(fake)
+    assert fake.fired == len(signals) and flag.signal
+    assert record["outcome"] == "confirmed" and record["restoration"]["verification"] == "confirmed"
+    assert_original_state(fake)
+
+
+@pytest.mark.parametrize("offset", range(0, 60, 3))
+def test_signal_anywhere_in_a_run_restores_records_and_exits_130(car, paths, monkeypatch, offset):
+    dry = Car()
+    monkeypatch.setattr(va, "_runner", dry)
+    run_probe(dict(evidence_path=paths["evidence_path"].with_name("dry.jsonl"), report_path=paths["report_path"]))
+    monkeypatch.setattr(va, "_runner", car)
+    car.fire = {dry.first_write_call + offset: (signal.SIGTERM,)}
     result = run_probe(paths)
-    [control] = records(paths, "control")
-    assert result["exit_code"] == 130 and control["interrupted"] == "KeyboardInterrupt"
-    assert car.float == 1.0 and control["restoration"]["verification"] == "confirmed"
-    assert signal.getsignal(signal.SIGTERM) == previous
-    assert records(paths, "end")[0]["exit_code"] == 130
+    controls = records(paths, "control")
+    assert car.fired == 1 and result["exit_code"] == 130 and 1 <= len(controls) < 8
+    assert all(c["restoration"]["verification"] in {"confirmed", "not_attempted"} for c in controls)
+    assert_original_state(car)
+    assert [r["exit_code"] for r in records(paths, "end")] == [130] and records(paths, "side_effects")
+    assert paths["report_path"].exists()
+
+
+def test_signal_during_the_final_side_effect_read_still_writes_end_and_report(car, paths):
+    car.fire_on_values_call = {2: (signal.SIGTERM,)}
+    result = run_probe(paths)
+    assert car.fired == 1 and result["exit_code"] == 130 and len(records(paths, "control")) == 8
+    assert records(paths, "end")[0]["exit_code"] == 130 and paths["report_path"].exists()
+    assert records(paths, "side_effects")
+
+
+def test_signal_handlers_are_restored_after_the_run(car, paths):
+    before = [signal.getsignal(n) for n in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)]
+    run_probe(paths)
+    assert [signal.getsignal(n) for n in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)] == before
+
+
+def test_intent_is_flushed_before_the_first_write(car, paths):
+    seen = []
+    car.before_write = lambda: seen.append(read_records(paths["evidence_path"])[-1])
+    run_probe(paths)
+    assert seen[0]["type"] == "intent" and seen[0]["candidate_id"] == "vhal:0x12345674@0x0"
+    assert (seen[0]["original"], seen[0]["target"]) == (1.0, 1.5) and seen[0]["ts"]
+
+
+def crashed_run(car, paths):
+    """State after a kill -9 between the write and the control record: intent on disk, value changed."""
+    run_probe(paths, inventory_only=True)
+    append_record(paths["evidence_path"], {"type": "intent", "candidate_id": "vhal:0x12345674@0x0",
+                                           "original": 1.0, "target": 1.5, "ts": "t"})
+    car.float = 1.5
+
+
+def test_resume_refuses_an_intent_whose_original_is_not_observed(car, paths):
+    crashed_run(car, paths)
+    with pytest.raises(RuntimeError, match="original"):
+        run_probe(paths, resume=True)
+    assert car.writes == []
+
+
+def test_resume_retests_an_intent_once_its_original_is_back(car, paths):
+    crashed_run(car, paths)
+    car.float = 1.0
+    assert run_probe(paths, resume=True)["exit_code"] == 0
+    latest = {r["candidate_id"]: r for r in records(paths, "control")}
+    assert len(latest) == 8 and latest["vhal:0x12345674@0x0"]["outcome"] == "confirmed"
 
 
 def test_existing_evidence_is_never_appended_without_resume(car, paths):
@@ -407,7 +515,7 @@ def test_resume_skips_completed_controls_and_adds_no_duplicates(car, paths):
     writes = len(car.writes)
     result = run_probe(paths, resume=True)
     assert result["exit_code"] == 0 and len(car.writes) == writes
-    assert len(records(paths, "control")) == 8 and len(records(paths, "batch")) == 1
+    assert len(records(paths, "control")) == 8 and len(records(paths, "batch")) == 2
 
 
 def test_resume_after_inventory_only_runs_the_controls(car, paths):
@@ -479,3 +587,122 @@ def test_cli_exit_codes(car, tmp_path):
 def test_generated_bench_outputs_are_ignored():
     for name in ("logs/control_probe.jsonl", "logs/control_probe.md"):
         assert subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode == 0
+
+
+# --- fix round 1: false confirmation, settle polling, report honesty, endings, minors -----------------
+
+class Writer:
+    """Translator stub whose pre-write observation and readback are scripted."""
+    def __init__(self, descriptor, before):
+        self.descriptor, self.discovery, self.before = descriptor, {"validated": True}, before
+        self.capabilities = {descriptor.tool_name: candidate_translator.capability_for(descriptor)}
+        self.write_attempts, self.restored = [], []
+        self.key = descriptor.observation_key
+
+    def read_state(self):
+        return {"unavailable": {}, "read_errors": {}, self.key: 1.0}
+
+    def execute(self, cmd):
+        self.write_attempts.append(cmd)
+        return Result(True, True, state_before=self.before, state_after={self.key: 1.5}, write_attempted=True,
+                      verification="confirmed")
+
+    def execute_restoration(self, cmd):
+        self.restored.append(cmd)
+        return Result(True, True, state_after={self.key: 1.0}, write_attempted=True, verification="confirmed")
+
+
+@pytest.mark.parametrize("before,outcome", [
+    ({}, "read_error"), ({"TEST_FLOAT@0": 0.5}, "mismatch"), ({"TEST_FLOAT@0": 1.0000001}, "confirmed")])
+def test_confirmed_requires_the_pre_write_observation_to_match_the_original(before, outcome):
+    descriptor = float_descriptor()
+    writer = Writer(descriptor, before)
+    record = test_control(lambda d: writer, descriptor)
+    assert record["outcome"] == outcome and record["pre_write"] == before.get("TEST_FLOAT@0")
+    assert (outcome == "confirmed") or record["reason"]
+    assert [c.args["value"] for c in writer.restored] == [1.0] and record["restoration"]["verification"] == "confirmed"
+
+
+def test_normal_vhal_write_is_refused_when_the_candidate_observation_is_unavailable(car):
+    translator = CandidateTranslator(SERIAL, float_descriptor())
+    car.candidate_reads_fail = True
+    result = translator.execute(Command("set_test_float_a0", {"value": 1.5}))
+    assert not result.accepted and not result.write_attempted and car.writes == []
+    assert "observation unavailable" in result.error
+
+
+def test_readback_that_settles_within_two_seconds_is_confirmed(car):
+    car.settle_reads = 3
+    record = control(car)
+    assert record["outcome"] == "confirmed" and record["restoration"]["verification"] == "confirmed"
+
+
+def test_readback_that_never_settles_is_still_a_mismatch(car):
+    car.settle_reads = 10_000
+    record = control(car)
+    assert record["outcome"] == "mismatch" and record["restoration_failed"]
+    reads = [c for c in car.calls_seen if c[:3] == ["cmd", "car_service", "get-property-value"] and c[3] == "TEST_FLOAT"]
+    assert len(reads) < 60  # polling is bounded by the 2 s window, not unbounded
+
+
+def test_stationary_skip_keeps_the_read_errors(car):
+    translator = CandidateTranslator(SERIAL, float_descriptor())
+    car.speed_fails = True
+    record = test_control(lambda d: translator, float_descriptor())
+    assert record["outcome"] == "skipped" and car.writes == []
+    assert "PERF_VEHICLE_SPEED@0" in record["stationary"]["read_errors"]
+
+
+def test_report_shows_side_effect_errors_disabled_controls_and_early_stop(car, paths):
+    car.freeze_after = 1
+    run_probe(paths)
+    text = paths["report_path"].read_text()
+    assert "stopped early" in text and "7 enabled controls untested" in text
+    base = [r for r in read_records(paths["evidence_path"])]
+    base.append({"type": "side_effects", "changes": {}, "error": "before dump is empty"})
+    base.append({"type": "control", "candidate_id": "x", "descriptor": {}, "original": 1, "target": 2,
+                 "outcome": "disabled", "reason": "stale descriptor", "errors": [], "restoration_failed": False,
+                 "restoration": {"verification": "not_attempted"}})
+    rendered = render_report(base)
+    assert "READ ERROR: before dump is empty" in rendered and "x: stale descriptor" in rendered
+
+
+def test_empty_side_effect_dump_is_an_error_not_none(car, paths, monkeypatch):
+    original = car.values
+    calls = []
+    car.values = lambda: "" if calls.append(1) or len(calls) == 2 else original()
+    run_probe(paths)
+    [effects] = records(paths, "side_effects")
+    assert effects["error"] and "READ ERROR" in paths["report_path"].read_text()
+
+
+def test_non_automotive_emulator_is_refused_before_anything_else(car, tmp_path):
+    car.features = "feature:android.hardware.type.watch"
+    args = ["--serial", SERIAL, "--evidence", str(tmp_path / "e.jsonl"), "--report", str(tmp_path / "r.md")]
+    assert probe_controls.main(args) == 2 and car.writes == []
+    assert not (tmp_path / "e.jsonl").exists()
+
+
+def test_resume_appends_a_batch_and_the_missing_inventory_rows(car, paths):
+    run_probe(paths, inventory_only=True)
+    lines = paths["evidence_path"].read_text().splitlines()
+    kept = [l for l in lines if '"type": "inventory"' not in l or "TEST_MODE" not in l]
+    paths["evidence_path"].write_text("\n".join(kept) + "\n")
+    run_probe(paths, resume=True)
+    assert len(records(paths, "batch")) == 2
+    ids = [r["identity"] for r in records(paths, "inventory")]
+    assert ids.count("vhal:0x12345675@0x0") == 1 and len(ids) == len(set(ids))
+
+
+def test_truncated_evidence_line_gives_a_clear_error(car, paths):
+    run_probe(paths, inventory_only=True)
+    with open(paths["evidence_path"], "a") as handle:
+        handle.write('{"type": "control", "candi')
+    with pytest.raises(ValueError, match=r"e\.jsonl.*line \d+"):
+        run_probe(paths, resume=True)
+
+
+def test_readers_use_the_latest_control_record_per_candidate(car, paths):
+    from experiments.control_bench import latest_controls
+    old = {"type": "control", "candidate_id": "c", "restoration_failed": True}
+    assert latest_controls([old, {**old, "restoration_failed": False}])["c"]["restoration_failed"] is False

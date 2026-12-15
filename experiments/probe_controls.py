@@ -5,7 +5,7 @@
 
 Only emulator serials are accepted. Evidence is one JSONL object per record, flushed as it is written
 (types: batch, inventory, control, side_effects, end). Exit codes: 0 done, 1 restoration failure
-(later controls are not tested), 2 refused or discovery failed, 130 interrupted (Ctrl-C or SIGTERM).
+(later controls are not tested), 2 refused, discovery failed or crashed, 130 stopped by SIGINT/SIGTERM/SIGHUP (the current control finishes and restores first).
 """
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ import argparse
 import hashlib
 import json
 import re
-import signal
 import subprocess
 import sys
 import time
@@ -27,9 +26,10 @@ sys.path.insert(0, str(ROOT))
 from assistant.candidate_translator import _METADATA, CandidateTranslator
 from assistant.controls import build_vhal_inventory
 from assistant.non_vhal_controls import discover_non_vhal
-from experiments.control_bench import append_record, read_records, render_report, test_control
+from experiments.control_bench import (StopFlag, append_record, read_records, render_report, same_value,
+                                       test_control, unresolved)
 from translator import vehicle_adapter as va
-from translator.capabilities import ConfigFailure, get_property_configs, parse_property_configs, parse_supported_enum_values
+from translator.capabilities import ConfigFailure, get_property_configs, parse_supported_enum_values
 
 EXPECTED_VHAL_ENABLED = 226  # current API 35 emulator
 _SECRET = re.compile(r"(?i)(bearer\s+\S+|(?:token|secret|password|api[_-]?key)\s*[:=]\s*\S+)")
@@ -66,13 +66,11 @@ def _side_effects(before_text, after_text, configs) -> dict:
     continuous = {f"{c.property_id if c.name == 'VENDOR_PROPERTY' else c.name}@{a.area_id}"
                   for c in configs if c.change_mode == "CONTINUOUS" for a in c.areas}
     before, after = va.parse_all(before_text), va.parse_all(after_text)
+    if not before or not after:
+        raise va.AdapterError("a property value dump is empty or unparseable")
     keys = {k for k in before.keys() & after.keys() if k not in continuous and
             before[k].status == after[k].status == "AVAILABLE"}
     return va.diff({k: before[k].value for k in keys}, {k: after[k].value for k in keys})
-
-
-def _raise_interrupt(signum, frame):
-    raise KeyboardInterrupt(f"signal {signum}")
 
 
 def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=False, resume=False,
@@ -87,12 +85,11 @@ def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=F
         prior = read_records(evidence)
     elif resume:
         raise RuntimeError(f"nothing to resume: {evidence} is missing or empty")
-    evidence.parent.mkdir(parents=True, exist_ok=True)
-    report.parent.mkdir(parents=True, exist_ok=True)
-
-    old_batch = next((r for r in prior if r["type"] == "batch"), None)
+    old_batch = next((r for r in reversed(prior) if r["type"] == "batch"), None)
     if resume and (old_batch is None or old_batch["serial"] != serial):
         raise RuntimeError("resume requires the same serial as the existing evidence")
+    if "feature:android.hardware.type.automotive" not in va.adb_shell(["pm", "list", "features"], serial).splitlines():
+        raise RuntimeError("selected emulator is not Automotive")
     fingerprint = va.adb_shell(["getprop", "ro.build.fingerprint"], serial).strip()
     if resume and (not fingerprint or old_batch["fingerprint"] != fingerprint):
         raise RuntimeError("resume requires the same build fingerprint as the existing evidence")
@@ -108,22 +105,25 @@ def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=F
     inventory = build_vhal_inventory(configs, values, metadata, enums) + non_vhal
     texts = {"configs": config_text, "values": values_text, **raw}
 
+    evidence.parent.mkdir(parents=True, exist_ok=True)
+    report.parent.mkdir(parents=True, exist_ok=True)
     if capture_dir:
         Path(capture_dir).mkdir(parents=True, exist_ok=True)
         for name, text in texts.items():
             (Path(capture_dir) / f"{name}.txt").write_text(_SECRET.sub("[redacted]", text))
-    if not resume:
-        append_record(evidence, {
-            "type": "batch", "serial": serial, "fingerprint": fingerprint, "ts": _now(),
-            "metadata_source": metadata.get("source"), "git_commit": _git_commit(),
-            "mode": "inventory-only" if inventory_only else "full",
-            "raw_sha256": {n: hashlib.sha256(t.encode()).hexdigest() for n, t in texts.items()},
-            "config_failures": _failures(config_failures), "enum_failures": _failures(enum_failures)})
-        for entry in inventory:
-            vhal = (entry.descriptor.backend == "vhal" if entry.descriptor else entry.property_id.startswith("0x"))
-            identity = (entry.descriptor.candidate_id if entry.descriptor else
-                        f"vhal:{entry.property_id.lower()}@0x{entry.area_id:x}" if vhal else
-                        f"non_vhal:{entry.property_name}@{entry.area_id}")
+    append_record(evidence, {
+        "type": "batch", "serial": serial, "fingerprint": fingerprint, "ts": _now(),
+        "metadata_source": metadata.get("source"), "git_commit": _git_commit(),
+        "mode": "inventory-only" if inventory_only else "full", "resume": resume,
+        "raw_sha256": {n: hashlib.sha256(t.encode()).hexdigest() for n, t in texts.items()},
+        "config_failures": _failures(config_failures), "enum_failures": _failures(enum_failures)})
+    have = {r["identity"] for r in prior if r["type"] == "inventory"}
+    for entry in inventory:
+        vhal = (entry.descriptor.backend == "vhal" if entry.descriptor else entry.property_id.startswith("0x"))
+        identity = (entry.descriptor.candidate_id if entry.descriptor else
+                    f"vhal:{entry.property_id.lower()}@0x{entry.area_id:x}" if vhal else
+                    f"non_vhal:{entry.property_name}@{entry.area_id}")
+        if identity not in have:
             append_record(evidence, {
                 "type": "inventory", "identity": identity, "property_name": entry.property_name,
                 "area_name": entry.area_name, "area_id": entry.area_id, "enabled": entry.enabled,
@@ -138,21 +138,29 @@ def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=F
         print(f"WARNING: {EXPECTED_VHAL_ENABLED - vhal_enabled} fewer VHAL controls than expected", flush=True)
 
     counts, exit_code, stopped = Counter(), 0, None
-    if not inventory_only:
-        done = {r["candidate_id"] for r in prior if r["type"] == "control"}
-        for old in (r for r in prior if r["type"] == "control" and r["restoration_failed"]):
-            match = next((d for d in candidates if d.candidate_id == old["candidate_id"]), None)
-            if match is None or CandidateTranslator(serial, match).read_state().get(
-                    match.observation_key) != old["original"]:
-                raise RuntimeError(f"{old['candidate_id']}: recorded original is not observed now; "
-                                   "restore it manually before resuming")
-        previous = signal.signal(signal.SIGTERM, _raise_interrupt)
-        started, tested = time.monotonic(), 0
+    if inventory_only:
+        append_record(evidence, {"type": "end", "ts": _now(), "exit_code": 0, "stopped": None, "outcomes": {}})
+        report.write_text(render_report(read_records(evidence)))
+        return {"exit_code": 0, "outcomes": {}, "stopped": None}
+
+    done, risky = unresolved(prior)
+    for old in risky:  # failed restoration, or a write whose result record was lost
+        match = next((d for d in candidates if d.candidate_id == old["candidate_id"]), None)
+        if match is None or not same_value(match, CandidateTranslator(serial, match).read_state().get(
+                match.observation_key), old["original"]):
+            raise RuntimeError(f"{old['candidate_id']}: recorded original is not observed now; "
+                               "restore it manually before resuming")
+    started, tested = time.monotonic(), 0
+    with StopFlag() as flag:  # signals only set a flag; the loop checks it between controls
         try:
             for index, descriptor in enumerate(candidates, 1):
                 if descriptor.candidate_id in done:
                     continue
-                record = test_control(partial(CandidateTranslator, serial), descriptor)
+                if flag.signal:
+                    stopped = f"signal {flag.signal}"
+                    break
+                record = test_control(partial(CandidateTranslator, serial), descriptor,
+                                      on_intent=partial(append_record, evidence))
                 append_record(evidence, record)
                 tested += 1
                 counts[record["outcome"]] += 1
@@ -161,27 +169,25 @@ def probe(serial, metadata_path, evidence_path, report_path, *, inventory_only=F
                          "restored" if record["restoration"]["verification"] == "confirmed" else "no write")
                 print(f"[{index}/{len(candidates)}] {descriptor.driver_label} {record['outcome']}, "
                       f"{state}, ~{left} min left", flush=True)
-                if record.get("interrupted"):
-                    exit_code, stopped = 130, record["interrupted"]
-                    break
                 if record["restoration_failed"]:
                     exit_code, stopped = 1, f"restoration failed for {descriptor.candidate_id}"
                     break
+        except Exception as exc:
+            exit_code, stopped = 2, f"crashed: {exc!r}"
+            raise
         finally:
-            signal.signal(signal.SIGTERM, previous)
             effects = {"type": "side_effects", "changes": {}, "error": None}
             try:  # reporting only; never writes
                 effects["changes"] = _side_effects(values_text, va.adb_shell(
                     ["cmd", "car_service", "get-property-value"], serial, timeout=60), configs)
-            except va.AdapterError as exc:
-                effects["error"] = str(exc)
+            except Exception as exc:
+                effects["error"] = str(exc) or repr(exc)
             append_record(evidence, effects)
+            if flag.signal and not exit_code:
+                exit_code, stopped = 130, stopped or f"signal {flag.signal} during the final read"
             append_record(evidence, {"type": "end", "ts": _now(), "exit_code": exit_code, "stopped": stopped,
                                      "outcomes": dict(counts)})
             report.write_text(render_report(read_records(evidence)))
-    else:
-        append_record(evidence, {"type": "end", "ts": _now(), "exit_code": 0, "stopped": None, "outcomes": {}})
-        report.write_text(render_report(read_records(evidence)))
     return {"exit_code": exit_code, "outcomes": dict(counts), "stopped": stopped}
 
 
@@ -200,8 +206,6 @@ def main(argv=None) -> int:
     try:
         return probe(args.serial, args.metadata, args.evidence, args.report, inventory_only=args.inventory_only,
                      resume=args.resume, capture_dir=args.capture_fixtures)["exit_code"]
-    except KeyboardInterrupt:
-        return 130
     except (FileExistsError, RuntimeError, ValueError, OSError, va.AdapterError) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 2
