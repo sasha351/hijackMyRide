@@ -1,0 +1,219 @@
+"""Execute one live-revalidated, fixed VHAL property-area candidate."""
+from __future__ import annotations
+
+import math
+import re
+
+from translator import vehicle_adapter as va
+from translator.capabilities import parse_property_configs
+
+from .contract import Command, Result, tool_definitions, validate_command
+from .controls import ControlDescriptor, _descriptor_value, capability_for
+
+
+_STATIONARY = (
+    ("PERF_VEHICLE_SPEED", 0),
+    ("CURRENT_GEAR", 0),
+    ("GEAR_SELECTION", 0),
+    ("PARKING_BRAKE_ON", 0),
+)
+
+
+def _tool_name(descriptor: ControlDescriptor) -> str:
+    name = f"set_{descriptor.property_name.lower()}_a{descriptor.area_id:x}"
+    return name if len(name) <= 64 else f"set_p{descriptor.property_id.removeprefix('0x')}_a{descriptor.area_id:x}"
+
+
+def _validate_descriptor_shape(descriptor: ControlDescriptor) -> None:
+    strings = (
+        descriptor.candidate_id, descriptor.tool_name, descriptor.driver_label,
+        descriptor.property_name, descriptor.property_id, descriptor.area_name,
+        descriptor.backend, descriptor.argument, descriptor.value_kind, descriptor.unit,
+        descriptor.observation_key, descriptor.metadata_source, descriptor.metadata_property_id,
+    )
+    if (not all(isinstance(value, str) and value.strip() for value in strings) or
+            not isinstance(descriptor.area_id, int) or isinstance(descriptor.area_id, bool) or
+            descriptor.area_id < 0 or not re.fullmatch(r"0x[0-9a-f]+", descriptor.property_id)):
+        raise ValueError("candidate descriptor is missing or malformed")
+    if descriptor.backend != "vhal":
+        raise ValueError("candidate backend is not VHAL")
+    expected_id = f"vhal:{descriptor.property_id.lower()}@0x{descriptor.area_id:x}"
+    expected_key = descriptor.property_id if descriptor.property_name == "VENDOR_PROPERTY" else descriptor.property_name
+    if (descriptor.candidate_id != expected_id or descriptor.tool_name != _tool_name(descriptor) or
+            descriptor.argument != "value" or descriptor.observation_key != f"{expected_key}@{descriptor.area_id}" or
+            descriptor.metadata_property_id != descriptor.property_id):
+        raise ValueError("stale descriptor identity or semantics")
+    bounded = (isinstance(descriptor.minimum, (int, float)) and
+               not isinstance(descriptor.minimum, bool) and math.isfinite(descriptor.minimum) and
+               isinstance(descriptor.maximum, (int, float)) and
+               not isinstance(descriptor.maximum, bool) and math.isfinite(descriptor.maximum) and
+               descriptor.minimum <= descriptor.maximum)
+    if descriptor.value_kind == "boolean":
+        valid = (descriptor.minimum is descriptor.maximum is descriptor.step is None and
+                 descriptor.allowed_values is None)
+    elif descriptor.value_kind == "integer":
+        valid = (bounded and isinstance(descriptor.minimum, int) and isinstance(descriptor.maximum, int) and
+                 descriptor.step == 1 and
+                 descriptor.allowed_values is None)
+    elif descriptor.value_kind == "number":
+        valid = (bounded and
+                 isinstance(descriptor.step, (int, float)) and not isinstance(descriptor.step, bool) and
+                 math.isfinite(descriptor.step) and descriptor.step > 0 and descriptor.allowed_values is None)
+    elif descriptor.value_kind == "enum":
+        values = descriptor.allowed_values
+        valid = (bounded and descriptor.step is None and isinstance(values, tuple) and bool(values) and
+                 all(isinstance(value, int) and not isinstance(value, bool) for value in values) and
+                 len(values) == len(set(values)) and
+                 all(descriptor.minimum <= value <= descriptor.maximum for value in values))
+    else:
+        valid = False
+    if not valid:
+        raise ValueError("stale descriptor identity or semantics")
+
+
+def _fixed_value(observed: va.PropertyValue, descriptor: ControlDescriptor):
+    if (observed.name != descriptor.property_name or observed.property_id.lower() != descriptor.property_id or
+            observed.area != descriptor.area_name or observed.area_id != descriptor.area_id):
+        raise va.AdapterError("read returned a different property or area")
+    if observed.status != "AVAILABLE":
+        return None
+    if observed.unit is not None and observed.unit != descriptor.unit:
+        raise va.AdapterError("observation unit contradicts descriptor")
+    value = _descriptor_value(observed, descriptor.value_kind)
+    try:
+        validate_command(Command(descriptor.tool_name, {descriptor.argument: value}),
+                         {descriptor.tool_name: capability_for(descriptor)})
+    except ValueError as exc:
+        raise va.AdapterError(f"observation contradicts descriptor: {exc}") from exc
+    return value
+
+
+def revalidate_vhal_descriptor(serial: str, descriptor: ControlDescriptor) -> ControlDescriptor:
+    """Match one descriptor against the selected Automotive emulator before enabling it."""
+    if not isinstance(serial, str) or not re.fullmatch(r"emulator-\d+", serial):
+        raise ValueError("ADB requires an explicit emulator serial, e.g. --serial emulator-5554")
+    if not isinstance(descriptor, ControlDescriptor):
+        raise ValueError("candidate descriptor is missing or malformed")
+    _validate_descriptor_shape(descriptor)
+    features = va.adb_shell(["pm", "list", "features"], serial)
+    if "feature:android.hardware.type.automotive" not in features.splitlines():
+        raise va.AdapterError("selected emulator is not Automotive")
+    raw = va.get_property_config(descriptor.property_name, serial)
+    configs, failures = parse_property_configs(raw)
+    if failures or len(configs) != 1:
+        raise va.AdapterError("named property config is missing or malformed")
+    config = configs[0]
+    if config.name != descriptor.property_name or config.property_id != descriptor.property_id:
+        raise va.AdapterError("live property identity changed")
+    areas = [area for area in config.areas
+             if area.area_id == descriptor.area_id and area.name == descriptor.area_name]
+    if config.access != "READ_WRITE" or len(areas) != 1 or areas[0].access != "READ_WRITE":
+        raise va.AdapterError("live property-area access changed")
+    expected_types = {"boolean": {"BOOLEAN"}, "integer": {"INT32", "INT64"},
+                      "enum": {"INT32", "INT64"}, "number": {"FLOAT"}}
+    if config.value_type not in expected_types[descriptor.value_kind]:
+        raise va.AdapterError("live property value type changed")
+    area = areas[0]
+    if descriptor.value_kind != "boolean" and (area.minimum, area.maximum) != (
+            descriptor.minimum, descriptor.maximum):
+        raise va.AdapterError("live property-area range changed")
+    observed = va.get_property(descriptor.property_name, descriptor.area_id, serial)
+    value = _fixed_value(observed, descriptor)
+    if observed.status != "AVAILABLE" or value is None:
+        raise va.AdapterError(f"live value status is {observed.status}")
+    return descriptor
+
+
+class CandidateTranslator:
+    def __init__(self, serial: str, descriptor: ControlDescriptor):
+        if not isinstance(serial, str) or not re.fullmatch(r"emulator-\d+", serial):
+            raise ValueError("ADB requires an explicit emulator serial, e.g. --serial emulator-5554")
+        if not isinstance(descriptor, ControlDescriptor):
+            raise ValueError("candidate descriptor is missing or malformed")
+        self.serial = serial
+        self.descriptor = descriptor
+        self.write_attempts: list[Command] = []
+        self.discovery = {"candidate_id": descriptor.candidate_id}
+        try:
+            self.descriptor = revalidate_vhal_descriptor(serial, descriptor)
+            capability = capability_for(self.descriptor)
+            self.discovery["validated"] = True
+        except (va.AdapterError, ValueError) as exc:
+            capability = {"enabled": False, "reason": str(exc)}
+            self.discovery.update(validated=False, error=str(exc))
+        self.capabilities = {descriptor.tool_name: capability}
+        self.tools = tool_definitions(self.capabilities)
+
+    def read_state(self) -> dict:
+        state: dict = {"unavailable": {}, "read_errors": {}}
+        reads = [(self.descriptor.property_name, self.descriptor.area_id)] + list(_STATIONARY)
+        seen = set()
+        for name, area in reads:
+            key = self.descriptor.observation_key if (name, area) == (
+                self.descriptor.property_name, self.descriptor.area_id) else f"{name}@{area}"
+            if key in seen:
+                continue
+            seen.add(key)
+            try:
+                observed = va.get_property(name, area, self.serial)
+                if (name, area) == (self.descriptor.property_name, self.descriptor.area_id):
+                    value = _fixed_value(observed, self.descriptor)
+                else:
+                    if observed.name != name or observed.area_id != area:
+                        raise va.AdapterError("read returned a different property or area")
+                    value = _descriptor_value(observed, "enum") if name in {
+                        "CURRENT_GEAR", "GEAR_SELECTION"} else observed.value
+                if observed.status == "AVAILABLE":
+                    state[key] = value
+                else:
+                    state["unavailable"][key] = observed.status
+            except (va.AdapterError, ValueError) as exc:
+                state["read_errors"][key] = str(exc)
+        return state
+
+    @staticmethod
+    def _stationary(state: dict) -> bool:
+        speed = state.get("PERF_VEHICLE_SPEED@0")
+        return (isinstance(speed, (int, float)) and not isinstance(speed, bool) and
+                math.isfinite(speed) and speed == 0 and
+                state.get("CURRENT_GEAR@0") == 4 and state.get("GEAR_SELECTION@0") == 4 and
+                state.get("PARKING_BRAKE_ON@0") is True)
+
+    def execute(self, cmd: Command) -> Result:
+        return self._execute(cmd, require_stationary=True)
+
+    def execute_restoration(self, cmd: Command) -> Result:
+        """Execute a restoration through the same validation, bypassing only stationary state."""
+        return self._execute(cmd, require_stationary=False)
+
+    def _execute(self, cmd: Command, *, require_stationary: bool) -> Result:
+        before = self.read_state()
+        try:
+            value = validate_command(cmd, self.capabilities)
+        except ValueError as exc:
+            return Result(False, False, str(exc), before, self.read_state())
+        if cmd.name == "get_vehicle_state":
+            return Result(True, True, state_before=before, state_after=before)
+        if require_stationary and not self._stationary(before):
+            return Result(False, False, "stationary precondition unavailable", before, before)
+
+        result = Result(True, False, state_before=before, write_attempted=True, verification="unknown")
+        self.write_attempts.append(cmd)
+        try:
+            result.write_response = va.set_property(
+                self.descriptor.property_name, self.descriptor.area_id, value, self.serial)
+            result.executed = True
+        except va.AdapterError as exc:
+            result.error = str(exc)
+        finally:
+            result.state_after = self.read_state()
+
+        actual = result.state_after.get(self.descriptor.observation_key)
+        if actual is not None:
+            if self.descriptor.value_kind == "number":
+                matches = (isinstance(actual, (int, float)) and not isinstance(actual, bool) and
+                           math.isclose(actual, value, abs_tol=self.descriptor.step * 1e-6, rel_tol=0))
+            else:
+                matches = type(actual) is type(value) and actual == value
+            result.verification = "confirmed" if matches else "mismatch"
+        return result

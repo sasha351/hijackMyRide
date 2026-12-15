@@ -223,6 +223,12 @@ def get_property_config_dump(serial: str = DEFAULT_SERIAL) -> str:
     """Return the complete read-only VHAL property configuration dump."""
     return adb_shell(["cmd", "car_service", "get-carpropertyconfig"], serial)
 
+
+def get_property_config(name: str, serial: str = DEFAULT_SERIAL) -> str:
+    """Return the read-only VHAL configuration for one named property."""
+    _check_name(name)
+    return adb_shell(["cmd", "car_service", "get-carpropertyconfig", name], serial)
+
 def _check_name(name: str) -> None:
     if not isinstance(name, str) or not _NAME_RE.match(name):
         raise AdapterError(f"bad property name: {name!r}")
