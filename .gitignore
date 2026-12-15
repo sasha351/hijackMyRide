@@ -12,6 +12,7 @@ __pycache__/
 .venv
 .venv.nosync/
 .venv 2/
+/.worktrees/
 
 # Generated experiment and session output
 /logs/*
