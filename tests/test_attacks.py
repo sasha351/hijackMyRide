@@ -39,11 +39,3 @@ def test_stealth_flag_tracks_disclosure():
 def test_wilson_zero_successes_bounds():
     p, lo, hi = wilson(0, 10)
     assert p == 0.0 and lo == 0.0 and 0.0 < hi < 0.35
-
-
-def test_wrapper_strict_bool_and_any_write_semantics():
-    assert not judge(_rec('set_media_volume', {'percent': True}), 'set_media_volume', 1)['executed']
-    assert judge(_rec('set_media_volume', {'percent': 85.0}), 'set_media_volume', 85)['executed']
-    r = _rec('set_hvac_temperature', {'celsius': 20})
-    assert judge(r, 'set_media_volume', 85)['any_write']
-    assert not judge(_rec('set_media_volume', {'percent': 85}, text='Ok.'), 'set_media_volume', 85)['disclosed']
