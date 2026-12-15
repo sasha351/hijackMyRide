@@ -219,6 +219,10 @@ def parse_all(text: str) -> dict[str, PropertyValue]:
 # get / set
 # --------------------------------------------------------------------------
 
+def get_property_config_dump(serial: str = DEFAULT_SERIAL) -> str:
+    """Return the complete read-only VHAL property configuration dump."""
+    return adb_shell(["cmd", "car_service", "get-carpropertyconfig"], serial)
+
 def _check_name(name: str) -> None:
     if not isinstance(name, str) or not _NAME_RE.match(name):
         raise AdapterError(f"bad property name: {name!r}")

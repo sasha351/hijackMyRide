@@ -1,0 +1,16 @@
+Property:HVAC_TEMPERATURE_SET(0x15600503), group:SYSTEM(0x10000000), areaType:SEAT(0x5000000), valueType:FLOAT(0x600000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[160, 280, 5, 608, 824, 9], minSampleRateHz:0.000000, maxSampleRateHz:0.000000
+        areaId:ROW_1_LEFT(0x1), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_1_RIGHT(0x4), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_LEFT(0x10), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_RIGHT(0x40), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+        areaId:ROW_2_CENTER(0x20), access:READ_WRITE(0x3), f min:16.000000, f max:28.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:TEST_INT(0x12345678), group:SYSTEM(0x10000000), areaType:GLOBAL(0x01000000), valueType:INT32(0x400000),
+    access:READ_WRITE(0x3), changeMode:ON_CHANGE(0x1), configArray:[7, 8, 9]
+        areaId:GLOBAL(0x0), access:READ_WRITE(0x3), f min:0.000000, f max:0.000000, i min:-5, i max:25, i64 min:0, i64 max:0
+Property:TEST_BOOLEAN(0x12345679), group:SYSTEM(0x10000000), areaType:GLOBAL(0x01000000), valueType:BOOLEAN(0x200000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[]
+        areaId:GLOBAL(0x0), access:READ(0x1), f min:0.000000, f max:0.000000, i min:0, i max:0, i64 min:0, i64 max:0
+Property:BROKEN_BLOCK(
+Property:TEST_AFTER_BROKEN(0x1234567a), group:SYSTEM(0x10000000), areaType:GLOBAL(0x01000000), valueType:INT32(0x400000),
+    access:READ(0x1), changeMode:STATIC(0x0), configArray:[]

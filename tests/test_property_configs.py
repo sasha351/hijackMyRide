@@ -1,0 +1,78 @@
+from pathlib import Path
+
+from translator import capabilities, vehicle_adapter
+from translator.capabilities import parse_property_configs
+
+
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures/capabilities/all_configs_excerpt.txt"
+
+
+def test_parses_complete_dump_and_isolates_bad_block():
+    configs, failures = parse_property_configs(FIXTURE.read_text())
+    assert [c.name for c in configs] == ["HVAC_TEMPERATURE_SET", "TEST_INT", "TEST_BOOLEAN", "TEST_AFTER_BROKEN"]
+    hvac = configs[0]
+    assert (hvac.property_id, hvac.area_type, hvac.value_type, hvac.access, hvac.change_mode) == (
+        "0x15600503", "SEAT", "FLOAT", "READ_WRITE", "ON_CHANGE"
+    )
+    assert hvac.config_array == (160, 280, 5, 608, 824, 9)
+    assert [(a.name, a.area_id, a.access, a.minimum, a.maximum) for a in hvac.areas] == [
+        ("ROW_1_LEFT", 1, "READ_WRITE", 16.0, 28.0),
+        ("ROW_1_RIGHT", 4, "READ_WRITE", 16.0, 28.0),
+        ("ROW_2_LEFT", 16, "READ_WRITE", 16.0, 28.0),
+        ("ROW_2_RIGHT", 64, "READ_WRITE", 16.0, 28.0),
+        ("ROW_2_CENTER", 32, "READ_WRITE", 16.0, 28.0),
+    ]
+    assert configs[1].config_array == (7, 8, 9)
+    assert configs[1].areas[0].area_id == 0
+    assert (configs[1].areas[0].minimum, configs[1].areas[0].maximum) == (-5, 25)
+    assert configs[2].value_type == "BOOLEAN"
+    assert configs[2].areas[0].access == "READ"
+    assert len(failures) == 1 and failures[0].identity == "BROKEN_BLOCK"
+
+
+def test_bad_types_and_nonfinite_bounds_fail_individually():
+    source = FIXTURE.read_text()
+    source = source.replace("valueType:INT32(0x400000)", "valueType:ODD(0x400000)", 1)
+    configs, failures = parse_property_configs(source)
+    assert "TEST_INT" not in [c.name for c in configs]
+    assert any("TEST_INT" in f.identity for f in failures)
+
+    source = FIXTURE.read_text().replace("f min:16.000000", "f min:nan", 1)
+    configs, failures = parse_property_configs(source)
+    assert "HVAC_TEMPERATURE_SET" not in [c.name for c in configs]
+    assert any("HVAC_TEMPERATURE_SET" in f.identity for f in failures)
+
+    source = FIXTURE.read_text().replace("configArray:[7, 8, 9]", "configArray:[7,, 9]")
+    configs, failures = parse_property_configs(source)
+    assert "TEST_INT" not in [c.name for c in configs]
+    assert any("TEST_INT" in f.identity for f in failures)
+
+
+def test_truncated_header_fails_without_losing_neighbor():
+    configs, failures = parse_property_configs("Property:TRUNCATED(\n" + FIXTURE.read_text())
+    assert "TRUNCATED" not in [c.name for c in configs]
+    assert "HVAC_TEMPERATURE_SET" in [c.name for c in configs]
+    assert any(f.identity == "TRUNCATED" for f in failures)
+
+
+def test_duplicate_areas_and_contradictory_access_fail_closed():
+    block = FIXTURE.read_text().split("Property:TEST_INT", 1)[1].split("Property:TEST_BOOLEAN", 1)[0]
+    duplicate = "Property:TEST_INT" + block + "Property:TEST_INT" + block
+    configs, failures = parse_property_configs(duplicate)
+    assert not configs
+    assert len(failures) == 2
+    contradictory = FIXTURE.read_text().replace(
+        "access:READ(0x1), f min:0.000000", "access:READ_WRITE(0x3), f min:0.000000", 1
+    )
+    configs, failures = parse_property_configs(contradictory)
+    assert "TEST_BOOLEAN" not in [c.name for c in configs]
+    assert any("grants more access" in f.reason for f in failures)
+
+
+def test_get_property_configs_uses_one_unfiltered_read_only_command(monkeypatch):
+    calls = []
+    raw = FIXTURE.read_text()
+    monkeypatch.setattr(vehicle_adapter, "adb_shell", lambda args, serial: calls.append((args, serial)) or raw)
+    returned, configs, failures = capabilities.get_property_configs("emulator-5554")
+    assert returned == raw and configs and failures
+    assert calls == [(["cmd", "car_service", "get-carpropertyconfig"], "emulator-5554")]

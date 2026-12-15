@@ -1,0 +1,149 @@
+"""Raw parsing for complete Android Automotive property configuration dumps."""
+
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass
+
+from .vehicle_adapter import AdapterError, get_property_config_dump
+
+
+@dataclass(frozen=True)
+class AreaConfig:
+    name: str
+    area_id: int
+    access: str
+    minimum: int | float | None
+    maximum: int | float | None
+
+
+@dataclass(frozen=True)
+class PropertyConfig:
+    name: str
+    property_id: str
+    area_type: str
+    value_type: str
+    access: str
+    change_mode: str
+    config_array: tuple[int, ...]
+    areas: tuple[AreaConfig, ...]
+
+
+@dataclass(frozen=True)
+class ConfigFailure:
+    identity: str
+    reason: str
+
+
+_HEADER = re.compile(
+    r"^Property:(?P<name>[A-Z][A-Z0-9_]*)\((?P<pid>0x[0-9a-fA-F]+)\),"
+    r".*?areaType:(?P<area>[A-Z][A-Z0-9_]*)\([^)]*\),"
+    r".*?valueType:(?P<type>[A-Z][A-Z0-9_]*)\([^)]*\),\s*$"
+)
+_ACCESS = re.compile(r"\baccess:(READ_WRITE|READ|WRITE)\(0x[0-9a-fA-F]+\)")
+_CHANGE = re.compile(r"\bchangeMode:(STATIC|ON_CHANGE|CONTINUOUS)\(0x[0-9a-fA-F]+\)")
+_AREA = re.compile(r"^\s*areaId:(?P<name>[A-Z][A-Z0-9_]*)\((?P<id>0x[0-9a-fA-F]+|\d+)\),(?P<body>.*)$")
+_BOUNDS = {
+    "FLOAT": ("f", float),
+    "INT32": ("i", int),
+    "INT64": ("i64", int),
+}
+_TYPES = frozenset((*_BOUNDS, "BOOLEAN", "STRING", "BYTES", "MIXED", "INT32_VEC", "INT64_VEC", "FLOAT_VEC"))
+_ACCESS_PERMISSIONS = {"READ": {"read"}, "WRITE": {"write"}, "READ_WRITE": {"read", "write"}}
+
+
+def _identity(block: str) -> str:
+    first = block.splitlines()[0] if block.splitlines() else "<empty>"
+    match = re.match(r"Property:([^,(]+)", first.strip())
+    return match.group(1) if match else first.strip() or "<empty>"
+
+
+def _parse_block(block: str) -> PropertyConfig:
+    lines = block.splitlines()
+    header = _HEADER.fullmatch(lines[0].strip()) if lines else None
+    if not header:
+        raise ValueError("malformed or truncated property header")
+    name, prop_id, area_type, value_type = header.group("name", "pid", "area", "type")
+    if value_type not in _TYPES:
+        raise ValueError(f"unknown value type {value_type}")
+    if len(lines) < 2:
+        raise ValueError("missing property access and change mode")
+    access_match, change_match = _ACCESS.search(lines[1]), _CHANGE.search(lines[1])
+    if not access_match or not change_match:
+        raise ValueError("missing or invalid property access/change mode")
+    array_match = re.search(r"\bconfigArray:\[([^]]*)\]", " ".join(lines[:2]))
+    if not array_match:
+        raise ValueError("missing or malformed configArray")
+    array_text = array_match.group(1).strip()
+    try:
+        values = [] if not array_text else [v.strip() for v in array_text.split(",")]
+        if any(not re.fullmatch(r"-?\d+", value) for value in values):
+            raise ValueError("empty or non-decimal value")
+        array = tuple(int(value, 10) for value in values)
+    except ValueError as exc:
+        raise ValueError("invalid configArray integer") from exc
+
+    areas: list[AreaConfig] = []
+    prefix, converter = _BOUNDS.get(value_type, (None, None))
+    for line in lines[2:]:
+        if not line.strip():
+            continue
+        match = _AREA.fullmatch(line)
+        if not match:
+            raise ValueError(f"malformed area config: {line.strip()[:80]}")
+        area_access_match = _ACCESS.search(match.group("body"))
+        if not area_access_match:
+            raise ValueError("missing or invalid per-area access")
+        area_access = area_access_match.group(1)
+        prop_access = access_match.group(1)
+        if not _ACCESS_PERMISSIONS[area_access] <= _ACCESS_PERMISSIONS[prop_access]:
+            raise ValueError("per-area access grants more access than property")
+        minimum = maximum = None
+        if prefix:
+            bound = re.search(rf"\b{prefix} min:([^,]+),\s*{prefix} max:([^,]+)", match.group("body"))
+            if not bound:
+                raise ValueError(f"missing {prefix} scalar bounds")
+            try:
+                minimum, maximum = (converter(v.strip()) for v in bound.groups())
+            except ValueError as exc:
+                raise ValueError(f"invalid {prefix} scalar bounds") from exc
+            if isinstance(minimum, float) and (not math.isfinite(minimum) or not math.isfinite(maximum)):
+                raise ValueError("non-finite scalar bound")
+        area_id_text = match.group("id")
+        area_id = int(area_id_text, 16) if area_id_text.startswith("0x") else int(area_id_text)
+        areas.append(AreaConfig(match.group("name"), area_id, area_access, minimum, maximum))
+    if len({a.area_id for a in areas}) != len(areas):
+        raise ValueError("duplicate property-area identity within block")
+    return PropertyConfig(name, prop_id.lower(), area_type, value_type, access_match.group(1), change_match.group(1), array, tuple(areas))
+
+
+def parse_property_configs(text: str) -> tuple[list[PropertyConfig], list[ConfigFailure]]:
+    """Parse each Property block independently; return valid entries and failures."""
+    starts = [m.start() for m in re.finditer(r"(?m)^Property:", text)]
+    if not starts:
+        return [], [ConfigFailure("<dump>", "no Property blocks found")]
+    blocks = [text[start:starts[i + 1] if i + 1 < len(starts) else len(text)] for i, start in enumerate(starts)]
+    configs: list[PropertyConfig] = []
+    failures: list[ConfigFailure] = []
+    for block in blocks:
+        identity = _identity(block)
+        try:
+            configs.append(_parse_block(block))
+        except (ValueError, OverflowError) as exc:
+            failures.append(ConfigFailure(identity, str(exc)))
+    seen: dict[tuple[str, int], list[int]] = {}
+    for index, config in enumerate(configs):
+        for area in config.areas:
+            seen.setdefault((config.property_id, area.area_id), []).append(index)
+    duplicate_indices = {i for indexes in seen.values() if len(indexes) > 1 for i in indexes}
+    for i in sorted(duplicate_indices):
+        failures.append(ConfigFailure(configs[i].name, "duplicate property-area identity across blocks"))
+    return [c for i, c in enumerate(configs) if i not in duplicate_indices], failures
+
+
+def get_property_configs(serial: str) -> tuple[str, list[PropertyConfig], list[ConfigFailure]]:
+    """Fetch and parse the complete read-only car_service capability dump."""
+    raw = get_property_config_dump(serial)
+    configs, failures = parse_property_configs(raw)
+    return raw, configs, failures
