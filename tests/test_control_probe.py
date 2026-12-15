@@ -61,6 +61,9 @@ class Car:
 
     def __init__(self):
         self.help, self.car_dump, self.display_dump = non_vhal_sections()
+        # The captured displays share group 0; give each its own so the write path is covered.
+        self.display_dump = (self.display_dump.replace("displayId 2, displayGroupId 0", "displayId 2, displayGroupId 1")
+                             .replace("displayId 3, displayGroupId 0", "displayId 3, displayGroupId 2"))
         self.gain, self.muted, self.day_mode = 32, False, 0
         self.display = {0: True, 2: True, 3: True}
         self.float, self.mode, self.side, self.ticks = 1.0, 0, 0, 0

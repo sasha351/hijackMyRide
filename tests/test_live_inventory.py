@@ -131,3 +131,10 @@ def test_global_labels_have_no_area_suffix_and_others_do(replay):
     for entry in enabled(replay[3]):
         label = entry.descriptor.driver_label
         assert ("(" in label) == (entry.area_name != "GLOBAL"), label
+
+
+def test_acronyms_stay_upper_case_in_fallback_labels(replay):
+    import re
+    labels = [entry.descriptor.driver_label for entry in enabled(replay[3])]
+    assert not [l for l in labels if re.search(r"\b(Hvac|Ev|Ac)\b", l)]
+    assert {"EV Stopping Mode", "HVAC Steering Wheel Heat"} & set(labels)

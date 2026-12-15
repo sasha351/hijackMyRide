@@ -187,8 +187,20 @@ def discover_non_vhal(serial: str) -> tuple[list[InventoryEntry], dict[str, str]
         if "display_dump" in errors:
             raise va.AdapterError(errors["display_dump"])
         states = va.parse_display_states(raw["display_dump"])
-        entries.extend(_entry(_descriptor("display_state", display_id=display_id))
-                       for display_id in states)
+        groups = va.parse_display_groups(raw["display_dump"])
+        for display_id in states:
+            group = groups[display_id]
+            others = sorted(d for d, g in groups.items() if g == group and d != display_id)
+            reason = (f"display {display_id} has no valid power group id" if group is None else
+                      f"display shares power group {group} with display(s) "
+                      f"{', '.join(map(str, others))}; individual state is not reversible"
+                      if others else None)
+            if reason is None:
+                entries.append(_entry(_descriptor("display_state", display_id=display_id)))
+            else:
+                entries.append(InventoryEntry(
+                    "display_state", _SETTERS["display_state"], f"DISPLAY_{display_id}", display_id,
+                    f"display_state_{display_id}", False, None, reason))
     except va.AdapterError as exc:
         entries.append(_disabled("display_state", str(exc)))
 

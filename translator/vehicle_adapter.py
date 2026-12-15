@@ -417,7 +417,7 @@ def parse_day_night_mode(text: str) -> int:
     return {"day": 1, "night": 2}.get(forced, 0)
 
 
-def parse_display_states(text: str) -> dict[int, bool]:
+def _display_blocks(text: str) -> list[tuple[int, str]]:
     lines = text.splitlines()
     starts = [i for i, l in enumerate(lines) if re.fullmatch(r"\s*Logical Displays: size=\d+\s*", l)]
     if len(starts) != 1:
@@ -437,17 +437,29 @@ def parse_display_states(text: str) -> dict[int, bool]:
             blocks.append(current)
         elif current is not None:
             current[1].append(line)
+    if not blocks or len(blocks) != declared:
+        raise AdapterError("display state not found or size mismatch")
+    return [(display_id, "\n".join(body)) for display_id, body in blocks]
+
+
+def parse_display_states(text: str) -> dict[int, bool]:
     states = {}
-    for display_id, body in blocks:
-        block = "\n".join(body)
+    for display_id, block in _display_blocks(text):
         ids = re.findall(r"(?m)^\s*mDisplayId=(\d+)\s*$", block)
         values = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bstate (ON|OFF)\b.*$", block)
         if len(ids) != 1 or int(ids[0]) != display_id or len(values) != 1 or display_id in states:
             raise AdapterError("display identity or state is missing or ambiguous")
         states[display_id] = values[0] == "ON"
-    if not states or len(blocks) != declared:
-        raise AdapterError("display state not found or size mismatch")
     return states
+
+
+def parse_display_groups(text: str) -> dict[int, Optional[int]]:
+    """displayGroupId from each mBaseDisplayInfo; None when absent or not exactly one."""
+    groups = {}
+    for display_id, block in _display_blocks(text):
+        found = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bdisplayGroupId (\d+)\b", block)
+        groups[display_id] = int(found[0]) if len(found) == 1 else None
+    return groups
 
 
 def percent_to_gain(percent: int, gain: dict[str, int]) -> int:

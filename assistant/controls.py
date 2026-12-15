@@ -274,7 +274,8 @@ def build_vhal_inventory(configs: Iterable[PropertyConfig], values, metadata: Ma
             label = facts.get("driver_label")
             where = area.name.replace("|", " + ").replace("_", " ").title()
             if not isinstance(label, str) or not label.strip():
-                label = config.name.replace("_", " ").title()
+                label = re.sub(r"\b(Hvac|Ev|Ac)\b", lambda m: m.group().upper(),
+                               config.name.replace("_", " ").title())
             if area.name != "GLOBAL":
                 label = f"{label} ({where})"
             descriptor = ControlDescriptor(

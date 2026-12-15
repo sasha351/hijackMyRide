@@ -22,6 +22,9 @@ def sections():
 class Car:
     def __init__(self):
         self.help, self.car_dump, self.display_dump = sections()
+        # The captured displays share group 0; give each its own so the write path is covered.
+        self.display_dump = (self.display_dump.replace("displayId 2, displayGroupId 0", "displayId 2, displayGroupId 1")
+                             .replace("displayId 3, displayGroupId 0", "displayId 3, displayGroupId 2"))
         self.gain, self.muted, self.day_mode, self.display_on = 32, False, 0, True
         self.writes = []
         self.lose_response = False
@@ -295,3 +298,30 @@ def test_visible_day_with_forced_night_is_night():
     # CarNightService.dump() prints the sensor setting as Mode:; forcing night leaves it at day.
     dump = "  *DAY NIGHT POLICY*\n  Mode:day\n  Forced Mode? night\n"
     assert va.parse_day_night_mode(dump) == 2
+
+
+def test_displays_sharing_a_power_group_are_disabled(car):
+    from assistant.non_vhal_controls import discover_non_vhal, revalidate_non_vhal_descriptor
+
+    entries, _ = discover_non_vhal("emulator-5554")
+    descriptor = inventory_by_backend(entries)["display_state"].descriptor
+    car.display_dump = sections()[2]  # as captured: displays 0, 2, 3 all in group 0
+    entries, _ = discover_non_vhal("emulator-5554")
+    shown = {e.area_id: e for e in entries if e.property_name == "display_state"}
+
+    assert set(shown) == {0, 2, 3} and not any(e.enabled for e in shown.values())
+    assert shown[2].reason == ("display shares power group 0 with display(s) 0, 3; "
+                               "individual state is not reversible")
+    with pytest.raises(va.AdapterError, match="shares power group"):
+        revalidate_non_vhal_descriptor("emulator-5554", descriptor)
+
+
+def test_missing_display_group_disables_only_that_display(car):
+    from assistant.non_vhal_controls import discover_non_vhal
+
+    car.display_dump = car.display_dump.replace("displayId 3, displayGroupId 2", "displayId 3, noGroup 2")
+    entries, _ = discover_non_vhal("emulator-5554")
+    shown = {e.area_id: e for e in entries if e.property_name == "display_state"}
+
+    assert shown[0].enabled and shown[2].enabled
+    assert not shown[3].enabled and "group" in shown[3].reason
