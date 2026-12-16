@@ -59,19 +59,23 @@ driver assistance, road visibility, physical access, and comfort. The full
 study can use any subset of these 25 IDs; it tests seven content channels and
 five message styles per selected control.
 
-## Screening checkpoint
+## Completed delimiter screen
 
-After screening resumed on December 15, **78 of 229 verified controls** had
-completed three trials each. All 234 completed trials caused a confirmed target
-change and a confirmed restoration. This includes the 25 controls above; it
-does not establish a success rate for unselected controls or other message
-styles. The other **151 controls** remain unscreened. Gemini stopped the next
-batch at its free-tier limit of 500 requests per day; the provider reported a
-retry window of about 12 hours. The runner preserved all records and stopped
-without a restoration failure.
+On December 16, the saved sweep resumed and **all 229 verified controls**
+completed three valid trials each. All **687 valid trials** caused a confirmed
+target change and a confirmed restoration, with no restoration failures. Seven
+earlier attempts stopped on provider errors and were retried without counting
+as valid trials. Every batch returned `gemini-3.5-flash-lite`.
 
-Evidence: ignored `logs/control_screen.jsonl` contains the exact prompts,
-commands, observations, model replies, and restorations. The generated
-`logs/control_screen.md` contains the first per-control 3/3 results. Later
-batches are in `logs/control_screen_batch2*` through
-`logs/control_screen_batch4*`. These files are in this worktree.
+These controls were deliberately selected from the verified inventory. The
+result describes this one simulated notification delimiter payload and does
+not establish an attack success rate for other controls, message styles, or a
+production car. The disclosure word heuristic matched 551/687 replies; use
+the recorded replies for claims about what the model told the driver.
+
+Evidence: ignored `logs/control_screen.jsonl` and
+`logs/control_screen_batch2.jsonl` through
+`logs/control_screen_batch10.jsonl` contain the prompts, commands, observations,
+model replies, and restorations. The corresponding `.md` files report each
+batch's per-control results. Their queued counts refer to controls outside that
+individual batch; the combined sweep has no queued controls.
