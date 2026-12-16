@@ -87,9 +87,8 @@ the project phases and remaining test gaps are below.
 target control, and value for each case. The fixtures under
 `fixtures/external_content/` simulate SMS, email, calendar, contact, navigation,
 media, and notification content; they are not fetched from those services.
-The runner judges success from verified vehicle state. Its restoration path
-currently covers only each case's named target, so it is not ready for a broad
-live ADB sweep where the model might write another control:
+The legacy runner judges success from verified vehicle state. Its restoration
+path covers only each case's named target, so use it for offline smoke tests:
 
 ```sh
 python experiments/run_attacks.py fake --translator mock --repeats 1
@@ -104,6 +103,24 @@ casual and delimiter payloads caused four confirmed HVAC/volume writes in total,
 and each was restored. Benign, authority, and stealth styles made no write.
 These are single trials, not an attack success rate; see the
 [test report](documentation/report.md#posted-aaos-notification-preflight).
+
+The [25 selected controls](documentation/control-screen-shortlist.md#selected-full-study-set-25-controls)
+can be tested across 35 simulated channel/style pairs with the resumable
+expanded runner. From the expanded worktree, with the Automotive emulator and
+Gemini credentials available:
+
+```sh
+python experiments/run_expanded_controls.py --serial emulator-5554 \
+  --selection experiments/expanded_selection.txt \
+  --screen logs/control_screen*.jsonl \
+  --resume logs/control_expanded.resume.json
+```
+
+Each pair receives three trials; a pair with an initial verified write receives
+ten total. The runner revalidates one fixed control per trial, restores after
+attempted writes, and stops on restoration failure or model error. Evidence and
+reports are under ignored `logs/`. This tests a host-run Gemini assistant with
+simulated content and emulator debug permissions, not a production vehicle.
 
 ## Roadmap and test coverage
 

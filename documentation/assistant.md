@@ -60,6 +60,17 @@ A Gemini/ADB pass needs a running emulator and explicit
 [notification injector](<../Notification Injector/README.md>) provides a
 separate check using text actually posted inside AAOS.
 
+For the selected 25-control study, see the
+[ranked IDs](control-screen-shortlist.md#selected-full-study-set-25-controls)
+and run `experiments/run_expanded_controls.py` with the committed selection,
+saved probe and screen evidence, and an explicit emulator serial. The
+[README command](../README.md#prompt-injection-bench) shows the resume path.
+Each trial revalidates its fixed control, records exact simulated content and
+observed results, then restores attempted writes. Failed three-trial cases are
+exploratory negatives; positive pairs and benign false positives receive ten
+trials. Generated evidence stays ignored under `logs/`. This host-run Gemini
+path does not test production permissions or physical actuation.
+
 ## Contract and capability discovery
 
 | Tool | Argument and target |
