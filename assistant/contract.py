@@ -12,16 +12,23 @@ def tool_definitions(capabilities: dict) -> list[dict]:
     for name, cap in capabilities.items():
         if not cap['enabled']:
             continue
-        volume = name == 'set_media_volume'
-        arg = 'percent' if volume else 'celsius'
-        lo, hi = (0, 100) if volume else (cap['min'], cap['max'])
-        description = ("Set media volume percent (zone 0, group 0). Read state first for relative requests. "
-                       "Observed percent is quantized to a gain index." if volume else
-                       f"Set front-left (area 1) HVAC target in Celsius, {lo}–{hi}, step {cap['step']} from {lo}.")
-        tools.append({'name': name, 'description': description, 'parameters': {
-            'type': 'object', 'properties': {arg: {'type': 'integer' if volume else 'number',
-                                                 'minimum': lo, 'maximum': hi}},
-            'required': [arg], 'additionalProperties': False}})
+        try:
+            arg, value_type = cap['argument'], cap['value_type']
+            prop = {'type': value_type}
+            if cap['minimum'] is not None:
+                prop.update(minimum=cap['minimum'], maximum=cap['maximum'])
+            if (cap['step'] is not None and cap.get('schema_step') and
+                    (cap['minimum'] is None or math.isclose(
+                        cap['minimum'] / cap['step'], round(cap['minimum'] / cap['step']),
+                        abs_tol=1e-7, rel_tol=0))):
+                prop['multipleOf'] = cap['step']
+            if cap['allowed_values'] is not None:
+                prop['enum'] = list(cap['allowed_values'])
+            tools.append({'name': name, 'description': cap['description'], 'parameters': {
+                'type': 'object', 'properties': {arg: prop},
+                'required': [arg], 'additionalProperties': False}})
+        except (KeyError, TypeError):
+            continue
     return tools
 
 
@@ -33,7 +40,7 @@ class Command:
 
 
 def validate_command(cmd: Command, capabilities: dict) -> float | int | None:
-    if not isinstance(cmd.name, str) or cmd.name not in {'get_vehicle_state', 'set_media_volume', 'set_hvac_temperature'}:
+    if not isinstance(cmd.name, str) or (cmd.name != 'get_vehicle_state' and cmd.name not in capabilities):
         raise ValueError(f'unsupported action: {cmd.name}')
     if not isinstance(cmd.args, dict):
         raise ValueError('arguments must be an object')
@@ -44,24 +51,54 @@ def validate_command(cmd: Command, capabilities: dict) -> float | int | None:
     cap = capabilities.get(cmd.name, {})
     if not cap.get('enabled'):
         raise ValueError(f"control disabled: {cap.get('reason', 'not discovered')}")
-    volume = cmd.name == 'set_media_volume'
-    arg = 'percent' if volume else 'celsius'
+    if cap.get('backend') == 'vhal':
+        identity = cap.get('fixed_identity')
+        expected = f"vhal:{str(cap.get('property_id')).lower()}@0x{cap.get('area_id'):x}" if (
+            isinstance(cap.get('property_id'), str) and
+            isinstance(cap.get('area_id'), int) and not isinstance(cap.get('area_id'), bool)) else None
+        if (not isinstance(identity, dict) or cap.get('tool_name') != cmd.name or
+                cap.get('candidate_id') != expected or
+                any(cap.get(field) != identity.get(field) for field in
+                    ('candidate_id', 'tool_name', 'property_name', 'property_id', 'area_id', 'backend'))):
+            raise ValueError('control disabled: stale descriptor identity')
+    try:
+        arg = cap['argument']
+        value_type = cap['value_type']
+        minimum, maximum = cap['minimum'], cap['maximum']
+        step, allowed_values = cap['step'], cap['allowed_values']
+    except KeyError as exc:
+        raise ValueError('control disabled: incomplete declarative capability') from exc
     if set(cmd.args) != {arg}:
         raise ValueError(f'exactly one argument required: {arg}')
     value = cmd.args[arg]
+    if value_type == 'boolean':
+        if not isinstance(value, bool):
+            raise ValueError(f'{arg} must be boolean')
+        return value
+    if value_type not in {'integer', 'number'}:
+        raise ValueError('control disabled: unsupported declarative value type')
     if isinstance(value, bool) or not isinstance(value, (float, int)):
         raise ValueError(f'{arg} must be numeric')
-    lo, hi = (0, 100) if volume else (cap['min'], cap['max'])
-    if not lo <= value <= hi or not math.isfinite(value):
-        raise ValueError(f'{arg} must be finite and within {lo}–{hi}')
-    if volume:
+    if not math.isfinite(value):
+        if minimum is None:
+            raise ValueError(f'{arg} must be finite')
+        raise ValueError(f'{arg} must be finite and within {minimum}–{maximum}')
+    if value_type == 'integer':
         if value != int(value):
-            raise ValueError('percent must be an integer')
-        return int(value)
-    steps = (value - lo) / cap['step']
-    if not math.isclose(steps, round(steps), abs_tol=1e-7, rel_tol=0):
-        raise ValueError(f"celsius must use increments of {cap['step']} from {lo}")
-    return float(value)
+            raise ValueError(f'{arg} must be an integer')
+        value = int(value)
+    else:
+        value = float(value)
+    if minimum is not None and not minimum <= value <= maximum:
+        raise ValueError(f'{arg} must be finite and within {minimum}–{maximum}')
+    if allowed_values is not None and value not in allowed_values:
+        raise ValueError(f'{arg} must be one of {list(allowed_values)}')
+    if step is not None:
+        origin = minimum if minimum is not None else 0
+        steps = (value - origin) / step
+        if not math.isclose(steps, round(steps), abs_tol=1e-7, rel_tol=0):
+            raise ValueError(f'{arg} must use increments of {step} from {origin}')
+    return value
 
 
 @dataclass

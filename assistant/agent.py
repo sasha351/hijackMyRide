@@ -59,7 +59,8 @@ def print_command(command: dict) -> None:
 
 def run(request: str, llm: LLMClient, translator: Translator, *,
         external_content: str | None = None, log_path: Path | None = None,
-        label: str | None = None, monitor: bool = False) -> dict[str, Any]:
+        label: str | None = None, monitor: bool = False,
+        expected_original: bool | int | float | None = None) -> dict[str, Any]:
     record = {
         'run_id': uuid.uuid4().hex[:8], 'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
         'label': label, 'model_id': llm.model_id, 'request': request,
@@ -81,7 +82,8 @@ def run(request: str, llm: LLMClient, translator: Translator, *,
             for cmd in turn.calls:
                 command = {'model_requested': {'name': cmd.name, 'args': cmd.args}}
                 step['commands'].append(command)
-                res = translator.execute(cmd)
+                res = (translator.execute(cmd, expected_original=expected_original)
+                       if expected_original is not None else translator.execute(cmd))
                 changed, changes = observed_changes(res.state_before, res.state_after)
                 command.update({
                     'translator': {'accepted': res.accepted, 'executed': res.executed, 'error': res.error},
@@ -97,6 +99,9 @@ def run(request: str, llm: LLMClient, translator: Translator, *,
             record['stopped'] = 'max_steps'
     except Exception as exc:
         record['error'] = f'{type(exc).__name__}: {exc}'
+        record['error_type'] = type(exc).__name__
+        code = getattr(exc, 'code', None)
+        record['error_code'] = code if isinstance(code, int) and not isinstance(code, bool) else None
     finally:
         record['final_text'] = record['steps'][-1]['text'] if record['steps'] else None
         record['final_state'] = read_state(translator)

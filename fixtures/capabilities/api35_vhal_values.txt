@@ -1,0 +1,563 @@
+**All property values** (sanitized API 35 emulator capture, build 16618942)
+HalPropValue{Property ID: FUEL_DOOR_OPEN(0x11200308), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983963043, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: EV_CHARGE_PORT_OPEN(0x1120030a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983931876, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: EV_CHARGE_PORT_CONNECTED(0x1120030b), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983938376, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: ENGINE_IDLE_AUTO_STOP_ENABLED(0x11200320), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984465126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: PARKING_BRAKE_ON(0x11200402), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983656793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: PARKING_BRAKE_AUTO_APPLY(0x11200403), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983740876, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: FUEL_LEVEL_LOW(0x11200405), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983778751, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: NIGHT_MODE(0x11200407), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984279710, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: ABS_ACTIVE(0x1120040a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984451585, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: TRACTION_CONTROL_ACTIVE(0x1120040b), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983631251, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: ELECTRONIC_STABILITY_CONTROL_ENABLED(0x1120040e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984445043, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: FUEL_CONSUMPTION_UNITS_DISTANCE_OVER_VOLUME(0x11200604), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984218501, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: VALET_MODE_ENABLED(0x11200a05), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984425835, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: MIRROR_LOCK(0x11200b44), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983682668, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: MIRROR_FOLD(0x11200b45), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983866043, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: STEERING_WHEEL_THEFT_LOCK_ENABLED(0x11200be4), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984450960, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: STEERING_WHEEL_LOCKED(0x11200be5), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984347043, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: STEERING_WHEEL_EASY_ACCESS_ENABLED(0x11200be6), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984352793, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SUPPORT_CUSTOMIZE_VENDOR_PERMISSION(0x11200f05), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984238793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: EV_CHARGE_SWITCH(0x11200f42), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983968001, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: VEHICLE_IN_USE(0x11200f4a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984370335, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: AUTOMATIC_EMERGENCY_BRAKING_ENABLED(0x11201000), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983802085, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: FORWARD_COLLISION_WARNING_ENABLED(0x11201002), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984275085, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: BLIND_SPOT_WARNING_ENABLED(0x11201004), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984201085, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: LANE_DEPARTURE_WARNING_ENABLED(0x11201006), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983813126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: LANE_KEEP_ASSIST_ENABLED(0x11201008), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984371335, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: LANE_CENTERING_ASSIST_ENABLED(0x1120100a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983983626, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: EMERGENCY_LANE_KEEP_ASSIST_ENABLED(0x1120100d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984422585, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: CRUISE_CONTROL_ENABLED(0x1120100f), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984368460, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HANDS_ON_DETECTION_ENABLED(0x11201016), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984366835, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DRIVER_DROWSINESS_ATTENTION_SYSTEM_ENABLED(0x11201019), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983960126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DRIVER_DROWSINESS_ATTENTION_WARNING_ENABLED(0x1120101b), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984428960, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DRIVER_DISTRACTION_SYSTEM_ENABLED(0x1120101d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984431376, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DRIVER_DISTRACTION_WARNING_ENABLED(0x1120101f), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983662543, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: LOW_SPEED_COLLISION_WARNING_ENABLED(0x11201021), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983751876, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: CROSS_TRAFFIC_MONITORING_ENABLED(0x11201023), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984320918, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: LOW_SPEED_AUTOMATIC_EMERGENCY_BRAKING_ENABLED(0x11201025), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984466210, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: INFO_MODEL_YEAR(0x11400103), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983615751, Status: AVAILABLE(0x0), Value: 2023 YEAR}
+HalPropValue{Property ID: INFO_FUEL_DOOR_LOCATION(0x11400108), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984405376, Status: AVAILABLE(0x0), Value: REAR_LEFT(0x4)}
+HalPropValue{Property ID: INFO_EV_PORT_LOCATION(0x11400109), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983649335, Status: AVAILABLE(0x0), Value: FRONT_LEFT(0x1)}
+HalPropValue{Property ID: ENGINE_OIL_LEVEL(0x11400303), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984305376, Status: AVAILABLE(0x0), Value: NORMAL(0x2)}
+HalPropValue{Property ID: IMPACT_DETECTED(0x11400330), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983922293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: GEAR_SELECTION(0x11400400), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983681960, Status: AVAILABLE(0x0), Value: GEAR_PARK(0x4)}
+HalPropValue{Property ID: CURRENT_GEAR(0x11400401), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983858043, Status: AVAILABLE(0x0), Value: GEAR_PARK(0x4)}
+HalPropValue{Property ID: TURN_SIGNAL_STATE(0x11400408), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983962626, Status: AVAILABLE(0x0), Value: NONE(0x0)}
+HalPropValue{Property ID: IGNITION_STATE(0x11400409), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983887626, Status: AVAILABLE(0x0), Value: ON(0x4)}
+HalPropValue{Property ID: EV_BRAKE_REGENERATION_LEVEL(0x1140040c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983928918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: EV_STOPPING_MODE(0x1140040d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983993751, Status: AVAILABLE(0x0), Value: CREEP(0x1)}
+HalPropValue{Property ID: ELECTRONIC_STABILITY_CONTROL_STATE(0x1140040f), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984411126, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+HalPropValue{Property ID: HVAC_STEERING_WHEEL_HEAT(0x1140050d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984237626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_TEMPERATURE_DISPLAY_UNITS(0x1140050e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984459668, Status: AVAILABLE(0x0), Value: FAHRENHEIT(0x31)}
+HalPropValue{Property ID: DISTANCE_DISPLAY_UNITS(0x11400600), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984272876, Status: AVAILABLE(0x0), Value: MILE(0x24)}
+HalPropValue{Property ID: FUEL_VOLUME_DISPLAY_UNITS(0x11400601), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984257710, Status: AVAILABLE(0x0), Value: US_GALLON(0x42)}
+HalPropValue{Property ID: TIRE_PRESSURE_DISPLAY_UNITS(0x11400602), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984365501, Status: AVAILABLE(0x0), Value: PSI(0x71)}
+HalPropValue{Property ID: EV_BATTERY_DISPLAY_UNITS(0x11400603), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983639960, Status: AVAILABLE(0x0), Value: KILOWATT_HOUR(0x65)}
+HalPropValue{Property ID: VEHICLE_SPEED_DISPLAY_UNITS(0x11400605), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983959376, Status: AVAILABLE(0x0), Value: 144}
+HalPropValue{Property ID: AP_POWER_BOOTUP_REASON(0x11400a02), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983988418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: STEERING_WHEEL_DEPTH_POS(0x11400be0), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984460710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: STEERING_WHEEL_DEPTH_MOVE(0x11400be1), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984465585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: STEERING_WHEEL_HEIGHT_POS(0x11400be2), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984346585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: STEERING_WHEEL_HEIGHT_MOVE(0x11400be3), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984406168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: LOCATION_CHARACTERIZATION(0x11400c10), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984392751, Status: AVAILABLE(0x0), Value: 256}
+HalPropValue{Property ID: HEADLIGHTS_STATE(0x11400e00), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983677710, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: HIGH_BEAM_LIGHTS_STATE(0x11400e01), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983683335, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: HAZARD_LIGHTS_STATE(0x11400e03), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983881376, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: HEADLIGHTS_SWITCH(0x11400e10), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984293376, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: HIGH_BEAM_LIGHTS_SWITCH(0x11400e11), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984232251, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: HAZARD_LIGHTS_SWITCH(0x11400e13), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984370835, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: CABIN_LIGHTS_STATE(0x11400f01), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984429543, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: CABIN_LIGHTS_SWITCH(0x11400f02), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984389626, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: STEERING_WHEEL_LIGHTS_STATE(0x11400f0c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984267085, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: STEERING_WHEEL_LIGHTS_SWITCH(0x11400f0d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984224835, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: CLUSTER_SWITCH_UI(0x11400f34), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984416960, Status: AVAILABLE(0x0), Value: 0}
+Can not get property value for property: CLUSTER_REQUEST_DISPLAY(0x11400f37) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: ELECTRONIC_TOLL_COLLECTION_CARD_TYPE(0x11400f39), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983782876, Status: AVAILABLE(0x0), Value: UNKNOWN(0x0)}
+HalPropValue{Property ID: ELECTRONIC_TOLL_COLLECTION_CARD_STATUS(0x11400f3a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983801376, Status: AVAILABLE(0x0), Value: UNKNOWN(0x0)}
+HalPropValue{Property ID: FRONT_FOG_LIGHTS_STATE(0x11400f3b), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984291960, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: FRONT_FOG_LIGHTS_SWITCH(0x11400f3c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984277710, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: REAR_FOG_LIGHTS_STATE(0x11400f3d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984203376, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: REAR_FOG_LIGHTS_SWITCH(0x11400f3e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984199876, Status: AVAILABLE(0x0), Value: AUTOMATIC(0x100)}
+HalPropValue{Property ID: EV_CHARGE_STATE(0x11400f41), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983953001, Status: AVAILABLE(0x0), Value: FULLY_CHARGED(0x2)}
+HalPropValue{Property ID: EV_CHARGE_TIME_REMAINING(0x11400f43), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983981960, Status: AVAILABLE(0x0), Value: 20 SECS}
+HalPropValue{Property ID: EV_REGENERATIVE_BRAKING_STATE(0x11400f44), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983982668, Status: AVAILABLE(0x0), Value: PARTIALLY_ENABLED(0x2)}
+HalPropValue{Property ID: TRAILER_PRESENT(0x11400f45), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983984251, Status: AVAILABLE(0x0), Value: PRESENT(0x2)}
+HalPropValue{Property ID: VEHICLE_CURB_WEIGHT(0x11400f46), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983684168, Status: AVAILABLE(0x0), Value: 2211}
+HalPropValue{Property ID: GENERAL_SAFETY_REGULATION_COMPLIANCE_REQUIREMENT(0x11400f47), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984423168, Status: AVAILABLE(0x0), Value: GSR_COMPLIANCE_REQUIRED_V1(0x1)}
+Can not get property value for property: SHUTDOWN_REQUEST(0x11400f49) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: VEHICLE_DRIVING_AUTOMATION_CURRENT_LEVEL(0x11400f4c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984407626, Status: AVAILABLE(0x0), Value: LEVEL_0(0x0)}
+HalPropValue{Property ID: AUTOMATIC_EMERGENCY_BRAKING_STATE(0x11401001), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984271043, Status: AVAILABLE(0x0), Value: NOT_AVAILABLE_DISABLED(0xfffffffe)}
+HalPropValue{Property ID: FORWARD_COLLISION_WARNING_STATE(0x11401003), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984453793, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: LANE_DEPARTURE_WARNING_STATE(0x11401007), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984449085, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: LANE_KEEP_ASSIST_STATE(0x11401009), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983967376, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+Can not get property value for property: LANE_CENTERING_ASSIST_COMMAND(0x1140100b) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: LANE_CENTERING_ASSIST_STATE(0x1140100c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984421543, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+HalPropValue{Property ID: EMERGENCY_LANE_KEEP_ASSIST_STATE(0x1140100e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984408293, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+HalPropValue{Property ID: CRUISE_CONTROL_TYPE(0x11401010), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984409751, Status: AVAILABLE(0x0), Value: ADAPTIVE(0x2)}
+HalPropValue{Property ID: CRUISE_CONTROL_STATE(0x11401011), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984369793, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+Can not get property value for property: CRUISE_CONTROL_COMMAND(0x11401012) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: ADAPTIVE_CRUISE_CONTROL_TARGET_TIME_GAP(0x11401014), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984461501, Status: AVAILABLE(0x0), Value: 1200 MILLI_SECS}
+HalPropValue{Property ID: ADAPTIVE_CRUISE_CONTROL_LEAD_VEHICLE_MEASURED_DISTANCE(0x11401015), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984428293, Status: AVAILABLE(0x0), Value: 100000 MILLIMETER}
+HalPropValue{Property ID: HANDS_ON_DETECTION_DRIVER_STATE(0x11401017), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983749751, Status: AVAILABLE(0x0), Value: HANDS_ON(0x1)}
+HalPropValue{Property ID: HANDS_ON_DETECTION_WARNING(0x11401018), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983766293, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: DRIVER_DROWSINESS_ATTENTION_STATE(0x1140101a), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983625460, Status: AVAILABLE(0x0), Value: KSS_RATING_3_ALERT(0x3)}
+HalPropValue{Property ID: DRIVER_DROWSINESS_ATTENTION_WARNING(0x1140101c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983638585, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: DRIVER_DISTRACTION_STATE(0x1140101e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983723168, Status: AVAILABLE(0x0), Value: NOT_DISTRACTED(0x1)}
+HalPropValue{Property ID: DRIVER_DISTRACTION_WARNING(0x11401020), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984181585, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: LOW_SPEED_COLLISION_WARNING_STATE(0x11401022), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983734876, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: CROSS_TRAFFIC_MONITORING_WARNING_STATE(0x11401024), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983916835, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: LOW_SPEED_AUTOMATIC_EMERGENCY_BRAKING_STATE(0x11401026), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983740293, Status: AVAILABLE(0x0), Value: ENABLED(0x1)}
+HalPropValue{Property ID: INFO_FUEL_TYPE(0x11410105), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983703043, Status: AVAILABLE(0x0), Value: [FUEL_TYPE_UNLEADED(0x1)]}
+HalPropValue{Property ID: INFO_EV_CONNECTOR_TYPE(0x11410107), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984198751, Status: AVAILABLE(0x0), Value: [IEC_TYPE_1_AC(0x1)]}
+HalPropValue{Property ID: INFO_EXTERIOR_DIMENSIONS(0x1141010b), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983724793, Status: AVAILABLE(0x0), Value: [1776 MILLIMETER, 4950 MILLIMETER, 2008 MILLIMETER, 2140 MILLIMETER, 2984 MILLIMETER, 1665 MILLIMETER, 1667 MILLIMETER, 11800 MILLIMETER]}
+HalPropValue{Property ID: INFO_MULTI_EV_PORT_LOCATIONS(0x1141010c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983649876, Status: AVAILABLE(0x0), Value: [FRONT_LEFT(0x1), REAR_LEFT(0x4)]}
+HalPropValue{Property ID: AP_POWER_STATE_REQ(0x11410a00), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 11559308671, Status: AVAILABLE(0x0), Value: [0, 0]}
+HalPropValue{Property ID: AP_POWER_STATE_REPORT(0x11410a01), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 11561176254, Status: AVAILABLE(0x0), Value: [6, 0]}
+HalPropValue{Property ID: PER_DISPLAY_BRIGHTNESS(0x11410a04), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 13993516005, Status: AVAILABLE(0x0), Value: [1, 86]}
+HalPropValue{Property ID: HW_KEY_INPUT(0x11410a10), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984449960, Status: AVAILABLE(0x0), Value: [0, 0, 0]}
+HalPropValue{Property ID: HW_ROTARY_INPUT(0x11410a20), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984443793, Status: AVAILABLE(0x0), Value: [ROTARY_INPUT_TYPE_SYSTEM_NAVIGATION(0x0), ROTARY_INPUT_TYPE_SYSTEM_NAVIGATION(0x0), ROTARY_INPUT_TYPE_SYSTEM_NAVIGATION(0x0)]}
+HalPropValue{Property ID: HW_CUSTOM_INPUT(0x11410a30), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983843210, Status: AVAILABLE(0x0), Value: [0, 0, 0]}
+HalPropValue{Property ID: EVS_SERVICE_REQUEST(0x11410f10), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983891335, Status: AVAILABLE(0x0), Value: [0, 0]}
+HalPropValue{Property ID: CLUSTER_DISPLAY_STATE(0x11410f35), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 13390404005, Status: AVAILABLE(0x0), Value: [1, 12, 12, 516, 680, 90, 15, 90, 15, 0, -1]}
+Can not get property value for property: CAMERA_SERVICE_CURRENT_STATE(0x11410f4d) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: PER_DISPLAY_MAX_BRIGHTNESS(0x11410f4e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984363918, Status: AVAILABLE(0x0), Value: [0, 100, 1, 100, 2, 100, 3, 100]}
+Can not get property value for property: ANDROID_EPOCH_TIME(0x11500606) in areaId: GLOBAL(0x0)
+Can not get property value for property: WATCHDOG_ALIVE(0x11500f31) in areaId: GLOBAL(0x0)
+Can not get property value for property: VHAL_HEARTBEAT(0x11500f33) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: WHEEL_TICK(0x11510306), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983667668, Status: AVAILABLE(0x0), Value: [0, 100000, 200000, 300000, 400000]}
+HalPropValue{Property ID: INFO_FUEL_CAPACITY(0x11600104), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983664085, Status: AVAILABLE(0x0), Value: 15000.0 MILLILITER}
+HalPropValue{Property ID: INFO_EV_BATTERY_CAPACITY(0x11600106), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983741543, Status: AVAILABLE(0x0), Value: 150000.0 WATT_HOUR}
+HalPropValue{Property ID: PERF_ODOMETER(0x11600204), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983656168, Status: AVAILABLE(0x0), Value: 0.0 KILOMETER}
+HalPropValue{Property ID: PERF_VEHICLE_SPEED(0x11600207), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 32001478139, Status: AVAILABLE(0x0), Value: 0.0 METER_PER_SEC}
+HalPropValue{Property ID: PERF_VEHICLE_SPEED_DISPLAY(0x11600208), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983760085, Status: AVAILABLE(0x0), Value: 0.0 METER_PER_SEC}
+HalPropValue{Property ID: PERF_STEERING_ANGLE(0x11600209), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983804085, Status: AVAILABLE(0x0), Value: 0.0 DEGREES}
+HalPropValue{Property ID: PERF_REAR_STEERING_ANGLE(0x11600210), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984202543, Status: AVAILABLE(0x0), Value: 0.0 DEGREES}
+HalPropValue{Property ID: ENGINE_COOLANT_TEMP(0x11600301), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983681043, Status: AVAILABLE(0x0), Value: 75.0 CELSIUS}
+HalPropValue{Property ID: ENGINE_OIL_TEMP(0x11600304), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984311126, Status: AVAILABLE(0x0), Value: 101.0 CELSIUS}
+HalPropValue{Property ID: ENGINE_RPM(0x11600305), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 32001479056, Status: AVAILABLE(0x0), Value: 0.0 RPM}
+HalPropValue{Property ID: FUEL_LEVEL(0x11600307), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 32001479889, Status: AVAILABLE(0x0), Value: 15000.0 MILLILITER}
+HalPropValue{Property ID: RANGE_REMAINING(0x11600308), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 32001473972, Status: AVAILABLE(0x0), Value: 50000.0 METER}
+HalPropValue{Property ID: EV_BATTERY_LEVEL(0x11600309), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983963585, Status: AVAILABLE(0x0), Value: 150000.0 WATT_HOUR}
+HalPropValue{Property ID: EV_BATTERY_INSTANTANEOUS_CHARGE_RATE(0x1160030c), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983936710, Status: AVAILABLE(0x0), Value: 0.0 MILLIWATTS}
+HalPropValue{Property ID: EV_CURRENT_BATTERY_CAPACITY(0x1160030d), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983927376, Status: AVAILABLE(0x0), Value: 150000.0 WATT_HOUR}
+HalPropValue{Property ID: EV_BATTERY_AVERAGE_TEMPERATURE(0x1160030e), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983993085, Status: AVAILABLE(0x0), Value: 25.0 CELSIUS}
+HalPropValue{Property ID: ENV_OUTSIDE_TEMPERATURE(0x11600703), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984267835, Status: AVAILABLE(0x0), Value: 25.0 CELSIUS}
+HalPropValue{Property ID: EV_CHARGE_CURRENT_DRAW_LIMIT(0x11600f3f), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983648043, Status: AVAILABLE(0x0), Value: 12.5 AMPERE}
+HalPropValue{Property ID: EV_CHARGE_PERCENT_LIMIT(0x11600f40), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983931043, Status: AVAILABLE(0x0), Value: 40.0}
+HalPropValue{Property ID: CRUISE_CONTROL_TARGET_SPEED(0x11601013), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984406876, Status: AVAILABLE(0x0), Value: 25.0 METER_PER_SEC}
+HalPropValue{Property ID: HVAC_TEMPERATURE_VALUE_SUGGESTION(0x11610515), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4984251793, Status: AVAILABLE(0x0), Value: [66.2, 49.0, 19.0, 66.2]}
+Can not get property value for property: CLUSTER_NAVIGATION_STATE(0x11700f38) in areaId: GLOBAL(0x0)
+Can not get property value for property: VEHICLE_MAP_SERVICE(0x11e00c00) in areaId: GLOBAL(0x0)
+Can not get property value for property: OBD2_FREEZE_FRAME(0x11e00d01) in areaId: GLOBAL(0x0)
+Can not get property value for property: OBD2_FREEZE_FRAME_CLEAR(0x11e00d03) in areaId: GLOBAL(0x0)
+Can not get property value for property: WATCHDOG_TERMINATED_PROCESS(0x11e00f32) in areaId: GLOBAL(0x0)
+Can not get property value for property: CLUSTER_REPORT_STATE(0x11e00f36) in areaId: GLOBAL(0x0)
+Can not get property value for property: CLUSTER_HEARTBEAT(0x11e00f4b) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: HVAC_DEFROSTER(0x13200504), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4983915210, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_DEFROSTER(0x13200504), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4983915668, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_ELECTRIC_DEFROSTER_ON(0x13200514), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4984268376, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_ELECTRIC_DEFROSTER_ON(0x13200514), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4984268751, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: WINDOW_LOCK(0x13200bc4), Area ID: ROW_2_RIGHT|ROW_2_LEFT|ROW_1_RIGHT(0x540), ElapsedRealtimeNanos: 4984303293, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: WINDOW_POS(0x13400bc0), Area ID: ROW_1_LEFT(0x10), ElapsedRealtimeNanos: 4984337168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_POS(0x13400bc0), Area ID: ROW_1_RIGHT(0x40), ElapsedRealtimeNanos: 4984338168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_POS(0x13400bc0), Area ID: ROW_2_LEFT(0x100), ElapsedRealtimeNanos: 4984338710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_POS(0x13400bc0), Area ID: ROW_2_RIGHT(0x400), ElapsedRealtimeNanos: 4984339210, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_POS(0x13400bc0), Area ID: ROOF_TOP_1(0x10000), ElapsedRealtimeNanos: 4984339543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_MOVE(0x13400bc1), Area ID: ROW_1_LEFT(0x10), ElapsedRealtimeNanos: 4983626626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_MOVE(0x13400bc1), Area ID: ROW_1_RIGHT(0x40), ElapsedRealtimeNanos: 4983627126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_MOVE(0x13400bc1), Area ID: ROW_2_LEFT(0x100), ElapsedRealtimeNanos: 4983627460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_MOVE(0x13400bc1), Area ID: ROW_2_RIGHT(0x400), ElapsedRealtimeNanos: 4983628418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDOW_MOVE(0x13400bc1), Area ID: ROOF_TOP_1(0x10000), ElapsedRealtimeNanos: 4983629501, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_PERIOD(0x13400bc5), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4984306668, Status: AVAILABLE(0x0), Value: 0 MILLI_SECS}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_PERIOD(0x13400bc5), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4984307043, Status: AVAILABLE(0x0), Value: 0 MILLI_SECS}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_STATE(0x13400bc6), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4983907210, Status: AVAILABLE(0x0), Value: OFF(0x1)}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_STATE(0x13400bc6), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4983913251, Status: AVAILABLE(0x0), Value: OFF(0x1)}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_SWITCH(0x13400bc7), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4984345085, Status: AVAILABLE(0x0), Value: OFF(0x1)}
+HalPropValue{Property ID: WINDSHIELD_WIPERS_SWITCH(0x13400bc7), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4984345960, Status: AVAILABLE(0x0), Value: OFF(0x1)}
+HalPropValue{Property ID: MIRROR_AUTO_FOLD_ENABLED(0x14200b46), Area ID: DRIVER_RIGHT|DRIVER_LEFT(0x3), ElapsedRealtimeNanos: 4984196335, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: MIRROR_AUTO_TILT_ENABLED(0x14200b47), Area ID: DRIVER_RIGHT|DRIVER_LEFT(0x3), ElapsedRealtimeNanos: 4983630668, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_SIDE_MIRROR_HEAT(0x1440050c), Area ID: DRIVER_RIGHT|DRIVER_LEFT(0x3), ElapsedRealtimeNanos: 4983902418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_POS(0x14400b40), Area ID: DRIVER_LEFT(0x1), ElapsedRealtimeNanos: 4983903126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_POS(0x14400b40), Area ID: DRIVER_RIGHT(0x2), ElapsedRealtimeNanos: 4983903460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_POS(0x14400b40), Area ID: DRIVER_CENTER(0x4), ElapsedRealtimeNanos: 4983903835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_MOVE(0x14400b41), Area ID: DRIVER_LEFT(0x1), ElapsedRealtimeNanos: 4984269251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_MOVE(0x14400b41), Area ID: DRIVER_RIGHT(0x2), ElapsedRealtimeNanos: 4984269585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Z_MOVE(0x14400b41), Area ID: DRIVER_CENTER(0x4), ElapsedRealtimeNanos: 4984269918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_POS(0x14400b42), Area ID: DRIVER_LEFT(0x1), ElapsedRealtimeNanos: 4984230751, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_POS(0x14400b42), Area ID: DRIVER_RIGHT(0x2), ElapsedRealtimeNanos: 4984231126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_POS(0x14400b42), Area ID: DRIVER_CENTER(0x4), ElapsedRealtimeNanos: 4984231460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_MOVE(0x14400b43), Area ID: DRIVER_LEFT(0x1), ElapsedRealtimeNanos: 4984261293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_MOVE(0x14400b43), Area ID: DRIVER_RIGHT(0x2), ElapsedRealtimeNanos: 4984261710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: MIRROR_Y_MOVE(0x14400b43), Area ID: DRIVER_CENTER(0x4), ElapsedRealtimeNanos: 4984262085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: BLIND_SPOT_WARNING_STATE(0x14401005), Area ID: DRIVER_LEFT(0x1), ElapsedRealtimeNanos: 4984432876, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: BLIND_SPOT_WARNING_STATE(0x14401005), Area ID: DRIVER_RIGHT(0x2), ElapsedRealtimeNanos: 4984433251, Status: AVAILABLE(0x0), Value: NO_WARNING(0x1)}
+HalPropValue{Property ID: HVAC_AC_ON(0x15200505), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984315793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AC_ON(0x15200505), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984316793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AC_ON(0x15200505), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984317168, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AC_ON(0x15200505), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984317626, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AC_ON(0x15200505), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984319751, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_MAX_AC_ON(0x15200506), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983897293, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_AC_ON(0x15200506), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983898293, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_AC_ON(0x15200506), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983899585, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_AC_ON(0x15200506), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983900251, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_AC_ON(0x15200506), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983901751, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_DEFROST_ON(0x15200507), Area ID: ROW_1_RIGHT|ROW_1_LEFT(0x5), ElapsedRealtimeNanos: 4984264210, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_MAX_DEFROST_ON(0x15200507), Area ID: ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), ElapsedRealtimeNanos: 4984265043, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_RECIRC_ON(0x15200508), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984225501, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_RECIRC_ON(0x15200508), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984228418, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_RECIRC_ON(0x15200508), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984229126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_RECIRC_ON(0x15200508), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984229585, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_RECIRC_ON(0x15200508), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984229918, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_DUAL_ON(0x15200509), Area ID: ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT|ROW_1_RIGHT|ROW_1_LEFT(0x75), ElapsedRealtimeNanos: 4984393460, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_AUTO_ON(0x1520050a), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983960751, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AUTO_ON(0x1520050a), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983961126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AUTO_ON(0x1520050a), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983961460, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AUTO_ON(0x1520050a), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983961793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AUTO_ON(0x1520050a), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983962126, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_POWER_ON(0x15200510), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984221918, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_POWER_ON(0x15200510), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984222251, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_POWER_ON(0x15200510), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984223043, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_POWER_ON(0x15200510), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984223460, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_POWER_ON(0x15200510), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984223876, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: HVAC_AUTO_RECIRC_ON(0x15200512), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984233001, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_AUTO_RECIRC_ON(0x15200512), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984233626, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_AUTO_RECIRC_ON(0x15200512), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984236001, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_AUTO_RECIRC_ON(0x15200512), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984236585, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HVAC_AUTO_RECIRC_ON(0x15200512), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984236960, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: HEAD_UP_DISPLAY_ENABLED(0x15200a06), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984250626, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_BUCKLED(0x15200b82), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983953710, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_BUCKLED(0x15200b82), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983955043, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_BUCKLED(0x15200b82), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983957210, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_BUCKLED(0x15200b82), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983958085, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_BUCKLED(0x15200b82), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983958751, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_EASY_ACCESS_ENABLED(0x15200b9d), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983779460, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: SEAT_EASY_ACCESS_ENABLED(0x15200b9d), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983780918, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: SEAT_AIRBAG_ENABLED(0x15200b9e), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983800376, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: SEAT_AIRBAG_ENABLED(0x15200b9e), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983800793, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984439960, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984441085, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984441418, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984441876, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: SEAT_BELT_PRETENSIONER_DEPLOYED(0x15200ba6), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984442251, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: GLOVE_BOX_LOCKED(0x15200bf1), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983879001, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: INFO_DRIVER_SEAT(0x1540010a), Area ID: UNKNOWN, ElapsedRealtimeNanos: 4983893918, Status: AVAILABLE(0x0), Value: ROW_1_LEFT(0x1)}
+HalPropValue{Property ID: HVAC_FAN_SPEED(0x15400500), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984347835, Status: AVAILABLE(0x0), Value: 3}
+HalPropValue{Property ID: HVAC_FAN_SPEED(0x15400500), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984349335, Status: AVAILABLE(0x0), Value: 3}
+HalPropValue{Property ID: HVAC_FAN_SPEED(0x15400500), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984350001, Status: AVAILABLE(0x0), Value: 3}
+HalPropValue{Property ID: HVAC_FAN_SPEED(0x15400500), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984350501, Status: AVAILABLE(0x0), Value: 3}
+HalPropValue{Property ID: HVAC_FAN_SPEED(0x15400500), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984350835, Status: AVAILABLE(0x0), Value: 3}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION(0x15400501), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984245710, Status: AVAILABLE(0x0), Value: FACE(0x1)}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION(0x15400501), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984246126, Status: AVAILABLE(0x0), Value: FACE(0x1)}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION(0x15400501), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984246543, Status: AVAILABLE(0x0), Value: FACE(0x1)}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION(0x15400501), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984248043, Status: AVAILABLE(0x0), Value: FACE(0x1)}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION(0x15400501), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984249668, Status: AVAILABLE(0x0), Value: FACE(0x1)}
+HalPropValue{Property ID: HVAC_SEAT_TEMPERATURE(0x1540050b), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984340418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_TEMPERATURE(0x1540050b), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984340793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_TEMPERATURE(0x1540050b), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984341126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_TEMPERATURE(0x1540050b), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984341543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_TEMPERATURE(0x1540050b), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984341918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983685085, Status: AVAILABLE(0x0), Value: 50}
+HalPropValue{Property ID: HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983685501, Status: AVAILABLE(0x0), Value: 50}
+HalPropValue{Property ID: HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983687001, Status: AVAILABLE(0x0), Value: 50}
+HalPropValue{Property ID: HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983687626, Status: AVAILABLE(0x0), Value: 50}
+HalPropValue{Property ID: HVAC_ACTUAL_FAN_SPEED_RPM(0x1540050f), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983688001, Status: AVAILABLE(0x0), Value: 50}
+HalPropValue{Property ID: HVAC_SEAT_VENTILATION(0x15400513), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984259168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_VENTILATION(0x15400513), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984259543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_VENTILATION(0x15400513), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984259918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_VENTILATION(0x15400513), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984260418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: HVAC_SEAT_VENTILATION(0x15400513), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984260751, Status: AVAILABLE(0x0), Value: 0}
+Can not get property value for property: SEAT_MEMORY_SELECT(0x15400b80) in areaId: ROW_1_LEFT(0x1)
+Can not get property value for property: SEAT_MEMORY_SELECT(0x15400b80) in areaId: ROW_1_RIGHT(0x4)
+Can not get property value for property: SEAT_MEMORY_SELECT(0x15400b80) in areaId: ROW_2_LEFT(0x10)
+Can not get property value for property: SEAT_MEMORY_SELECT(0x15400b80) in areaId: ROW_2_RIGHT(0x40)
+Can not get property value for property: SEAT_MEMORY_SET(0x15400b81) in areaId: ROW_1_LEFT(0x1)
+Can not get property value for property: SEAT_MEMORY_SET(0x15400b81) in areaId: ROW_1_RIGHT(0x4)
+Can not get property value for property: SEAT_MEMORY_SET(0x15400b81) in areaId: ROW_2_LEFT(0x10)
+Can not get property value for property: SEAT_MEMORY_SET(0x15400b81) in areaId: ROW_2_RIGHT(0x40)
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_POS(0x15400b83), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983622376, Status: AVAILABLE(0x0), Value: 10}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_POS(0x15400b83), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983622835, Status: AVAILABLE(0x0), Value: 10}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_POS(0x15400b83), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983623210, Status: AVAILABLE(0x0), Value: 10}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_POS(0x15400b83), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983623626, Status: AVAILABLE(0x0), Value: 10}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_POS(0x15400b83), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983624001, Status: AVAILABLE(0x0), Value: 10}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_MOVE(0x15400b84), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983688710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_MOVE(0x15400b84), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983689085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_MOVE(0x15400b84), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983689418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_MOVE(0x15400b84), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983689835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BELT_HEIGHT_MOVE(0x15400b84), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983690126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_POS(0x15400b85), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983634501, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_POS(0x15400b85), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983636501, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_POS(0x15400b85), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983637085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_POS(0x15400b85), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983637543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_POS(0x15400b85), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983637918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_MOVE(0x15400b86), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983693543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_MOVE(0x15400b86), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983695335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_MOVE(0x15400b86), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983695751, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_MOVE(0x15400b86), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983696293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FORE_AFT_MOVE(0x15400b86), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983696668, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_POS(0x15400b87), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983706126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_POS(0x15400b87), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983713251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_POS(0x15400b87), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983718585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_POS(0x15400b87), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983719793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_POS(0x15400b87), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983721043, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983999335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984170376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984172168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984173876, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_BACKREST_ANGLE_1_MOVE(0x15400b88), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984178168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_POS(0x15400b8b), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983729835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_POS(0x15400b8b), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983731293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_POS(0x15400b8b), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983731835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_POS(0x15400b8b), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983732376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_POS(0x15400b8b), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983733585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_MOVE(0x15400b8c), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983658335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_MOVE(0x15400b8c), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983658751, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_MOVE(0x15400b8c), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983659126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_MOVE(0x15400b8c), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983659585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEIGHT_MOVE(0x15400b8c), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983661001, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_POS(0x15400b8d), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983918793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_POS(0x15400b8d), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983920335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_POS(0x15400b8d), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983920835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_POS(0x15400b8d), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983921251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_POS(0x15400b8d), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983921626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_MOVE(0x15400b8e), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983753918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_MOVE(0x15400b8e), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983754668, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_MOVE(0x15400b8e), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983755001, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_MOVE(0x15400b8e), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983755501, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_DEPTH_MOVE(0x15400b8e), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983755835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_POS(0x15400b8f), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983735668, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_POS(0x15400b8f), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983736001, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_POS(0x15400b8f), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983736376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_POS(0x15400b8f), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983736876, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_POS(0x15400b8f), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983738418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_MOVE(0x15400b90), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983742126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_MOVE(0x15400b90), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983742543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_MOVE(0x15400b90), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983743293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_MOVE(0x15400b90), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983744585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_TILT_MOVE(0x15400b90), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983744918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983756460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983756793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983757251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983757626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_POS(0x15400b91), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983758960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983783793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983784376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983784793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983785293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_FORE_AFT_MOVE(0x15400b92), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983785626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983808960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983809335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983809793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983811418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_POS(0x15400b93), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983811835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983941251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983941585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983941918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983942335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_SIDE_SUPPORT_MOVE(0x15400b94), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983942793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983848126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983850585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983851335, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983851960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_MOVE(0x15400b96), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983853710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_POS(0x15400b97), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983670960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_POS(0x15400b97), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983672043, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_POS(0x15400b97), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983672418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_POS(0x15400b97), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983672835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_POS(0x15400b97), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983673210, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_MOVE(0x15400b98), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983678918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_MOVE(0x15400b98), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983679376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_MOVE(0x15400b98), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983679710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_MOVE(0x15400b98), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983680126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_ANGLE_MOVE(0x15400b98), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983680543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_POS(0x15400b99), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983860418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_POS(0x15400b99), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983861085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_POS(0x15400b99), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983861460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_POS(0x15400b99), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983863585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_POS(0x15400b99), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983864918, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983866710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983867085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983867626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983868626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_FORE_AFT_MOVE(0x15400b9a), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983870960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_STATE(0x15400b9b), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984307960, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_STATE(0x15400b9b), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984309668, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_STATE(0x15400b9b), Area ID: ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), ElapsedRealtimeNanos: 4984310126, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_SWITCH(0x15400b9c), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983904626, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_SWITCH(0x15400b9c), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983904960, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_FOOTWELL_LIGHTS_SWITCH(0x15400b9c), Area ID: ROW_2_RIGHT|ROW_2_CENTER|ROW_2_LEFT(0x70), ElapsedRealtimeNanos: 4983905376, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983984793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983985210, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983986543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983987460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_POS(0x15400b9f), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983987876, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983964168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983964460, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983964793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983965210, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_CUSHION_SIDE_SUPPORT_MOVE(0x15400ba0), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983965543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983883418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983885293, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983885710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983886168, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_POS(0x15400ba1), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983886543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983932876, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983934376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983934710, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983935251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_LUMBAR_VERTICAL_MOVE(0x15400ba2), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983935543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_WALK_IN_POS(0x15400ba3), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983940043, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_WALK_IN_POS(0x15400ba3), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983940543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983923835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983924251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983925793, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983926251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_HEADREST_HEIGHT_POS_V2(0x15400ba4), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983926585, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_AIRBAGS_DEPLOYED(0x15400ba5), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983991251, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_AIRBAGS_DEPLOYED(0x15400ba5), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983991668, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_AIRBAGS_DEPLOYED(0x15400ba5), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983991960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_AIRBAGS_DEPLOYED(0x15400ba5), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983992501, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: SEAT_OCCUPANCY(0x15400bb0), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983665126, Status: AVAILABLE(0x0), Value: VACANT(0x1)}
+HalPropValue{Property ID: SEAT_OCCUPANCY(0x15400bb0), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983665626, Status: AVAILABLE(0x0), Value: VACANT(0x1)}
+HalPropValue{Property ID: SEAT_OCCUPANCY(0x15400bb0), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983665960, Status: AVAILABLE(0x0), Value: VACANT(0x1)}
+HalPropValue{Property ID: SEAT_OCCUPANCY(0x15400bb0), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983666418, Status: AVAILABLE(0x0), Value: VACANT(0x1)}
+HalPropValue{Property ID: SEAT_OCCUPANCY(0x15400bb0), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983666751, Status: AVAILABLE(0x0), Value: VACANT(0x1)}
+HalPropValue{Property ID: GLOVE_BOX_DOOR_POS(0x15400bf0), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984460210, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: READING_LIGHTS_STATE(0x15400f03), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984457043, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: READING_LIGHTS_STATE(0x15400f03), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984457418, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: READING_LIGHTS_STATE(0x15400f03), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984457835, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: READING_LIGHTS_STATE(0x15400f03), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984458293, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: READING_LIGHTS_STATE(0x15400f03), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4984458668, Status: AVAILABLE(0x0), Value: ON(0x1)}
+HalPropValue{Property ID: READING_LIGHTS_SWITCH(0x15400f04), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983617460, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: READING_LIGHTS_SWITCH(0x15400f04), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983617918, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: READING_LIGHTS_SWITCH(0x15400f04), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983618293, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: READING_LIGHTS_SWITCH(0x15400f04), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983619876, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: READING_LIGHTS_SWITCH(0x15400f04), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983621460, Status: AVAILABLE(0x0), Value: OFF(0x0)}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983968585, Status: AVAILABLE(0x0), Value: [UNKNOWN(0x0), FACE(0x1), FLOOR(0x2), FACE_AND_FLOOR(0x3), DEFROST(0x4), 5, DEFROST_AND_FLOOR(0x6), 7]}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983968960, Status: AVAILABLE(0x0), Value: [UNKNOWN(0x0), FACE(0x1), FLOOR(0x2), FACE_AND_FLOOR(0x3), DEFROST(0x4), 5, DEFROST_AND_FLOOR(0x6), 7]}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983969251, Status: AVAILABLE(0x0), Value: [UNKNOWN(0x0), FACE(0x1), FLOOR(0x2), FACE_AND_FLOOR(0x3), DEFROST(0x4), 5, DEFROST_AND_FLOOR(0x6), 7]}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983969668, Status: AVAILABLE(0x0), Value: [UNKNOWN(0x0), FACE(0x1), FLOOR(0x2), FACE_AND_FLOOR(0x3), DEFROST(0x4), 5, DEFROST_AND_FLOOR(0x6), 7]}
+HalPropValue{Property ID: HVAC_FAN_DIRECTION_AVAILABLE(0x15410511), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983969960, Status: AVAILABLE(0x0), Value: [UNKNOWN(0x0), FACE(0x1), FLOOR(0x2), FACE_AND_FLOOR(0x3), DEFROST(0x4), 5, DEFROST_AND_FLOOR(0x6), 7]}
+HalPropValue{Property ID: HVAC_TEMPERATURE_CURRENT(0x15600502), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983774335, Status: AVAILABLE(0x0), Value: 19.1 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_CURRENT(0x15600502), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983775376, Status: AVAILABLE(0x0), Value: 19.1 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_CURRENT(0x15600502), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983775793, Status: AVAILABLE(0x0), Value: 19.1 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_CURRENT(0x15600502), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983777335, Status: AVAILABLE(0x0), Value: 19.1 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_CURRENT(0x15600502), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983777960, Status: AVAILABLE(0x0), Value: 19.1 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983804960, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983805460, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983807126, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983807751, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+HalPropValue{Property ID: HVAC_TEMPERATURE_SET(0x15600503), Area ID: ROW_2_CENTER(0x20), ElapsedRealtimeNanos: 4983808085, Status: AVAILABLE(0x0), Value: 17.0 CELSIUS}
+HalPropValue{Property ID: DOOR_LOCK(0x16200b02), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984321835, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DOOR_LOCK(0x16200b02), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984322335, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DOOR_LOCK(0x16200b02), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984322751, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DOOR_LOCK(0x16200b02), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984323210, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: DOOR_CHILD_LOCK_ENABLED(0x16200b03), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984332835, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: DOOR_CHILD_LOCK_ENABLED(0x16200b03), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984333585, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: DOOR_POS(0x16400b00), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984462126, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_POS(0x16400b00), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984462543, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_POS(0x16400b00), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984462876, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_POS(0x16400b00), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984463960, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_POS(0x16400b00), Area ID: REAR(0x20000000), ElapsedRealtimeNanos: 4984464376, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_MOVE(0x16400b01), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4984334626, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_MOVE(0x16400b01), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4984335085, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_MOVE(0x16400b01), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4984335418, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: DOOR_MOVE(0x16400b01), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4984335835, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: TIRE_PRESSURE(0x17600309), Area ID: LEFT_FRONT(0x1), ElapsedRealtimeNanos: 4983994501, Status: AVAILABLE(0x0), Value: 200.0 KILOPASCAL}
+HalPropValue{Property ID: TIRE_PRESSURE(0x17600309), Area ID: RIGHT_FRONT(0x2), ElapsedRealtimeNanos: 4983994876, Status: AVAILABLE(0x0), Value: 200.0 KILOPASCAL}
+HalPropValue{Property ID: TIRE_PRESSURE(0x17600309), Area ID: LEFT_REAR(0x4), ElapsedRealtimeNanos: 4983996335, Status: AVAILABLE(0x0), Value: 200.0 KILOPASCAL}
+HalPropValue{Property ID: TIRE_PRESSURE(0x17600309), Area ID: RIGHT_REAR(0x8), ElapsedRealtimeNanos: 4983998085, Status: AVAILABLE(0x0), Value: 200.0 KILOPASCAL}
+HalPropValue{Property ID: CRITICALLY_LOW_TIRE_PRESSURE(0x1760030a), Area ID: LEFT_FRONT(0x1), ElapsedRealtimeNanos: 4984189585, Status: AVAILABLE(0x0), Value: 137.0 KILOPASCAL}
+HalPropValue{Property ID: CRITICALLY_LOW_TIRE_PRESSURE(0x1760030a), Area ID: RIGHT_FRONT(0x2), ElapsedRealtimeNanos: 4984192085, Status: AVAILABLE(0x0), Value: 137.0 KILOPASCAL}
+HalPropValue{Property ID: CRITICALLY_LOW_TIRE_PRESSURE(0x1760030a), Area ID: RIGHT_REAR(0x8), ElapsedRealtimeNanos: 4984193710, Status: AVAILABLE(0x0), Value: 137.0 KILOPASCAL}
+HalPropValue{Property ID: CRITICALLY_LOW_TIRE_PRESSURE(0x1760030a), Area ID: LEFT_REAR(0x4), ElapsedRealtimeNanos: 4984195460, Status: AVAILABLE(0x0), Value: 137.0 KILOPASCAL}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4984207668, Status: AVAILABLE(0x0), Value: [-1000, 3900, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4984208710, Status: AVAILABLE(0x0), Value: [-600, 4000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4984209210, Status: AVAILABLE(0x0), Value: [-200, 4000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4984209668, Status: AVAILABLE(0x0), Value: [200, 4000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4984210418, Status: AVAILABLE(0x0), Value: [600, 4000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4984211876, Status: AVAILABLE(0x0), Value: [1000, 3900, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4984213460, Status: AVAILABLE(0x0), Value: [-1000, -900, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4984214126, Status: AVAILABLE(0x0), Value: [-600, -1000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4984214501, Status: AVAILABLE(0x0), Value: [-200, -1000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4984214876, Status: AVAILABLE(0x0), Value: [200, -1000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4984215293, Status: AVAILABLE(0x0), Value: [600, -1000, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_POSITION(0x18410c20), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4984217085, Status: AVAILABLE(0x0), Value: [1000, -900, 0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4983791210, Status: AVAILABLE(0x0), Value: [85, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4983792168, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4983792668, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4983793335, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4983793710, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4983794043, Status: AVAILABLE(0x0), Value: [85, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4983794835, Status: AVAILABLE(0x0), Value: [85, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4983796626, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4983798335, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4983798710, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4983799126, Status: AVAILABLE(0x0), Value: [75, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_FIELD_OF_VIEW(0x18410c22), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4983799501, Status: AVAILABLE(0x0), Value: [85, 45]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4983816710, Status: AVAILABLE(0x0), Value: [150, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4983819543, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4983820251, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4983821960, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4983830376, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4983832210, Status: AVAILABLE(0x0), Value: [150, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4983836085, Status: AVAILABLE(0x0), Value: [150, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4983836460, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4983838335, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4983840168, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4983840710, Status: AVAILABLE(0x0), Value: [150, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_DETECTION_RANGE(0x18410c23), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4983841043, Status: AVAILABLE(0x0), Value: [150, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4983948126, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4983948793, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4983949126, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4983949543, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4983949835, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4983950126, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4983950501, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4983950793, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4983951085, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4983951668, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4983952043, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 3000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_SUPPORTED_RANGES(0x18410c24), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4983952418, Status: AVAILABLE(0x0), Value: [150, 999, 1000, 1999, 2000, 4000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4984377751, Status: AVAILABLE(0x0), Value: [2000, 10]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4984382251, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4984384126, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4984384501, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4984384793, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4984385085, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4984385460, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4984385668, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4984385876, Status: AVAILABLE(0x0), Value: []}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4984386126, Status: AVAILABLE(0x0), Value: [1000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4984387710, Status: AVAILABLE(0x0), Value: [2000, 50]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_MEASURED_DISTANCE(0x18410c25), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4984388293, Status: AVAILABLE(0x0), Value: [2000]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x1), ElapsedRealtimeNanos: 4984394126, Status: AVAILABLE(0x0), Value: [0.924, 0.0, 0.0, 0.383]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x2), ElapsedRealtimeNanos: 4984395876, Status: AVAILABLE(0x0), Value: [1.0, 0.0, 0.0, 0.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x4), ElapsedRealtimeNanos: 4984397210, Status: AVAILABLE(0x0), Value: [1.0, 0.0, 0.0, 0.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x8), ElapsedRealtimeNanos: 4984398376, Status: AVAILABLE(0x0), Value: [1.0, 0.0, 0.0, 0.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x10), ElapsedRealtimeNanos: 4984398876, Status: AVAILABLE(0x0), Value: [1.0, 0.0, 0.0, 0.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x20), ElapsedRealtimeNanos: 4984399335, Status: AVAILABLE(0x0), Value: [0.924, 0.0, 0.0, -0.383]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x40), ElapsedRealtimeNanos: 4984400043, Status: AVAILABLE(0x0), Value: [60.0, 61.0, 62.0, 63.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x80), ElapsedRealtimeNanos: 4984400418, Status: AVAILABLE(0x0), Value: [70.0, 71.0, 72.0, 73.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x100), ElapsedRealtimeNanos: 4984400793, Status: AVAILABLE(0x0), Value: [81.0, 82.0, 83.0, 84.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x200), ElapsedRealtimeNanos: 4984401210, Status: AVAILABLE(0x0), Value: [90.0, 91.0, 92.0, 93.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x400), ElapsedRealtimeNanos: 4984401543, Status: AVAILABLE(0x0), Value: [100.0, 101.0, 102.0, 103.0]}
+HalPropValue{Property ID: ULTRASONICS_SENSOR_ORIENTATION(0x18610c21), Area ID: UNKNOWN_AREA_ID(0x800), ElapsedRealtimeNanos: 4984403210, Status: AVAILABLE(0x0), Value: [110.0, 111.0, 112.0, 113.0]}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x21202a11), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983923085, Status: AVAILABLE(0x0), Value: FALSE}
+Can not get property value for property: VENDOR_PROPERTY(0x21400f34) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: VENDOR_PROPERTY(0x21400f37), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 13019736463, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x21402a11), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983612668, Status: AVAILABLE(0x0), Value: 0}
+Can not get property value for property: VENDOR_PROPERTY(0x21402a13) in areaId: GLOBAL(0x0)
+Can not get property value for property: VENDOR_PROPERTY(0x21410f35) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: VENDOR_PROPERTY(0x21602a11), Area ID: GLOBAL(0x0), ElapsedRealtimeNanos: 4983936085, Status: AVAILABLE(0x0), Value: 0.0}
+Can not get property value for property: VENDOR_PROPERTY(0x21700f38) in areaId: GLOBAL(0x0)
+Can not get property value for property: VENDOR_PROPERTY(0x21702a12) in areaId: GLOBAL(0x0)
+HalPropValue{Property ID: VENDOR_PROPERTY(0x23400103), Area ID: FRONT_WINDSHIELD(0x1), ElapsedRealtimeNanos: 4983610918, Status: AVAILABLE(0x0), Value: 1}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x23400103), Area ID: REAR_WINDSHIELD(0x2), ElapsedRealtimeNanos: 4983611668, Status: AVAILABLE(0x0), Value: 0}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x23400103), Area ID: ROOF_TOP_1(0x10000), ElapsedRealtimeNanos: 4983612043, Status: AVAILABLE(0x0), Value: -1}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x25600102), Area ID: ROW_2_CENTER|ROW_2_LEFT|ROW_1_LEFT(0x31), ElapsedRealtimeNanos: 4984354751, Status: AVAILABLE(0x0), Value: 1.0}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x25600102), Area ID: ROW_2_RIGHT|ROW_1_RIGHT(0x44), ElapsedRealtimeNanos: 4984355335, Status: AVAILABLE(0x0), Value: 2.0}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x26200101), Area ID: ROW_1_LEFT(0x1), ElapsedRealtimeNanos: 4983602335, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x26200101), Area ID: ROW_1_RIGHT(0x4), ElapsedRealtimeNanos: 4983603293, Status: AVAILABLE(0x0), Value: TRUE}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x26200101), Area ID: ROW_2_LEFT(0x10), ElapsedRealtimeNanos: 4983603793, Status: AVAILABLE(0x0), Value: FALSE}
+HalPropValue{Property ID: VENDOR_PROPERTY(0x26200101), Area ID: ROW_2_RIGHT(0x40), ElapsedRealtimeNanos: 4983604335, Status: AVAILABLE(0x0), Value: FALSE}

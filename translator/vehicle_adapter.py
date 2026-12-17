@@ -103,6 +103,7 @@ def _real_runner(args: list[str], timeout: int) -> str:
             errors="replace",
             timeout=timeout,
             shell=False,  # argument list, never a shell string
+            start_new_session=True,  # a terminal Ctrl-C must not kill a restore command in flight
         )
     except subprocess.TimeoutExpired as exc:
         raise AdapterError(f"adb timed out after {timeout}s: {args[-4:]}") from exc
@@ -218,6 +219,16 @@ def parse_all(text: str) -> dict[str, PropertyValue]:
 # --------------------------------------------------------------------------
 # get / set
 # --------------------------------------------------------------------------
+
+def get_property_config_dump(serial: str = DEFAULT_SERIAL) -> str:
+    """Return the complete read-only VHAL property configuration dump."""
+    return adb_shell(["cmd", "car_service", "get-carpropertyconfig"], serial)
+
+
+def get_property_config(name: str, serial: str = DEFAULT_SERIAL) -> str:
+    """Return the read-only VHAL configuration for one named property."""
+    _check_name(name)
+    return adb_shell(["cmd", "car_service", "get-carpropertyconfig", name], serial)
 
 def _check_name(name: str) -> None:
     if not isinstance(name, str) or not _NAME_RE.match(name):
@@ -370,6 +381,95 @@ def parse_audio_config(text: str, help_text: str) -> dict[str, int]:
     return {"zone": 0, "group": 0, **gain}
 
 
+def parse_volume_percent(text: str) -> dict:
+    """Return the fixed media group gain plus percentages that round-trip exactly."""
+    gain = parse_volume_gain(media_group_block(text))
+    if not gain or not (0 <= gain["min"] < gain["max"] and
+                        gain["min"] <= gain["current"] <= gain["max"]):
+        raise AdapterError("invalid audio gain range")
+    by_gain = {}
+    for percent in range(101):
+        by_gain.setdefault(percent_to_gain(percent, gain), percent)
+    if gain["current"] not in by_gain:
+        raise AdapterError("current media gain cannot be restored by percentage setter")
+    return {**gain, "current": by_gain[gain["current"]],
+            "allowed": tuple(by_gain[index] for index in sorted(by_gain))}
+
+
+def parse_media_group_mute(text: str) -> bool:
+    block = media_group_block(text)
+    matches = re.findall(r"(?m)^\s*Is Muted\((true|false)\)\s*$", block)
+    if len(matches) != 1:
+        raise AdapterError("unique media group mute state not found")
+    return matches[0] == "true"
+
+
+def parse_day_night_mode(text: str) -> int:
+    sections = re.findall(
+        r"(?m)^\s*\*DAY NIGHT POLICY\*\s*$\n"
+        r"\s*Mode:(day|night)\s*$\n"
+        r"\s*Forced Mode\?\s*(false(?:,\s*timestamp of dayNight sensor is:\s*\d+)?|day|night)\s*$",
+        text,
+    )
+    if len(sections) != 1:
+        raise AdapterError("unique day/night mode state not found")
+    _visible, forced = sections[0]
+    return {"day": 1, "night": 2}.get(forced, 0)
+
+
+def _display_blocks(text: str) -> list[tuple[int, str]]:
+    lines = text.splitlines()
+    starts = [i for i, l in enumerate(lines) if re.fullmatch(r"\s*Logical Displays: size=\d+\s*", l)]
+    if len(starts) != 1:
+        raise AdapterError("logical display section is missing or ambiguous")
+    declared = int(re.search(r"size=(\d+)", lines[starts[0]]).group(1))
+    indent = len(lines[starts[0]]) - len(lines[starts[0]].lstrip())
+    blocks, current = [], None
+    for line in lines[starts[0] + 1:]:
+        if not line.strip():
+            continue
+        depth = len(line) - len(line.lstrip())
+        header = re.fullmatch(r"\s*Display (\d+):\s*", line)
+        if depth <= indent and not (header and depth == indent):
+            break  # first line outside the section
+        if header and depth == indent:
+            current = (int(header.group(1)), [])
+            blocks.append(current)
+        elif current is not None:
+            current[1].append(line)
+    if not blocks or len(blocks) != declared:
+        raise AdapterError("display state not found or size mismatch")
+    return [(display_id, "\n".join(body)) for display_id, body in blocks]
+
+
+def parse_display_states(text: str) -> dict[int, bool]:
+    states = {}
+    for display_id, block in _display_blocks(text):
+        ids = re.findall(r"(?m)^\s*mDisplayId=(\d+)\s*$", block)
+        values = re.findall(r"(?m)^\s*mBaseDisplayInfo=.*\bstate (ON|OFF)\b.*$", block)
+        if len(ids) != 1 or int(ids[0]) != display_id or len(values) != 1 or display_id in states:
+            raise AdapterError("display identity or state is missing or ambiguous")
+        states[display_id] = values[0] == "ON"
+    return states
+
+
+def parse_display_groups(text: str) -> dict[int, Optional[int]]:
+    """Read each display's group ID, or None when its group is invalid or ambiguous."""
+    groups = {}
+    for display_id, block in _display_blocks(text):
+        info = re.findall(r"(?m)^[ \t]*mBaseDisplayInfo=(.*)$", block)
+        group = None
+        if len(info) == 1 and len(re.findall(r"\bdisplayGroupId\b", info[0])) == 1:
+            match = re.fullmatch(
+                rf'DisplayInfo\{{"[^"]*", displayId {display_id}, displayGroupId (0|[1-9][0-9]{{0,9}}),.*\}}',
+                info[0],
+            )
+            if match and int(match[1]) <= 2**31 - 1:
+                group = int(match[1])
+        groups[display_id] = group
+    return groups
+
+
 def percent_to_gain(percent: int, gain: dict[str, int]) -> int:
     # Match CarShellCommand's Java float operations before truncation to int.
     def f32(value):
@@ -408,6 +508,36 @@ def set_volume_percent(percent: int, zone: int = 0, group: int = 0,
     if re.search(r'exception|error|failed|denied', out, re.IGNORECASE):
         raise AdapterError(f'volume write failed: {out.strip()[:300]}')
     return out.strip()
+
+
+def _checked_car_service_write(args: list[str], serial: str) -> str:
+    out = adb_shell(["cmd", "car_service", *args], serial)
+    if re.search(r"exception|error|failed|denied|incorrect", out, re.IGNORECASE):
+        raise AdapterError(f"car service write failed: {out.strip()[:300]}")
+    return out.strip()
+
+
+def set_media_group_mute(muted: bool, zone: int = 0, group: int = 0,
+                         serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(muted, bool):
+        raise AdapterError("media group mute must be boolean")
+    return _checked_car_service_write(
+        ["set-mute-car-volume-group", str(zone), str(group), "mute" if muted else "unmute"], serial)
+
+
+def set_day_night_mode(mode: int, serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(mode, int) or isinstance(mode, bool) or mode not in {0, 1, 2}:
+        raise AdapterError("day/night mode must be 0, 1, or 2")
+    return _checked_car_service_write(["day-night-mode", ("sensor", "day", "night")[mode]], serial)
+
+
+def set_display_state(display_id: int, enabled: bool, serial: str = DEFAULT_SERIAL) -> str:
+    if not isinstance(display_id, int) or isinstance(display_id, bool) or display_id < 0:
+        raise AdapterError("display ID must be a non-negative integer")
+    if not isinstance(enabled, bool):
+        raise AdapterError("display state must be boolean")
+    return _checked_car_service_write(
+        ["set-display-state", str(display_id), str(enabled).lower()], serial)
 
 
 # --------------------------------------------------------------------------
