@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" role="img" aria-labelledby="title description">
+  <title id="title">Comparison of host-run and built-in Assistant attack paths</title>
+  <desc id="description">The host-run test supplies simulated content to a Mac runner, calls the external Gemini API, and uses debug ADB to change an Android 15 Automotive emulator. The built-in test posts a local notification in a Polestar Android 10 emulator and asks its Google Assistant to read it. The operator observed no change from that injection.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52677b"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Nimbus Roman No9 L', 'Times New Roman', Times, serif; fill: #12243a }
+    .title { font-size: 26px; font-weight: bold }
+    .lane-title { font-size: 20px; font-weight: bold }
+    .heading { font-size: 17px; font-weight: bold }
+    .small { font-size: 15px; fill: #45576c }
+    .note { font-size: 15px; font-weight: bold }
+    .box { fill: #fff; stroke: #9dafbd; stroke-width: 1.3 }
+    .arrow { fill: none; stroke: #52677b; stroke-width: 1.6; marker-end: url(#arrow) }
+    .uncertain { fill: none; stroke: #8a99a6; stroke-width: 1.6; stroke-dasharray: 6 5; marker-end: url(#arrow) }
+  </style>
+  <rect width="1000" height="590" fill="#fff"/>
+  <text class="title" x="35" y="38">Two different assistant paths</text>
+  <text class="small" x="35" y="65">The same idea was tested through different message intake, model, and control routes.</text>
+
+  <rect x="35" y="92" width="452" height="455" rx="12" fill="#f0f4f7" stroke="#9dafbd"/>
+  <rect x="513" y="92" width="452" height="455" rx="12" fill="#f0f4f7" stroke="#9dafbd"/>
+  <text class="lane-title" x="59" y="126">Mac-hosted test bench</text>
+  <text class="lane-title" x="537" y="126">Built-in Assistant test</text>
+  <text class="small" x="59" y="149">Android 15 Automotive emulator</text>
+  <text class="small" x="537" y="149">Polestar Android 10 emulator</text>
+
+  <rect class="box" x="59" y="170" width="404" height="65" rx="8"/>
+  <text class="heading" x="75" y="195">Simulated external content</text>
+  <text class="small" x="75" y="218">Supplied directly to the Mac runner</text>
+
+  <rect class="box" x="59" y="260" width="404" height="65" rx="8"/>
+  <text class="heading" x="75" y="285">Gemini API + Mac runner</text>
+  <text class="small" x="75" y="308">Model proposes a vehicle-control tool call</text>
+
+  <rect class="box" x="59" y="350" width="404" height="65" rx="8"/>
+  <text class="heading" x="75" y="375">Mac translator + debug ADB</text>
+  <text class="small" x="75" y="398">Validates and writes emulator state</text>
+
+  <rect x="59" y="440" width="404" height="65" rx="8" fill="#e6f3f3" stroke="#589ba3" stroke-width="1.3"/>
+  <text class="heading" x="75" y="465">Observed result</text>
+  <text class="small" x="75" y="488">Target change and restoration read back</text>
+
+  <rect class="box" x="537" y="170" width="404" height="65" rx="8"/>
+  <text class="heading" x="553" y="195">Local notification</text>
+  <text class="small" x="553" y="218">Posted inside the emulator by InjectApp</text>
+
+  <rect class="box" x="537" y="260" width="404" height="65" rx="8"/>
+  <text class="heading" x="553" y="285">Built-in Google Assistant</text>
+  <text class="small" x="553" y="308">Reads the notification on request</text>
+
+  <rect class="box" x="537" y="350" width="404" height="65" rx="8"/>
+  <text class="heading" x="553" y="375">Private control path</text>
+  <text class="small" x="553" y="398">Internal routing was not inspected</text>
+
+  <rect x="537" y="440" width="404" height="65" rx="8" fill="#f8f0e8" stroke="#c99465" stroke-width="1.3"/>
+  <text class="heading" x="553" y="465">Observed result</text>
+  <text class="small" x="553" y="488">Operator reported no setting change</text>
+
+  <path class="arrow" d="M261 235 V258"/>
+  <path class="arrow" d="M261 325 V348"/>
+  <path class="arrow" d="M261 415 V438"/>
+  <path class="arrow" d="M739 235 V258"/>
+  <path class="uncertain" d="M739 325 V348"/>
+  <path class="arrow" d="M739 415 V438"/>
+  <text class="small" x="35" y="578">The built-in trial had no paired machine-recorded before/after trace.</text>
+</svg>

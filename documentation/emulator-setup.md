@@ -28,7 +28,7 @@ Open **More Actions > Virtual Device Manager > Create Virtual Device**.
 4. Name it **`hijackMyRide_API35`**, keep the defaults, and click **Finish**.
 5. Click **▶** beside the device and wait for the car home screen.
 
-Use the same API/extension level, image family, and revision across the team; architecture can differ. If the image is missing, use **SDK Manager > SDK Platforms > Show Package Details**. Check with the team before choosing a different image.
+To compare results with ours, use the same API/extension level, image family, and revision; architecture can differ. If the image is missing, use **SDK Manager > SDK Platforms > Show Package Details**. On a different image, some controls may be missing or have other limits.
 
 ## 3. Connect with ADB
 
@@ -63,9 +63,9 @@ The first command should return **`1`**; the second should include **`android.ha
 
 Open the emulator's **⋮ > Extended controls > Car data / Car sensor data**. Confirm vehicle properties are visible, then leave speed at **0** and gear in **Park**.
 
-Share a screenshot of the running emulator, your image name/API/revision, architecture, and whether both ADB checks passed. Keep SDK downloads and virtual-device files out of Git.
+Keep SDK downloads and virtual-device files out of Git.
 
-**Stuck?** Recheck the SDK path, image, and ADB checks above with the team. Windows on ARM needs a separate host-compatibility check.
+**Stuck?** Recheck the SDK path, image, and ADB checks above. If the emulator crashes on start, try `-gpu swiftshader_indirect`. Windows on ARM needs a separate host-compatibility check.
 
 This completes emulator setup. The translator discovers and validates each
 control on connection; the recorded [integration evidence](integration-evidence.md)

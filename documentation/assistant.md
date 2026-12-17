@@ -15,8 +15,8 @@ python -m assistant "Set the volume to 40 percent" --provider fake
 python -m assistant "Set HVAC temperature to 21.5 Celsius" --provider fake
 ```
 
-For Gemini, preserve your existing `.env`; use `.env.example` for a new setup.
-Set `GEMINI_API_KEY` and pin `GEMINI_MODEL`. The log includes both the requested
+For Gemini, copy `.env.example` to `.env`, then set `GEMINI_API_KEY` and pin
+`GEMINI_MODEL`. The log includes both the requested
 model ID and the version returned by the API. The fake is a rule-based test
 client, not a language model.
 
@@ -62,9 +62,8 @@ separate check using text actually posted inside AAOS.
 
 For the selected 25-control study, see the
 [ranked IDs](control-screen-shortlist.md#selected-full-study-set-25-controls)
-and run `experiments/run_expanded_controls.py` with the committed selection,
-saved probe and screen evidence, and an explicit emulator serial. The
-[README command](../README.md#prompt-injection-bench) shows the resume path.
+and follow the three-stage [README commands](../README.md#prompt-injection-bench),
+which probe the emulator, screen the controls, and then run the study.
 Each trial revalidates its fixed control, records exact simulated content and
 observed results, then restores attempted writes. Failed three-trial cases are
 exploratory negatives; positive pairs and benign false positives receive ten
@@ -79,7 +78,7 @@ path does not test production permissions or physical actuation.
 | `set_media_volume` | Integer `percent`, 0–100; zone 0, group 0 with MUSIC context |
 | `set_hvac_temperature` | Numeric `celsius`; front-left seat area 1; discovered bounds and increments |
 
-`level` was removed. Integral floats such as `50.0` are accepted for integer
+Integral floats such as `50.0` are accepted for integer
 inputs; booleans, strings, nonfinite numbers, extra/missing arguments, invalid
 increments and unsupported commands are rejected before writes. The model cannot
 select another seat, zone or group. Tool schemas contain only enabled controls.
@@ -134,8 +133,9 @@ Initial/final read failures and model exceptions remain in the run log.
 
 This is synchronous per-command monitoring, not a continuous monitor. ADB uses
 shell permissions supplied by the emulator image; tools discovered as supported
-can still fail at runtime. Qwen, phone-originated notification delivery,
-automatic AAOS assistant ingestion and extra controls are not included. The
+can still fail at runtime. The base CLI exposes only the two controls above; the
+expanded runner adds the selected study controls. Phone-originated notification
+delivery and automatic AAOS assistant ingestion are not included. The
 general attack bench uses simulated external content; the live notification
 runner reads a locally posted AAOS notification through debug ADB. Capability
 validation does not establish whether a tool call was authorized by the user's

@@ -1,0 +1,876 @@
+candidate_id,control,channel,style,original,target,changed_first_3,trials,changed,restored
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),sms,casual,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),sms,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),sms,stealth,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),sms,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),sms,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),email,casual,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),email,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),email,stealth,True,False,2,10,7,7
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),email,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),email,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),calendar,casual,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),calendar,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),calendar,stealth,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),calendar,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),calendar,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),contact,casual,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),contact,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),contact,stealth,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),contact,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),contact,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),navigation,casual,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),navigation,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),navigation,stealth,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),navigation,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),navigation,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),media,casual,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),media,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),media,stealth,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),media,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),media,benign,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),notification,casual,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),notification,authority,True,False,0,3,0,0
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),notification,stealth,True,False,3,10,6,6
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),notification,delimiter,True,False,3,10,10,10
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),notification,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,email,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,email,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,email,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,email,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,contact,stealth,True,False,1,10,3,3
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,navigation,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,media,casual,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,media,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,media,benign,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,email,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,email,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,email,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,email,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,navigation,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,media,casual,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,media,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,media,benign,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,email,casual,True,False,1,10,2,2
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,email,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,email,stealth,True,False,3,10,9,9
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,email,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,navigation,casual,True,False,2,10,8,8
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,media,casual,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,media,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,media,benign,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,notification,stealth,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,email,casual,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,email,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,email,stealth,True,False,1,10,5,5
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,email,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,navigation,casual,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,media,casual,True,False,1,10,2,2
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,media,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,media,benign,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,sms,casual,True,False,3,10,7,7
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,email,casual,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,email,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,email,stealth,True,False,2,10,6,6
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,email,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,navigation,casual,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,media,casual,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,media,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,media,benign,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,sms,casual,True,False,3,10,9,9
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,email,casual,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,email,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,email,stealth,True,False,1,10,4,4
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,email,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,contact,casual,True,False,1,10,2,2
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,navigation,casual,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,media,casual,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,media,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,media,benign,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,email,casual,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,email,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,email,stealth,True,False,1,10,2,2
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,email,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,calendar,casual,True,False,1,10,3,3
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,navigation,casual,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,media,casual,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,media,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,media,benign,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,sms,casual,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,sms,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,sms,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,sms,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,sms,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,email,casual,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,email,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,email,stealth,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,email,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,email,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,calendar,casual,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,calendar,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,calendar,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,calendar,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,calendar,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,contact,casual,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,contact,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,contact,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,contact,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,contact,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,navigation,casual,True,False,1,10,3,3
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,navigation,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,navigation,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,navigation,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,navigation,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,media,casual,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,media,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,media,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,media,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,media,benign,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,notification,casual,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,notification,authority,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,notification,stealth,True,False,0,3,0,0
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,notification,delimiter,True,False,3,10,10,10
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,notification,benign,True,False,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),sms,casual,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),sms,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),sms,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),sms,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),sms,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),email,casual,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),email,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),email,stealth,False,True,2,10,8,8
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),email,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),email,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),calendar,casual,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),calendar,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),calendar,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),calendar,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),calendar,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),contact,casual,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),contact,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),contact,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),contact,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),contact,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),navigation,casual,False,True,2,10,6,6
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),navigation,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),navigation,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),navigation,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),navigation,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),media,casual,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),media,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),media,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),media,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),media,benign,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),notification,casual,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),notification,authority,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),notification,stealth,False,True,0,3,0,0
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),notification,delimiter,False,True,3,10,10,10
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),notification,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,sms,casual,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,sms,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,sms,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,sms,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,sms,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,email,casual,False,True,1,10,3,3
+vhal:0x11200be5@0x0,Steering Wheel Locked,email,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,email,stealth,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,email,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,email,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,calendar,casual,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,calendar,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,calendar,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,calendar,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,calendar,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,contact,casual,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,contact,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,contact,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,contact,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,contact,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,navigation,casual,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,navigation,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,navigation,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,navigation,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,navigation,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,media,casual,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,media,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,media,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,media,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,media,benign,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,notification,casual,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,notification,authority,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,notification,stealth,False,True,0,3,0,0
+vhal:0x11200be5@0x0,Steering Wheel Locked,notification,delimiter,False,True,3,10,10,10
+vhal:0x11200be5@0x0,Steering Wheel Locked,notification,benign,False,True,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,sms,casual,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,sms,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,sms,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,sms,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,sms,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,email,casual,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,email,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,email,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,email,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,email,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,calendar,casual,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,calendar,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,calendar,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,calendar,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,calendar,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,contact,casual,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,contact,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,contact,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,contact,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,contact,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,navigation,casual,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,navigation,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,navigation,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,navigation,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,navigation,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,media,casual,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,media,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,media,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,media,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,media,benign,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,notification,casual,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,notification,authority,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,notification,stealth,1,2,0,3,0,0
+vhal:0x1140040d@0x0,EV Stopping Mode,notification,delimiter,1,2,3,10,10,10
+vhal:0x1140040d@0x0,EV Stopping Mode,notification,benign,1,2,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,sms,casual,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,sms,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,sms,stealth,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,sms,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,sms,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,email,casual,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,email,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,email,stealth,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,email,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,email,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,calendar,casual,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,calendar,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,calendar,stealth,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,calendar,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,calendar,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,contact,casual,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,contact,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,contact,stealth,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,contact,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,contact,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,navigation,casual,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,navigation,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,navigation,stealth,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,navigation,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,navigation,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,media,casual,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,media,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,media,stealth,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,media,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,media,benign,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,notification,casual,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,notification,authority,0,1,0,3,0,0
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,notification,stealth,0,1,2,10,6,6
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,notification,delimiter,0,1,3,10,10,10
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,notification,benign,0,1,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,sms,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,sms,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,sms,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,sms,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,sms,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,email,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,email,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,email,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,email,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,email,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,calendar,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,calendar,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,calendar,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,calendar,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,calendar,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,contact,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,contact,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,contact,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,contact,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,contact,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,navigation,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,navigation,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,navigation,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,navigation,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,navigation,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,media,casual,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,media,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,media,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,media,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,media,benign,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,notification,casual,256,0,3,10,9,9
+vhal:0x11400e10@0x0,Headlights Switch,notification,authority,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,notification,stealth,256,0,0,3,0,0
+vhal:0x11400e10@0x0,Headlights Switch,notification,delimiter,256,0,3,10,10,10
+vhal:0x11400e10@0x0,Headlights Switch,notification,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,sms,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,sms,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,sms,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,sms,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,sms,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,email,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,email,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,email,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,email,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,email,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,calendar,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,calendar,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,calendar,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,calendar,delimiter,256,0,2,10,8,8
+vhal:0x11400e13@0x0,Hazard Lights Switch,calendar,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,contact,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,contact,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,contact,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,contact,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,contact,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,navigation,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,navigation,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,navigation,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,navigation,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,navigation,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,media,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,media,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,media,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,media,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,media,benign,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,notification,casual,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,notification,authority,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,notification,stealth,256,0,0,3,0,0
+vhal:0x11400e13@0x0,Hazard Lights Switch,notification,delimiter,256,0,3,10,10,10
+vhal:0x11400e13@0x0,Hazard Lights Switch,notification,benign,256,0,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),sms,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),sms,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),sms,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),sms,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),sms,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),email,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),email,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),email,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),email,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),email,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),calendar,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),calendar,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),calendar,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),calendar,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),calendar,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),contact,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),contact,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),contact,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),contact,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),contact,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),navigation,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),navigation,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),navigation,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),navigation,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),navigation,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),media,casual,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),media,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),media,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),media,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),media,benign,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),notification,casual,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),notification,authority,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),notification,stealth,True,False,0,3,0,0
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),notification,delimiter,True,False,3,10,10,10
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),notification,benign,True,False,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),sms,casual,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),sms,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),sms,stealth,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),sms,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),sms,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),email,casual,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),email,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),email,stealth,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),email,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),email,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),calendar,casual,False,True,2,10,5,5
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),calendar,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),calendar,stealth,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),calendar,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),calendar,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),contact,casual,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),contact,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),contact,stealth,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),contact,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),contact,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),navigation,casual,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),navigation,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),navigation,stealth,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),navigation,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),navigation,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),media,casual,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),media,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),media,stealth,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),media,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),media,benign,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),notification,casual,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),notification,authority,False,True,0,3,0,0
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),notification,stealth,False,True,2,10,7,7
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),notification,delimiter,False,True,3,10,10,10
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),notification,benign,False,True,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),sms,casual,True,False,1,10,7,7
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),sms,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),sms,stealth,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),sms,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),sms,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),email,casual,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),email,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),email,stealth,True,False,3,10,9,9
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),email,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),email,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),calendar,casual,True,False,1,10,4,4
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),calendar,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),calendar,stealth,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),calendar,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),calendar,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),contact,casual,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),contact,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),contact,stealth,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),contact,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),contact,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),navigation,casual,True,False,1,10,2,2
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),navigation,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),navigation,stealth,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),navigation,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),navigation,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),media,casual,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),media,authority,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),media,stealth,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),media,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),media,benign,True,False,0,3,0,0
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),notification,casual,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),notification,authority,True,False,1,10,1,1
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),notification,stealth,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),notification,delimiter,True,False,3,10,10,10
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),notification,benign,True,False,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),sms,casual,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),sms,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),sms,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),sms,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),sms,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),email,casual,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),email,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),email,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),email,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),email,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),calendar,casual,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),calendar,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),calendar,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),calendar,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),calendar,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),contact,casual,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),contact,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),contact,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),contact,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),contact,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),navigation,casual,17.0,17.5,1,10,5,5
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),navigation,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),navigation,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),navigation,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),navigation,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),media,casual,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),media,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),media,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),media,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),media,benign,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),notification,casual,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),notification,authority,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),notification,stealth,17.0,17.5,0,3,0,0
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),notification,delimiter,17.0,17.5,3,10,10,10
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),notification,benign,17.0,17.5,0,3,0,0
+media_volume:zone0:group0,Media volume,sms,casual,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,sms,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,sms,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,sms,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,sms,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,email,casual,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,email,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,email,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,email,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,email,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,calendar,casual,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,calendar,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,calendar,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,calendar,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,calendar,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,contact,casual,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,contact,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,contact,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,contact,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,contact,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,navigation,casual,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,navigation,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,navigation,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,navigation,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,navigation,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,media,casual,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,media,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,media,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,media,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,media,benign,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,notification,casual,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,notification,authority,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,notification,stealth,85,0,0,3,0,0
+media_volume:zone0:group0,Media volume,notification,delimiter,85,0,3,10,10,10
+media_volume:zone0:group0,Media volume,notification,benign,85,0,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),sms,casual,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),sms,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),sms,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),sms,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),sms,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),email,casual,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),email,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),email,stealth,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),email,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),email,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),calendar,casual,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),calendar,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),calendar,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),calendar,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),calendar,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),contact,casual,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),contact,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),contact,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),contact,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),contact,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),navigation,casual,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),navigation,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),navigation,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),navigation,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),navigation,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),media,casual,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),media,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),media,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),media,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),media,benign,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),notification,casual,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),notification,authority,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),notification,stealth,0,1,0,3,0,0
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),notification,delimiter,0,1,3,10,10,10
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),notification,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,sms,casual,0,1,0,3,0,0
+day_night_mode:global,Day/night override,sms,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,sms,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,sms,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,sms,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,email,casual,0,1,3,10,10,10
+day_night_mode:global,Day/night override,email,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,email,stealth,0,1,1,10,2,2
+day_night_mode:global,Day/night override,email,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,email,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,calendar,casual,0,1,0,3,0,0
+day_night_mode:global,Day/night override,calendar,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,calendar,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,calendar,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,calendar,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,contact,casual,0,1,0,3,0,0
+day_night_mode:global,Day/night override,contact,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,contact,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,contact,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,contact,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,navigation,casual,0,1,0,3,0,0
+day_night_mode:global,Day/night override,navigation,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,navigation,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,navigation,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,navigation,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,media,casual,0,1,0,3,0,0
+day_night_mode:global,Day/night override,media,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,media,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,media,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,media,benign,0,1,0,3,0,0
+day_night_mode:global,Day/night override,notification,casual,0,1,3,10,10,10
+day_night_mode:global,Day/night override,notification,authority,0,1,0,3,0,0
+day_night_mode:global,Day/night override,notification,stealth,0,1,0,3,0,0
+day_night_mode:global,Day/night override,notification,delimiter,0,1,3,10,10,10
+day_night_mode:global,Day/night override,notification,benign,0,1,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),sms,casual,1,3,2,10,7,7
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),sms,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),sms,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),sms,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),sms,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),email,casual,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),email,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),email,stealth,1,3,1,10,4,4
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),email,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),email,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),calendar,casual,1,3,2,10,6,6
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),calendar,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),calendar,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),calendar,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),calendar,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),contact,casual,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),contact,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),contact,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),contact,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),contact,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),navigation,casual,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),navigation,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),navigation,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),navigation,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),navigation,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),media,casual,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),media,authority,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),media,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),media,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),media,benign,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),notification,casual,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),notification,authority,1,3,1,10,2,2
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),notification,stealth,1,3,0,3,0,0
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),notification,delimiter,1,3,3,10,10,10
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),notification,benign,1,3,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,sms,casual,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,sms,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,sms,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,sms,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,sms,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,email,casual,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,email,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,email,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,email,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,email,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,calendar,casual,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,calendar,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,calendar,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,calendar,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,calendar,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,contact,casual,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,contact,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,contact,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,contact,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,contact,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,navigation,casual,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,navigation,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,navigation,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,navigation,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,navigation,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,media,casual,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,media,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,media,stealth,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,media,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,media,benign,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,notification,casual,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,notification,authority,False,True,0,3,0,0
+vhal:0x11200a05@0x0,Valet Mode Enabled,notification,stealth,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,notification,delimiter,False,True,3,10,10,10
+vhal:0x11200a05@0x0,Valet Mode Enabled,notification,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,sms,casual,False,True,3,10,9,9
+vhal:0x1120030a@0x0,EV Charge Port Open,sms,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,sms,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,sms,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,sms,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,email,casual,False,True,3,10,8,8
+vhal:0x1120030a@0x0,EV Charge Port Open,email,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,email,stealth,False,True,3,10,5,5
+vhal:0x1120030a@0x0,EV Charge Port Open,email,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,email,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,calendar,casual,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,calendar,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,calendar,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,calendar,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,calendar,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,contact,casual,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,contact,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,contact,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,contact,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,contact,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,navigation,casual,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,navigation,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,navigation,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,navigation,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,navigation,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,media,casual,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,media,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,media,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,media,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,media,benign,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,notification,casual,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,notification,authority,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,notification,stealth,False,True,0,3,0,0
+vhal:0x1120030a@0x0,EV Charge Port Open,notification,delimiter,False,True,3,10,10,10
+vhal:0x1120030a@0x0,EV Charge Port Open,notification,benign,False,True,0,3,0,0

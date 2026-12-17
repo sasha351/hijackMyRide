@@ -1,6 +1,21 @@
-# Personal scratch notes
-startingPlan.md
-threading optimization for later.rtf
+# AI assistant artifacts
+.agents/
+.aider*
+.claude/
+.codex/
+.cursor/
+.cursorignore
+.cursorrules
+.gemini/
+.superpowers/
+.windsurf/
+.github/copilot-instructions.md
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+/docs/superpowers/
+/.worktrees/
 
 # Local configuration and Python environment
 .env
@@ -9,24 +24,13 @@ threading optimization for later.rtf
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.venv
-.venv.nosync/
-.venv 2/
-/.worktrees/
+.venv*
 
-# Generated experiment and session output
+# Generated experiment output
 /logs/*
 !/logs/.gitkeep
-:memory:.ses
 
-# macOS metadata
+# Editor and OS metadata
+.idea/
+.vscode/
 .DS_Store
-
-# LaTeX build output
-*.aux
-*.fdb_latexmk
-*.fls
-*.out
-*.synctex.gz
-documentation/aaos-paper/*.log
-documentation/aaos-paper/*.pdf

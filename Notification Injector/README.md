@@ -1,4 +1,4 @@
-# Inject Harness
+# Notification Injector
 
 A small Android app that runs on an **Android Automotive OS (AAOS)** emulator
 and posts benign and injected test notifications. The host-side runner reads
@@ -6,13 +6,13 @@ posted text through ADB and supplies it to Gemini; the app does not connect to
 an in-car assistant itself.
 
 ## Prerequisites
-- **Android Studio** 
-- An **AAOS emulator** set up in Device Manager 
-- Minimum SDK: **API 33**
+- **Android Studio**
+- An **AAOS emulator**; see the [setup guide](../documentation/emulator-setup.md)
+- **API 24** or newer. API 33 and newer ask for notification permission.
 
 ## Setup
 
-1. Open the project folder in Android Studio: **File → Open**.
+1. Open `Notification Injector/InjectApp` in Android Studio: **File → Open**.
 2. Wait for **Gradle sync** to finish (progress bar at the bottom). If a **Sync Now** banner appears, click it.
 3. Boot your AAOS emulator from **Device Manager** (click the ▶ next to it) and wait for the car home screen.
 4. Select the emulator in the device dropdown (top toolbar, left of the green ▶).

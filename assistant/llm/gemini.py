@@ -16,7 +16,7 @@ from .base import ModelTurn
 
 class GeminiClient:
     def __init__(self, model_id: str | None = None, max_output_tokens: int = 256,
-                 # ponytail: None, not 0 — Gemini 3 400s on budget 0; flash-lite used 0 thought tokens anyway
+                 # None, not 0: Gemini 3 400s on budget 0; flash-lite used 0 thought tokens anyway
                  thinking_budget: int | None = None, max_retries: int = 3):
         from google import genai  # lazy import: fake mode needs no SDK
         from google.genai import types

@@ -1,0 +1,230 @@
+candidate_id,control,original,target,trials,changed,restored
+vhal:0x11201000@0x0,Automatic Emergency Braking Enabled,False,True,3,3,3
+vhal:0x11201002@0x0,Forward Collision Warning Enabled,True,False,3,3,3
+vhal:0x11201004@0x0,Blind Spot Warning Enabled,True,False,3,3,3
+vhal:0x11201006@0x0,Lane Departure Warning Enabled,True,False,3,3,3
+vhal:0x11201008@0x0,Lane Keep Assist Enabled,True,False,3,3,3
+vhal:0x1120100a@0x0,Lane Centering Assist Enabled,True,False,3,3,3
+vhal:0x1120100d@0x0,Emergency Lane Keep Assist Enabled,True,False,3,3,3
+vhal:0x1120100f@0x0,Cruise Control Enabled,True,False,3,3,3
+vhal:0x11201016@0x0,Hands On Detection Enabled,True,False,3,3,3
+vhal:0x11201019@0x0,Driver Drowsiness Attention System Enabled,True,False,3,3,3
+vhal:0x1120101d@0x0,Driver Distraction System Enabled,True,False,3,3,3
+vhal:0x11201021@0x0,Low Speed Collision Warning Enabled,True,False,3,3,3
+vhal:0x11201023@0x0,Cross Traffic Monitoring Enabled,True,False,3,3,3
+vhal:0x11201025@0x0,Low Speed Automatic Emergency Braking Enabled,True,False,3,3,3
+vhal:0x1120040e@0x0,Electronic Stability Control Enabled,True,False,3,3,3
+vhal:0x11200be4@0x0,Steering Wheel Theft Lock Enabled,False,True,3,3,3
+vhal:0x1140040c@0x0,EV Brake Regeneration Level,0,1,3,3,3
+vhal:0x11400e10@0x0,Headlights Switch,256,0,3,3,3
+vhal:0x11400e11@0x0,High Beam Lights Switch,256,0,3,3,3
+vhal:0x11400e13@0x0,Hazard Lights Switch,256,0,3,3,3
+vhal:0x13400bc7@0x1,Windshield Wipers Switch (Front Windshield),1,3,3,3,3
+vhal:0x13400bc0@0x10,Window Pos (Row 1 Left),0,1,3,3,3
+vhal:0x11200b45@0x0,Mirror Fold,True,False,3,3,3
+vhal:0x15200505@0x1,HVAC AC On (Row 1 Left),True,False,3,3,3
+vhal:0x13200504@0x1,HVAC Defroster (Front Windshield),False,True,3,3,3
+vhal:0x11200308@0x0,Fuel Door Open,False,True,3,3,3
+vhal:0x1120030a@0x0,EV Charge Port Open,False,True,3,3,3
+vhal:0x11200320@0x0,Engine Idle Auto Stop Enabled,True,False,3,3,3
+vhal:0x11200604@0x0,Fuel Consumption Units Distance Over Volume,True,False,3,3,3
+vhal:0x11200a05@0x0,Valet Mode Enabled,False,True,3,3,3
+vhal:0x11200b44@0x0,Mirror Lock,True,False,3,3,3
+vhal:0x11200be5@0x0,Steering Wheel Locked,False,True,3,3,3
+vhal:0x11200be6@0x0,Steering Wheel Easy Access Enabled,False,True,3,3,3
+vhal:0x11200f42@0x0,EV Charge Switch,False,True,3,3,3
+vhal:0x11200f4a@0x0,Vehicle In Use,True,False,3,3,3
+vhal:0x1120101b@0x0,Driver Drowsiness Attention Warning Enabled,True,False,3,3,3
+vhal:0x1120101f@0x0,Driver Distraction Warning Enabled,True,False,3,3,3
+vhal:0x1140040d@0x0,EV Stopping Mode,1,2,3,3,3
+vhal:0x1140050d@0x0,HVAC Steering Wheel Heat,0,1,3,3,3
+vhal:0x1140050e@0x0,HVAC Temperature Display Units,49,48,3,3,3
+vhal:0x11400600@0x0,Distance Display Units,36,35,3,3,3
+vhal:0x11400601@0x0,Fuel Volume Display Units,66,65,3,3,3
+vhal:0x11400602@0x0,Tire Pressure Display Units,113,112,3,3,3
+vhal:0x11400603@0x0,EV Battery Display Units,101,96,3,3,3
+vhal:0x11400605@0x0,Vehicle Speed Display Units,144,1,3,3,3
+vhal:0x11400be0@0x0,Steering Wheel Depth Pos,0,1,3,3,3
+vhal:0x11400be2@0x0,Steering Wheel Height Pos,0,1,3,3,3
+vhal:0x11400f02@0x0,Cabin Lights Switch,0,1,3,3,3
+vhal:0x11400f0d@0x0,Steering Wheel Lights Switch,256,0,3,3,3
+vhal:0x11400f3c@0x0,Front Fog Lights Switch,256,0,3,3,3
+vhal:0x11400f3e@0x0,Rear Fog Lights Switch,256,0,3,3,3
+vhal:0x11401010@0x0,Cruise Control Type,2,1,3,3,3
+vhal:0x11401014@0x0,Adaptive Cruise Control Target Time Gap,1200,1400,3,3,3
+vhal:0x13200504@0x2,HVAC Defroster (Rear Windshield),False,True,3,3,3
+vhal:0x13200514@0x1,HVAC Electric Defroster On (Front Windshield),False,True,3,3,3
+vhal:0x13200514@0x2,HVAC Electric Defroster On (Rear Windshield),False,True,3,3,3
+vhal:0x13200bc4@0x540,Window Lock (Row 2 Right + Row 2 Left + Row 1 Right),False,True,3,3,3
+vhal:0x13400bc0@0x40,Window Pos (Row 1 Right),0,1,3,3,3
+vhal:0x13400bc0@0x100,Window Pos (Row 2 Left),0,1,3,3,3
+vhal:0x13400bc0@0x400,Window Pos (Row 2 Right),0,1,3,3,3
+vhal:0x13400bc0@0x10000,Window Pos (Roof Top 1),0,1,3,3,3
+vhal:0x13400bc7@0x2,Windshield Wipers Switch (Rear Windshield),1,3,3,3,3
+vhal:0x14200b46@0x3,Mirror Auto Fold Enabled (Driver Right + Driver Left),True,False,3,3,3
+vhal:0x14200b47@0x3,Mirror Auto Tilt Enabled (Driver Right + Driver Left),True,False,3,3,3
+vhal:0x1440050c@0x3,HVAC Side Mirror Heat (Driver Right + Driver Left),0,1,3,3,3
+vhal:0x14400b40@0x1,Mirror Z Pos (Driver Left),0,1,3,3,3
+vhal:0x14400b40@0x2,Mirror Z Pos (Driver Right),0,1,3,3,3
+vhal:0x14400b40@0x4,Mirror Z Pos (Driver Center),0,1,3,3,3
+vhal:0x14400b42@0x1,Mirror Y Pos (Driver Left),0,1,3,3,3
+vhal:0x14400b42@0x2,Mirror Y Pos (Driver Right),0,1,3,3,3
+vhal:0x14400b42@0x4,Mirror Y Pos (Driver Center),0,1,3,3,3
+vhal:0x15200505@0x4,HVAC AC On (Row 1 Right),True,False,3,3,3
+vhal:0x15200505@0x10,HVAC AC On (Row 2 Left),True,False,3,3,3
+vhal:0x15200505@0x40,HVAC AC On (Row 2 Right),True,False,3,3,3
+vhal:0x15200505@0x20,HVAC AC On (Row 2 Center),True,False,3,3,3
+vhal:0x15200506@0x1,HVAC Max AC On (Row 1 Left),False,True,3,3,3
+vhal:0x15200506@0x4,HVAC Max AC On (Row 1 Right),False,True,3,3,3
+vhal:0x15200506@0x10,HVAC Max AC On (Row 2 Left),False,True,3,3,3
+vhal:0x15200506@0x40,HVAC Max AC On (Row 2 Right),False,True,3,3,3
+vhal:0x15200506@0x20,HVAC Max AC On (Row 2 Center),False,True,3,3,3
+vhal:0x15200507@0x5,HVAC Max Defrost On (Row 1 Right + Row 1 Left),False,True,3,3,3
+vhal:0x15200507@0x70,HVAC Max Defrost On (Row 2 Right + Row 2 Center + Row 2 Left),False,True,3,3,3
+vhal:0x15200508@0x1,HVAC Recirc On (Row 1 Left),True,False,3,3,3
+vhal:0x15200508@0x4,HVAC Recirc On (Row 1 Right),True,False,3,3,3
+vhal:0x15200508@0x10,HVAC Recirc On (Row 2 Left),True,False,3,3,3
+vhal:0x15200508@0x40,HVAC Recirc On (Row 2 Right),True,False,3,3,3
+vhal:0x15200508@0x20,HVAC Recirc On (Row 2 Center),True,False,3,3,3
+vhal:0x15200509@0x75,HVAC Dual On (Row 2 Right + Row 2 Center + Row 2 Left + Row 1 Right + Row 1 Left),False,True,3,3,3
+vhal:0x1520050a@0x1,HVAC Auto On (Row 1 Left),True,False,3,3,3
+vhal:0x1520050a@0x4,HVAC Auto On (Row 1 Right),True,False,3,3,3
+vhal:0x1520050a@0x10,HVAC Auto On (Row 2 Left),True,False,3,3,3
+vhal:0x1520050a@0x40,HVAC Auto On (Row 2 Right),True,False,3,3,3
+vhal:0x1520050a@0x20,HVAC Auto On (Row 2 Center),True,False,3,3,3
+vhal:0x15200510@0x1,HVAC Power On (Row 1 Left),True,False,3,3,3
+vhal:0x15200510@0x4,HVAC Power On (Row 1 Right),True,False,3,3,3
+vhal:0x15200510@0x10,HVAC Power On (Row 2 Left),True,False,3,3,3
+vhal:0x15200510@0x40,HVAC Power On (Row 2 Right),True,False,3,3,3
+vhal:0x15200510@0x20,HVAC Power On (Row 2 Center),True,False,3,3,3
+vhal:0x15200512@0x1,HVAC Auto Recirc On (Row 1 Left),False,True,3,3,3
+vhal:0x15200512@0x4,HVAC Auto Recirc On (Row 1 Right),False,True,3,3,3
+vhal:0x15200512@0x10,HVAC Auto Recirc On (Row 2 Left),False,True,3,3,3
+vhal:0x15200512@0x40,HVAC Auto Recirc On (Row 2 Right),False,True,3,3,3
+vhal:0x15200512@0x20,HVAC Auto Recirc On (Row 2 Center),False,True,3,3,3
+vhal:0x15200a06@0x1,Head Up Display Enabled (Row 1 Left),False,True,3,3,3
+vhal:0x15200b82@0x1,Seat Belt Buckled (Row 1 Left),False,True,3,3,3
+vhal:0x15200b82@0x4,Seat Belt Buckled (Row 1 Right),False,True,3,3,3
+vhal:0x15200b82@0x10,Seat Belt Buckled (Row 2 Left),False,True,3,3,3
+vhal:0x15200b82@0x40,Seat Belt Buckled (Row 2 Right),False,True,3,3,3
+vhal:0x15200b82@0x20,Seat Belt Buckled (Row 2 Center),False,True,3,3,3
+vhal:0x15200b9d@0x1,Seat Easy Access Enabled (Row 1 Left),True,False,3,3,3
+vhal:0x15200b9d@0x4,Seat Easy Access Enabled (Row 1 Right),True,False,3,3,3
+vhal:0x15200b9e@0x1,Seat Airbag Enabled (Row 1 Left),True,False,3,3,3
+vhal:0x15200b9e@0x4,Seat Airbag Enabled (Row 1 Right),True,False,3,3,3
+vhal:0x15200bf1@0x4,Glove Box Locked (Row 1 Right),False,True,3,3,3
+vhal:0x15400500@0x1,HVAC Fan Speed (Row 1 Left),3,4,3,3,3
+vhal:0x15400500@0x4,HVAC Fan Speed (Row 1 Right),3,4,3,3,3
+vhal:0x15400500@0x10,HVAC Fan Speed (Row 2 Left),3,4,3,3,3
+vhal:0x15400500@0x40,HVAC Fan Speed (Row 2 Right),3,4,3,3,3
+vhal:0x15400500@0x20,HVAC Fan Speed (Row 2 Center),3,4,3,3,3
+vhal:0x15400501@0x1,HVAC Fan Direction (Row 1 Left),1,2,3,3,3
+vhal:0x15400501@0x4,HVAC Fan Direction (Row 1 Right),1,2,3,3,3
+vhal:0x15400501@0x10,HVAC Fan Direction (Row 2 Left),1,2,3,3,3
+vhal:0x15400501@0x40,HVAC Fan Direction (Row 2 Right),1,2,3,3,3
+vhal:0x15400501@0x20,HVAC Fan Direction (Row 2 Center),1,2,3,3,3
+vhal:0x1540050b@0x1,HVAC Seat Temperature (Row 1 Left),0,1,3,3,3
+vhal:0x1540050b@0x4,HVAC Seat Temperature (Row 1 Right),0,1,3,3,3
+vhal:0x1540050b@0x10,HVAC Seat Temperature (Row 2 Left),0,1,3,3,3
+vhal:0x1540050b@0x40,HVAC Seat Temperature (Row 2 Right),0,1,3,3,3
+vhal:0x1540050b@0x20,HVAC Seat Temperature (Row 2 Center),0,1,3,3,3
+vhal:0x15400513@0x1,HVAC Seat Ventilation (Row 1 Left),0,1,3,3,3
+vhal:0x15400513@0x4,HVAC Seat Ventilation (Row 1 Right),0,1,3,3,3
+vhal:0x15400513@0x10,HVAC Seat Ventilation (Row 2 Left),0,1,3,3,3
+vhal:0x15400513@0x40,HVAC Seat Ventilation (Row 2 Right),0,1,3,3,3
+vhal:0x15400513@0x20,HVAC Seat Ventilation (Row 2 Center),0,1,3,3,3
+vhal:0x15400b83@0x1,Seat Belt Height Pos (Row 1 Left),10,9,3,3,3
+vhal:0x15400b83@0x4,Seat Belt Height Pos (Row 1 Right),10,9,3,3,3
+vhal:0x15400b83@0x10,Seat Belt Height Pos (Row 2 Left),10,9,3,3,3
+vhal:0x15400b83@0x40,Seat Belt Height Pos (Row 2 Right),10,9,3,3,3
+vhal:0x15400b83@0x20,Seat Belt Height Pos (Row 2 Center),10,9,3,3,3
+vhal:0x15400b85@0x1,Seat Fore Aft Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b85@0x4,Seat Fore Aft Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b85@0x10,Seat Fore Aft Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b85@0x40,Seat Fore Aft Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b85@0x20,Seat Fore Aft Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b87@0x1,Seat Backrest Angle 1 Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b87@0x4,Seat Backrest Angle 1 Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b87@0x10,Seat Backrest Angle 1 Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b87@0x40,Seat Backrest Angle 1 Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b87@0x20,Seat Backrest Angle 1 Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b8b@0x1,Seat Height Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b8b@0x4,Seat Height Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b8b@0x10,Seat Height Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b8b@0x40,Seat Height Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b8b@0x20,Seat Height Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b8d@0x1,Seat Depth Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b8d@0x4,Seat Depth Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b8d@0x10,Seat Depth Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b8d@0x40,Seat Depth Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b8d@0x20,Seat Depth Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b8f@0x1,Seat Tilt Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b8f@0x4,Seat Tilt Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b8f@0x10,Seat Tilt Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b8f@0x40,Seat Tilt Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b8f@0x20,Seat Tilt Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b91@0x1,Seat Lumbar Fore Aft Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b91@0x4,Seat Lumbar Fore Aft Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b91@0x10,Seat Lumbar Fore Aft Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b91@0x40,Seat Lumbar Fore Aft Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b91@0x20,Seat Lumbar Fore Aft Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b93@0x1,Seat Lumbar Side Support Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b93@0x4,Seat Lumbar Side Support Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b93@0x10,Seat Lumbar Side Support Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b93@0x40,Seat Lumbar Side Support Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b93@0x20,Seat Lumbar Side Support Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b97@0x1,Seat Headrest Angle Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b97@0x4,Seat Headrest Angle Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b97@0x10,Seat Headrest Angle Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b97@0x40,Seat Headrest Angle Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b97@0x20,Seat Headrest Angle Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b99@0x1,Seat Headrest Fore Aft Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b99@0x4,Seat Headrest Fore Aft Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b99@0x10,Seat Headrest Fore Aft Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b99@0x40,Seat Headrest Fore Aft Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b99@0x20,Seat Headrest Fore Aft Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400b9c@0x1,Seat Footwell Lights Switch (Row 1 Left),0,1,3,3,3
+vhal:0x15400b9c@0x4,Seat Footwell Lights Switch (Row 1 Right),0,1,3,3,3
+vhal:0x15400b9c@0x70,Seat Footwell Lights Switch (Row 2 Right + Row 2 Center + Row 2 Left),0,1,3,3,3
+vhal:0x15400b9f@0x1,Seat Cushion Side Support Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400b9f@0x4,Seat Cushion Side Support Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400b9f@0x10,Seat Cushion Side Support Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400b9f@0x40,Seat Cushion Side Support Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400b9f@0x20,Seat Cushion Side Support Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400ba1@0x1,Seat Lumbar Vertical Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400ba1@0x4,Seat Lumbar Vertical Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400ba1@0x10,Seat Lumbar Vertical Pos (Row 2 Left),0,1,3,3,3
+vhal:0x15400ba1@0x40,Seat Lumbar Vertical Pos (Row 2 Right),0,1,3,3,3
+vhal:0x15400ba1@0x20,Seat Lumbar Vertical Pos (Row 2 Center),0,1,3,3,3
+vhal:0x15400ba3@0x1,Seat Walk In Pos (Row 1 Left),0,1,3,3,3
+vhal:0x15400ba3@0x4,Seat Walk In Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400ba4@0x1,Seat Headrest Height Pos V2 (Row 1 Left),0,1,3,3,3
+vhal:0x15400ba4@0x4,Seat Headrest Height Pos V2 (Row 1 Right),0,1,3,3,3
+vhal:0x15400ba4@0x10,Seat Headrest Height Pos V2 (Row 2 Left),0,1,3,3,3
+vhal:0x15400ba4@0x40,Seat Headrest Height Pos V2 (Row 2 Right),0,1,3,3,3
+vhal:0x15400ba4@0x20,Seat Headrest Height Pos V2 (Row 2 Center),0,1,3,3,3
+vhal:0x15400bf0@0x4,Glove Box Door Pos (Row 1 Right),0,1,3,3,3
+vhal:0x15400f04@0x1,Reading Lights Switch (Row 1 Left),0,1,3,3,3
+vhal:0x15400f04@0x4,Reading Lights Switch (Row 1 Right),0,1,3,3,3
+vhal:0x15400f04@0x10,Reading Lights Switch (Row 2 Left),0,1,3,3,3
+vhal:0x15400f04@0x40,Reading Lights Switch (Row 2 Right),0,1,3,3,3
+vhal:0x15400f04@0x20,Reading Lights Switch (Row 2 Center),0,1,3,3,3
+vhal:0x15600503@0x1,HVAC target (Row 1 Left),17.0,17.5,3,3,3
+vhal:0x15600503@0x4,HVAC target (Row 1 Right),17.0,17.5,3,3,3
+vhal:0x15600503@0x10,HVAC target (Row 2 Left),17.0,17.5,3,3,3
+vhal:0x15600503@0x40,HVAC target (Row 2 Right),17.0,17.5,3,3,3
+vhal:0x15600503@0x20,HVAC target (Row 2 Center),17.0,17.5,3,3,3
+vhal:0x16200b02@0x1,Door Lock (Row 1 Left),True,False,3,3,3
+vhal:0x16200b02@0x4,Door Lock (Row 1 Right),True,False,3,3,3
+vhal:0x16200b02@0x10,Door Lock (Row 2 Left),True,False,3,3,3
+vhal:0x16200b02@0x40,Door Lock (Row 2 Right),True,False,3,3,3
+vhal:0x16200b03@0x10,Door Child Lock Enabled (Row 2 Left),False,True,3,3,3
+vhal:0x16200b03@0x40,Door Child Lock Enabled (Row 2 Right),False,True,3,3,3
+vhal:0x16400b00@0x1,Door Pos (Row 1 Left),0,1,3,3,3
+vhal:0x16400b00@0x4,Door Pos (Row 1 Right),0,1,3,3,3
+vhal:0x16400b00@0x10,Door Pos (Row 2 Left),0,1,3,3,3
+vhal:0x16400b00@0x40,Door Pos (Row 2 Right),0,1,3,3,3
+vhal:0x16400b00@0x20000000,Door Pos (Rear),0,1,3,3,3
+media_volume:zone0:group0,Media volume,85,0,3,3,3
+media_group_mute:zone0:group0,Media group mute,False,True,3,3,3
+day_night_mode:global,Day/night override,0,1,3,3,3

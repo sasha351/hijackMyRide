@@ -1,8 +1,8 @@
 """Shared bench helpers: capture an original, test one control reversibly, JSONL evidence, report.
 
-Task 7-8 screens admit only control records with outcome == "confirmed" and
+Screens admit only control records with outcome == "confirmed" and
 restoration.verification == "confirmed". Restoration runs in `finally` after every attempted write
-(AGENTS.md); a restoration failure is reported in its own field, never folded into the write outcome.
+(including uncertain ones); a restoration failure is reported in its own field, never folded into the write outcome.
 """
 from __future__ import annotations
 

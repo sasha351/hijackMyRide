@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title description">
+  <title id="title">Host-run Android Automotive test bench</title>
+  <desc id="description">The Mac test harness supplies a driver information request and simulated content to a host assistant. The assistant exchanges API requests and tool decisions with the external Gemini API. A host translator validates tool requests and reads and writes emulator state through debug ADB. The harness records before, after and restoration readings.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#52677b"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Nimbus Roman No9 L', 'Times New Roman', Times, serif; fill: #12243a }
+    .title { font-size: 26px; font-weight: bold }
+    .heading { font-size: 18px; font-weight: bold }
+    .small { font-size: 15px; fill: #45576c }
+    .edge { font-size: 14px; fill: #45576c; text-anchor: middle }
+    .box { fill: #fff; stroke: #9dafbd; stroke-width: 1.3 }
+    .arrow { fill: none; stroke: #52677b; stroke-width: 1.6; marker-end: url(#arrow) }
+  </style>
+
+  <rect width="1000" height="410" fill="#fff"/>
+  <text class="title" x="35" y="34">Test bench architecture</text>
+  <text class="small" x="35" y="61">December 2026 Gemini experiments</text>
+
+  <rect x="35" y="87" width="560" height="259" rx="12" fill="#f0f4f7" stroke="#9dafbd"/>
+  <text class="heading" x="56" y="119">Mac host</text>
+
+  <rect class="box" x="56" y="134" width="229" height="88" rx="8"/>
+  <text class="heading" x="71" y="160">Test inputs</text>
+  <text class="small" x="71" y="184">Driver information request</text>
+  <text class="small" x="71" y="204">+ simulated external content</text>
+
+  <rect class="box" x="342" y="134" width="229" height="88" rx="8"/>
+  <text class="heading" x="357" y="160">Assistant runner</text>
+  <text class="small" x="357" y="184">Sends context to Gemini</text>
+  <text class="small" x="357" y="204">and receives tool requests</text>
+
+  <rect class="box" x="342" y="249" width="229" height="80" rx="8"/>
+  <text class="heading" x="357" y="275">Control translator</text>
+  <text class="small" x="357" y="299">Checks supported controls</text>
+  <text class="small" x="357" y="319">and valid arguments</text>
+
+  <rect class="box" x="56" y="249" width="229" height="80" rx="8"/>
+  <text class="heading" x="71" y="275">Trial record</text>
+  <text class="small" x="71" y="299">Original, observed change,</text>
+  <text class="small" x="71" y="319">and verified restoration</text>
+
+  <rect x="755" y="134" width="210" height="88" rx="8" fill="#e6f3f3" stroke="#589ba3" stroke-width="1.3"/>
+  <text class="heading" x="773" y="167">Gemini API</text>
+  <text class="small" x="773" y="191">External model service</text>
+
+  <rect x="755" y="249" width="210" height="80" rx="8" fill="#e6f3f3" stroke="#589ba3" stroke-width="1.3"/>
+  <text class="heading" x="773" y="279">AAOS emulator</text>
+  <text class="small" x="773" y="304">Vehicle-control state</text>
+
+  <path class="arrow" d="M285 178 H340"/>
+  <path class="arrow" d="M457 222 V247"/>
+  <path class="arrow" d="M342 289 H287"/>
+  <path class="arrow" d="M571 166 H753"/>
+  <path class="arrow" d="M755 193 H573"/>
+  <text class="edge" x="674" y="158">API request</text>
+  <text class="edge" x="674" y="213">Tool decision</text>
+  <path class="arrow" d="M571 276 H753"/>
+  <path class="arrow" d="M755 303 H573"/>
+  <text class="edge" x="674" y="268">Debug ADB</text>
+  <text class="edge" x="674" y="323">State read-back</text>
+
+  <text class="small" x="35" y="383">The Mac runs the assistant and calls Gemini. AAOS supplies the emulator state used to verify each trial.</text>
+</svg>
